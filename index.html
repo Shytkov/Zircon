@@ -1,15 +1,189 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zircon – zubná klinika, Moldava nad Bodvou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Dentist Website for Zirkon</title>
-    </head>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__top">
+      <a href="#" class="logo" aria-label="Zircon – domov">
+        <img src="assets/logo.svg" alt="zircon" width="182" height="48">
+      </a>
+      <div class="header__contact">
+        <img src="assets/icon-pin.svg" alt="" class="icon">
+        <div>
+          <div class="header__city">Moldava nad Bodvou</div>
+          <a class="header__phone" href="tel:+421949112343">+421 949 112 343</a>
+        </div>
+      </div>
+    </div>
+    <nav class="container nav" aria-label="Hlavné menu">
+      <a href="#sluzby">Sluzby</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#o-nas">O Nas</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
 
-    <body>
-      <div id="root"></div>
-      <script type="module" src="/src/main.tsx"></script>
-    </body>
-  </html>
-  
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__text">
+      <div class="hero__titles">
+        <p class="hero__eyebrow">Staráme sa o váš úsmev</p>
+        <h1 class="hero__title">Zaviazaní k <br>dokonalosti</h1>
+      </div>
+      <a href="#sluzby" class="btn btn--pink">Zobraziť naše služby</a>
+    </div>
+  </section>
+
+  <!-- Testimonial + booking -->
+  <section class="appointment">
+    <div class="container appointment__inner">
+      <figure class="feedback feedback--blue">
+        <span class="feedback__line"></span>
+        <blockquote>Moja rodina doktorovi Fischerovi úplne dôveruje, je s nami už roky a pri mnohých príležitostiach nám pomohol.</blockquote>
+        <span class="feedback__line"></span>
+        <figcaption class="signature">Pavel Shytkov</figcaption>
+      </figure>
+      <div class="termin">
+        <h2 class="termin__title">Dohodnúť termín</h2>
+        <p class="termin__text">Zanechajte svoje kontaktné údaje a určite vám zavoláme späť.</p>
+        <a href="#kontakt" class="btn btn--blue">Dohodnúť</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section section--gray services" id="sluzby">
+    <div class="container section__content">
+      <div class="section__head">
+        <h2 class="section-title">Naše služby</h2>
+        <a href="#cennik" class="btn btn--blue">Všetky služby</a>
+      </div>
+      <div class="services__grid">
+        <article class="card">
+          <h3 class="card__title">Panoramatický <br>röntgen</h3>
+          <p class="card__text">Hĺbkový pohľad na celý chrup vďaka technológiám novej generácie</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Dentálna<br>hygiena</h3>
+          <p class="card__text">Zdravý úsmev začína pri dôkladnom čistení</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Zubné <br>implantáty</h3>
+          <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Zubná<br>chirurgia</h3>
+          <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Bielenie <br>zubov</h3>
+          <p class="card__text">Bezpečný spôsob, ako rozžiariť váš úsmev</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Korunky a <br>mostíky</h3>
+          <p class="card__text">Estetická náhrada zubu bez kovu – pevná a prirodzená</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="section section--gray benefits">
+    <div class="container section__content">
+      <h2 class="section-title">Benefity</h2>
+      <div class="benefits__body">
+        <img class="benefits__image" src="assets/dental-chair.png" alt="Izometrická ilustrácia zubného kresla" width="640" height="643">
+        <ul class="benefits__list">
+          <li class="card card--accent">Všetko na <br>jednom mieste</li>
+          <li class="card card--accent">Špičkové <br>technológie</li>
+          <li class="card card--accent">Špičkové <br>technológie</li>
+          <li class="card card--accent">Bezbolestné <br>zákroky</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="o-nas">
+    <div class="container about__inner">
+      <h2 class="section-title about__title">O Nas</h2>
+      <div class="about__row">
+      <figure class="feedback feedback--white">
+        <span class="feedback__line"></span>
+        <blockquote>Verím, že zdravý úsmev dokáže meniť životy. Preto ku každému pacientovi pristupujem s rešpektom, trpezlivosťou a úprimnou snahou pomôcť.</blockquote>
+        <span class="feedback__line"></span>
+        <figcaption class="signature">Miklós Volujko</figcaption>
+      </figure>
+      <div class="about__media">
+        <img class="about__arc" src="assets/about-arc.svg" alt="">
+        <img class="about__photo" src="assets/doctor.png" alt="Zubný lekár s prekríženými rukami" width="758" height="758">
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="kontakt">
+    <div class="container contact__inner">
+    <h2 class="section-title section-title--pink">Kontakt</h2>
+    <div class="contact__row">
+      <a class="map" href="https://maps.google.com/?q=Ro%C5%BE%C5%88avsk%C3%A1+605%2F15,+Moldava+nad+Bodvou" target="_blank" rel="noopener" aria-label="Otvoriť mapu">
+        <img class="map__image" src="assets/map.png" alt="Mapa – Rožňavská 605/15, Moldava nad Bodvou" width="1111" height="975">
+        <img class="map__pin" src="assets/map-pin.png" alt="" width="101" height="120">
+      </a>
+      <div class="timetable">
+        <h3 class="timetable__title">Otvorené</h3>
+        <dl class="timetable__grid">
+          <dt>Pondelok</dt><dd>8:00-15:00</dd>
+          <dt>Utorok</dt><dd>8:00-15:00</dd>
+          <dt>Streda</dt><dd>8:00-15:00</dd>
+          <dt>Štvrtok</dt><dd>8:00-15:00</dd>
+          <dt>Piatok</dt><dd>8:00-13:00</dd>
+          <dt>Sobota</dt><dd>neordinuje</dd>
+          <dt>Nedeľa</dt><dd>neordinuje</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info">
+        <img src="assets/icon-phone.svg" alt="" class="icon">
+        <h4 class="info__title">Telefón</h4>
+        <a class="info__text" href="tel:+421949112343">+421 949 112 343</a>
+      </div>
+      <div class="info">
+        <img src="assets/icon-address.svg" alt="" class="icon">
+        <h4 class="info__title">Adresa</h4>
+        <p class="info__text">04501&nbsp; Moldava nad Bodvou<br>Rožňavská&nbsp; 605/15</p>
+      </div>
+      <div class="info">
+        <img src="assets/icon-mail.svg" alt="" class="icon">
+        <h4 class="info__title">E-mail</h4>
+        <a class="info__text" href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
+      </div>
+      <div class="info">
+        <img src="assets/icon-globe.svg" alt="" class="icon">
+        <h4 class="info__title">Sociálne siete</h4>
+        <div class="info__social">
+          <a href="#" aria-label="Facebook"><img src="assets/icon-facebook.svg" alt=""></a>
+          <a href="#" aria-label="Instagram"><img src="assets/icon-instagram.svg" alt=""></a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <footer class="footer"></footer>
+
+</body>
+</html>
