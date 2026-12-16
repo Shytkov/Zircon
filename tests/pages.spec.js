@@ -73,6 +73,24 @@ test('admin shows the login form', async ({ page, baseURL }) => {
   expect(errors).toEqual([]);
 });
 
+// Vercel serves /admin without redirecting to /admin/, so the page's own files must not be
+// linked relative to the address (admin.css would load from /admin.css and 404).
+for (const path of ['/admin', '/ui-kit']) {
+  test(`${path} without a trailing slash loads its styles and scripts`, async ({ page, baseURL }) => {
+    const errors = collectErrors(page, baseURL);
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(errors).toEqual([]);
+  });
+}
+
+test('admin without a trailing slash is working', async ({ page }) => {
+  await page.goto('/admin');
+  await page.locator('#password').fill('zzz-wrong');
+  await page.getByRole('button', { name: 'Prihlásiť sa' }).click();
+  await expect(page.locator('#login-error')).toHaveText('Nesprávne heslo'); // admin.js is running
+});
+
 test('admin rejects a wrong password', async ({ page }) => {
   await page.goto('/admin/');
   await page.locator('#password').fill('definitely-wrong');
