@@ -56,7 +56,7 @@
       <div class="termin">
         <h2 class="termin__title">Dohodnúť termín</h2>
         <p class="termin__text">Zanechajte svoje kontaktné údaje a určite vám zavoláme späť.</p>
-        <a href="#kontakt" class="btn btn--blue">Dohodnúť</a>
+        <a href="#kontakt" class="btn btn--blue" data-modal-open>Dohodnúť</a>
       </div>
     </div>
   </section>
@@ -127,7 +127,7 @@
           <p class="promo__eyebrow">Cenník</p>
           <h2 class="promo__title">Ceny bez prekvapení</h2>
           <p class="promo__lead">Po vyšetrení vám pripravíme plán liečby s presnou cenou, aby ste vedeli, s čím počítať, ešte predtým, ako začneme. Pri rozsiahlejšej liečbe sa dá dohodnúť aj platba po častiach.</p>
-          <a href="#kontakt" class="btn btn--pink">Objednať sa na konzultáciu</a>
+          <a href="#kontakt" class="btn btn--pink" data-modal-open>Objednať sa na konzultáciu</a>
         </div>
         <div class="promo__card">
           <i data-lucide="file-text" class="promo__icon" aria-hidden="true"></i>
@@ -163,10 +163,11 @@
     <div class="container contact__inner">
     <h2 class="section-title section-title--pink">Kontakt</h2>
     <div class="contact__row">
-      <a class="map" href="https://maps.google.com/?q=Ro%C5%BE%C5%88avsk%C3%A1+605%2F15,+Moldava+nad+Bodvou" target="_blank" rel="noopener" aria-label="Otvoriť mapu">
-        <img class="map__image" src="assets/map.png" alt="Mapa – Rožňavská 605/15, Moldava nad Bodvou" width="1111" height="975">
-        <img class="map__pin" src="assets/map-pin.png" alt="" width="101" height="120">
-      </a>
+      <div class="map">
+        <iframe class="map__frame" title="Mapa – Rožňavská 605, 045 01 Moldava nad Bodvou"
+          src="https://maps.google.com/maps?q=Ro%C5%BE%C5%88avsk%C3%A1+605,+045+01+Moldava+nad+Bodvou&amp;hl=sk&amp;z=16&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
       <div class="timetable">
         <h3 class="timetable__title">Otvorené</h3>
         <dl class="timetable__grid">
@@ -190,7 +191,7 @@
       <div class="info">
         <img src="assets/icon-address.svg" alt="" class="icon">
         <h4 class="info__title">Adresa</h4>
-        <p class="info__text">04501&nbsp; Moldava nad Bodvou<br>Rožňavská&nbsp; 605/15</p>
+        <p class="info__text">045 01&nbsp; Moldava nad Bodvou<br>Rožňavská&nbsp; 605</p>
       </div>
       <div class="info">
         <img src="assets/icon-mail.svg" alt="" class="icon">
@@ -211,8 +212,72 @@
 
   <footer class="footer"></footer>
 
+  <!-- Booking popup -->
+  <dialog class="modal" id="booking-modal" aria-labelledby="booking-title">
+    <div class="modal__box">
+      <button class="modal__close" type="button" data-modal-close aria-label="Zavrieť">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+
+      <div class="modal__head">
+        <h2 class="modal__title" id="booking-title">Dohodnúť termín</h2>
+        <span class="modal__line"></span>
+        <p class="modal__lead">Vyberte si, ako nás chcete kontaktovať.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Spôsob kontaktu">
+        <button class="tabs__tab" type="button" role="tab" id="tab-callback" aria-controls="panel-callback" aria-selected="true"><i data-lucide="phone-incoming" aria-hidden="true"></i>Zavolajte mi</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-call" aria-controls="panel-call" aria-selected="false" tabindex="-1"><i data-lucide="phone" aria-hidden="true"></i>Zavolať</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-whatsapp" aria-controls="panel-whatsapp" aria-selected="false" tabindex="-1"><i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp</button>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-callback" aria-labelledby="tab-callback">
+        <p class="tabs__text">Nechajte nám svoje údaje a ozveme sa vám späť.</p>
+      <form class="modal__form" id="booking-form" novalidate>
+
+        <div class="modal__grid">
+          <label class="field">
+            <span class="field__label">Meno a priezvisko <span class="field__req" aria-hidden="true">*</span></span>
+            <input class="field__input" type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Telefón <span class="field__req" aria-hidden="true">*</span></span>
+            <input class="field__input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+421 xxx xxx xxx" maxlength="20" required>
+          </label>
+          <label class="field field--wide">
+            <span class="field__label">S čím vám môžeme pomôcť?</span>
+            <textarea class="field__input field__input--area" name="message" rows="4" placeholder="Opíšte, s čím vám môžeme pomôcť…"></textarea>
+          </label>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Súhlasím so spracúvaním kontaktných údajov spoločnosťou VLADE s.r.o. na účel vybavenia môjho dopytu. <a href="#" target="_blank" rel="noopener">Ochrana osobných údajov</a>.</span>
+        </label>
+
+        <button class="modal__submit" type="submit"><i data-lucide="send" aria-hidden="true"></i>Odoslať správu</button>
+      </form>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-call" aria-labelledby="tab-call" hidden>
+        <p class="tabs__text">Zavolajte nám v ordinačných hodinách. Pri akútnej bolesti sa vám budeme venovať prednostne.</p>
+        <a class="tabs__phone" href="tel:+421949112343">+421 949 112 343</a>
+        <p class="tabs__hours">Po – Št 8:00 – 15:00 · Pi 8:00 – 13:00</p>
+        <a class="modal__submit" href="tel:+421949112343"><i data-lucide="phone" aria-hidden="true"></i>Zavolať</a>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" hidden>
+        <p class="tabs__text">Napíšte nám na WhatsApp. Odpovieme vám čo najskôr, zvyčajne ešte v ten istý pracovný deň.</p>
+        <a class="tabs__phone" href="https://wa.me/421949112343" target="_blank" rel="noopener">+421 949 112 343</a>
+        <a class="modal__submit modal__submit--whatsapp" href="https://wa.me/421949112343" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i>Napísať na WhatsApp</a>
+      </div>
+
+    </div>
+  </dialog>
+
   <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
   <script>lucide.createIcons();</script>
+  <script src="modal.js"></script>
 
 
 </body>

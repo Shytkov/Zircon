@@ -460,6 +460,7 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul { margin: 0; padding: 0; }
   box-shadow: var(--shadow-soft);
 }
 .map__image { width: 100%; aspect-ratio: 1111 / 975; border-radius: 1.5rem; object-fit: cover; }
+.map__frame { display: block; width: 100%; aspect-ratio: 1111 / 975; border: 0; border-radius: 1.5rem; }
 .map__pin { position: absolute; left: 43.02%; top: 33.03%; width: 9.09%; }
 
 .timetable {
@@ -559,4 +560,145 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul { margin: 0; padding: 0; }
 
   .services__grid { grid-template-columns: 1fr; }
   .info-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Booking popup ---------- */
+/* Styled like the "Dohodnúť termín" card: white, square corners, soft shadow,
+   blue condensed headings, pink accent line, .btn-like buttons.
+   Fixed 16px base (not the fluid rem), so the form stays readable on every screen. */
+.modal {
+  width: min(100% - 32px, 620px);
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 0;
+  border-top: 8px solid var(--blue);
+  background: #fff;
+  color: rgba(0, 0, 0, .8);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.17;
+  box-shadow: var(--shadow-soft);
+  overflow: auto;
+  overflow-x: hidden;
+}
+.modal::backdrop { background: rgba(10, 35, 75, .55); }
+.modal[open] { animation: modal-in .2s ease-out; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(1em); } }
+
+.modal__box { position: relative; padding: 2.5em 2.5em 2.25em; }
+.modal svg { width: 1.15em; height: 1.15em; flex: none; }
+
+.modal__close {
+  position: absolute; top: .75em; right: .75em;
+  display: grid; place-items: center;
+  width: 2.25em; height: 2.25em;
+  border: 0; border-radius: .5em;
+  background: transparent; color: rgba(0, 0, 0, .5); cursor: pointer;
+}
+.modal__close:hover { background: var(--gray-bg); color: var(--blue); }
+
+.modal__head { display: flex; flex-direction: column; align-items: center; gap: 1em; text-align: center; }
+.modal__title { font-size: 2.5em; font-weight: 500; letter-spacing: -.05em; color: var(--blue); }
+.modal__line { width: 8em; height: 2px; background: var(--pink-line); }
+.modal__lead { font-size: 1.125em; line-height: 1.35; color: rgba(0, 0, 0, .7); max-width: 28em; }
+
+/* Tabs: Zavolať / WhatsApp / Zavolajte mi */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1.75em; border-bottom: 1px solid rgba(0, 0, 0, .12); }
+.tabs__tab {
+  display: flex; align-items: center; justify-content: center; gap: .5em;
+  margin-bottom: -1px;
+  padding: .85em .5em;
+  border: 0; border-bottom: 3px solid transparent;
+  background: transparent;
+  font: inherit; font-size: 1.125em; color: rgba(0, 0, 0, .6); white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.tabs__tab:hover { color: var(--blue); background: rgba(14, 84, 174, .04); }
+.tabs__tab[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); font-weight: 500; }
+.tabs__tab:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+.tabs__panel { padding-top: 1.5em; }
+.tabs__panel:not(#panel-callback) { display: flex; flex-direction: column; align-items: center; gap: .9em; text-align: center; }
+.tabs__panel[hidden] { display: none; }
+.tabs__text { font-size: 1.0625em; line-height: 1.35; color: rgba(0, 0, 0, .7); }
+#panel-callback .tabs__text { margin-bottom: 1.25em; }
+.tabs__phone { font-size: 2.25em; font-weight: 500; letter-spacing: -.03em; color: var(--blue); }
+.tabs__phone:hover { text-decoration: underline; }
+.tabs__hours {
+  padding: .5em 1em;
+  border-left: 4px solid var(--pink-accent);
+  background: var(--gray-bg);
+  font-size: .95em; color: rgba(0, 0, 0, .7);
+}
+
+.modal__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.field { display: flex; flex-direction: column; gap: .4em; }
+.field--wide { grid-column: 1 / -1; }
+.field__label { font-size: 1em; color: rgba(0, 0, 0, .75); }
+.field__input {
+  width: 100%;
+  padding: .8em .9em;
+  border: 1px solid transparent;
+  border-left: 4px solid var(--pink-accent);
+  border-radius: 0;
+  background: var(--gray-bg);
+  font: inherit; font-size: 1.0625em; color: #000;
+  transition: border-color .2s, background .2s;
+}
+.field__input:focus { outline: none; background: #fff; border-color: var(--blue); border-left-color: var(--blue); }
+.field__input--area { min-height: 6.5em; resize: vertical; }
+.field__input::placeholder { color: rgba(0, 0, 0, .4); }
+
+.consent {
+  display: flex; align-items: flex-start; gap: .75em;
+  margin-top: 1.25em;
+  font-size: .9em; line-height: 1.4; color: rgba(0, 0, 0, .6);
+}
+.consent input { width: 1.25em; height: 1.25em; margin: .05em 0 0; flex: none; accent-color: var(--blue); }
+.consent a { text-decoration: underline; color: var(--blue); }
+
+.modal__submit {
+  display: flex; align-items: center; justify-content: center; gap: .6em;
+  width: 100%; margin-top: 1.5em;
+  padding: 1em;
+  border: 0; border-radius: .5em;
+  background: var(--pink);
+  box-shadow: var(--shadow-btn);
+  font: inherit; font-size: 1.25em; color: #fff;
+  cursor: pointer;
+  transition: filter .2s;
+}
+.modal__submit:hover { filter: brightness(1.08); }
+.tabs__panel .modal__submit { margin-top: .6em; }
+.modal__submit--whatsapp { background: #1fa855; }
+
+.field__req { color: var(--pink-line); }
+
+/* Validation errors */
+.field__error {
+  display: flex; align-items: flex-start; gap: .35em;
+  font-size: .9em; line-height: 1.3; color: #c62f3b;
+}
+.field__error::before {
+  /* lucide "circle-alert", tinted with the text colour */
+  content: ""; flex: none;
+  width: 1.1em; height: 1.1em; margin-top: .05em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.is-invalid .field__input { background: #fdf1f2; border-color: #e7a3aa; border-left-color: #c62f3b; }
+.is-invalid .field__input:focus { background: #fff; border-color: #c62f3b; }
+.consent { flex-wrap: wrap; }
+.consent > span:not(.field__error) { flex: 1; }
+.consent .field__error { flex-basis: 100%; padding-left: 2.2em; font-size: 1em; }
+.is-invalid.consent input { outline: 2px solid #c62f3b; outline-offset: 1px; }
+
+@media (max-width: 600px) {
+  .modal__box { padding: 2.5em 1.25em 1.5em; }
+  .modal__title { font-size: 2em; }
+  .modal__grid { grid-template-columns: 1fr; }
+  .tabs__tab { flex-direction: column; gap: .3em; font-size: 1em; }
+  .tabs__phone { font-size: 1.9em; }
 }
