@@ -27,7 +27,7 @@
     </div>
     <nav class="container nav" aria-label="Hlavné menu">
       <a href="#sluzby">Sluzby</a>
-      <a href="#cennik">Cennik</a>
+      <a href="/cennik/">Cennik</a>
       <a href="#o-nas">O Nas</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
@@ -66,7 +66,7 @@
     <div class="container section__content">
       <div class="section__head">
         <h2 class="section-title">Naše služby</h2>
-        <a href="#cennik" class="btn btn--blue">Všetky služby</a>
+        <a href="/cennik/" class="btn btn--blue">Všetky služby</a>
       </div>
       <div class="services__grid">
         <article class="card card--service">
@@ -119,14 +119,26 @@
     </div>
   </section>
 
-  <!-- Price list (edited in /admin, loaded from /api/prices) -->
-  <section class="section pricing" id="cennik">
-    <div class="container section__content">
-      <h2 class="section-title">Cenník</h2>
-      <div class="pricing__grid" id="pricing-list" aria-live="polite">
-        <p class="pricing__empty">Cenník sa načítava…</p>
+  <!-- Pricing promo -->
+  <section class="promo">
+    <div class="container">
+      <div class="promo__box">
+        <div class="promo__text">
+          <p class="promo__eyebrow">Cenník</p>
+          <h2 class="promo__title">Ceny bez prekvapení</h2>
+          <p class="promo__lead">Po vyšetrení vám pripravíme plán liečby s presnou cenou, aby ste vedeli, s čím počítať, ešte predtým, ako začneme. Pri rozsiahlejšej liečbe sa dá dohodnúť aj platba po častiach.</p>
+          <a href="#kontakt" class="btn btn--pink">Objednať sa na konzultáciu</a>
+        </div>
+        <div class="promo__card">
+          <svg class="promo__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 3v5h5M9 13h6M9 17h6"/>
+          </svg>
+          <h3 class="promo__card-title">Všetky ceny na jednom mieste</h3>
+          <p class="promo__card-text">Orientačné ceny našich služieb nájdete v online cenníku.</p>
+          <a href="/cennik/" class="btn btn--white promo__card-btn">Otvoriť cenník</a>
+        </div>
       </div>
-      <p class="pricing__note" id="pricing-note" hidden></p>
     </div>
   </section>
 
@@ -202,7 +214,6 @@
 
   <footer class="footer"></footer>
 
-  <script src="pricing.js" defer></script>
 
 </body>
 </html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cenník – Zircon, zubná klinika Moldava nad Bodvou</title>
+  <meta name="description" content="Cenník služieb zubnej kliniky Zircon v Moldave nad Bodvou: vyšetrenie, dentálna hygiena, implantáty, chirurgia, protetika.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__top">
+      <a href="/" class="logo" aria-label="Zircon – domov">
+        <img src="/assets/logo.svg" alt="zircon" width="182" height="48">
+      </a>
+      <div class="header__contact">
+        <img src="/assets/icon-pin.svg" alt="" class="icon">
+        <div>
+          <div class="header__city">Moldava nad Bodvou</div>
+          <a class="header__phone" href="tel:+421949112343">+421 949 112 343</a>
+        </div>
+      </div>
+    </div>
+    <nav class="container nav" aria-label="Hlavné menu">
+      <a href="/#sluzby">Sluzby</a>
+      <a href="/cennik/" aria-current="page">Cennik</a>
+      <a href="/#o-nas">O Nas</a>
+      <a href="/#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Price list (edited in /admin, loaded from /api/prices) -->
+    <section class="section pricing">
+      <div class="container section__content">
+        <h1 class="section-title">Cenník</h1>
+        <div class="pricing__grid" id="pricing-list" aria-live="polite">
+          <p class="pricing__empty">Cenník sa načítava…</p>
+        </div>
+        <p class="pricing__note" id="pricing-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="section section--gray pricing-cta">
+      <div class="container pricing-cta__inner">
+        <div>
+          <h2 class="termin__title">Dohodnúť termín</h2>
+          <p class="termin__text">Zavolajte nám alebo nám napíšte – nájdeme vám vhodný termín.</p>
+        </div>
+        <div class="pricing-cta__actions">
+          <a href="tel:+421949112343" class="btn btn--blue">+421 949 112 343</a>
+          <a href="/#kontakt" class="btn btn--pink">Kontakt</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="/pricing.js" defer></script>
+</body>
+</html>

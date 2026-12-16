@@ -292,6 +292,64 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul { margin: 0; padding: 0; }
 .price-row__price { font-weight: 500; color: var(--blue); white-space: nowrap; }
 .price-row__note { grid-column: 1 / -1; margin-top: .25rem; font-size: 1.25rem; color: rgba(0, 0, 0, .55); }
 .pricing__note, .pricing__empty { font-size: 1.5rem; line-height: 1.17; color: rgba(0, 0, 0, .6); }
+.pricing { padding-block: 3rem 5rem; }
+.pricing-cta { padding: 4rem 0; }
+.pricing-cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0 3.75rem;
+}
+.pricing-cta__inner .termin__text { margin-top: 1rem; }
+.pricing-cta__actions { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.nav a[aria-current="page"] { color: var(--blue); }
+
+/* ---------- Pricing promo (landing → /cennik/) ---------- */
+.promo { padding: 5rem 0; }
+.promo__box {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 5rem;
+  padding: 5rem 3.75rem;
+  border-radius: 2rem;
+  background: linear-gradient(115deg, var(--blue) 0%, #5a4f93 55%, #8a3f86 100%);
+  color: #fff;
+  box-shadow: var(--shadow-card);
+}
+.promo__text { display: flex; flex-direction: column; gap: 2rem; }
+.promo__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.promo__eyebrow::before { content: ""; width: 2.5rem; height: .125rem; background: currentColor; }
+.promo__title { font-size: 4rem; font-weight: 600; line-height: 1.17; letter-spacing: -.03em; }
+.promo__lead { font-size: 2rem; line-height: 1.4; color: rgba(255, 255, 255, .85); }
+
+.promo__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 4rem 3rem;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, .12);
+  text-align: center;
+}
+.promo__icon { width: 4rem; height: 4rem; }
+.promo__card-title { font-size: 2.5rem; font-weight: 600; line-height: 1.17; }
+.promo__card-text { font-size: 1.75rem; line-height: 1.4; color: rgba(255, 255, 255, .8); }
+
+.btn--white { background: #fff; color: var(--blue); }
+.promo__card-btn { align-self: center; margin-top: 1rem; }
 
 /* ---------- About ---------- */
 .about { overflow: hidden; }
@@ -396,6 +454,8 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul { margin: 0; padding: 0; }
   .section__content, .benefits .section__content { padding-inline: 0; }
   .services__grid { grid-template-columns: repeat(2, 1fr); }
   .pricing__grid { grid-template-columns: 1fr; }
+  .pricing-cta__inner { padding: 0; }
+  .promo__box { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 2.4rem; }
 
   .benefits__body { flex-direction: column; align-items: center; }
   .benefits__image { margin: 0; width: min(40rem, 100%); flex: none; }
