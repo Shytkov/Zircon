@@ -74,12 +74,183 @@
               </div>
             </div>
             <img
-              class="service__image"
-              src="/assets/illustrations/service-xray.svg"
-              alt=""
-              width="400"
-              height="400"
+              class="service__image service__image--wide"
+              src="/assets/illustrations/xray-hero-800.jpg"
+              srcset="
+                /assets/illustrations/xray-hero-800.jpg   800w,
+                /assets/illustrations/xray-hero-1200.jpg 1200w
+              "
+              sizes="(max-width: 900px) 100vw, 45vw"
+              alt="Ilustrácia: pacient v prístroji na panoramatický röntgen a lekár pri ovládacom paneli"
+              width="1200"
+              height="800"
             />
+          </div>
+        </div>
+      </section>
+
+      <!-- What it is -->
+      <section class="section service-part">
+        <div class="container section__content">
+          <div class="service-part__split">
+            <div class="service-part__text">
+              <p class="service-part__eyebrow">
+                <i data-lucide="scan-line" aria-hidden="true"></i>O vyšetrení
+              </p>
+              <h2 class="service-part__title">Celý chrup na jednej snímke</h2>
+              <p class="service-part__lead">
+                Panoramatický röntgen (OPG) zachytí na jednej snímke oba zubné oblúky, čeľustné kosti,
+                čeľustné kĺby aj prinosové dutiny. Lekár na ňom uvidí aj to, čo pri bežnej prehliadke nie je
+                vidieť – skrytý kaz, zápal pod koreňom zuba alebo zub, ktorý sa ešte neprerezal.
+              </p>
+            </div>
+            <img
+              class="service-part__image"
+              src="/assets/photos/rtg-pacient-800.webp"
+              srcset="/assets/photos/rtg-pacient-800.webp 800w, /assets/photos/rtg-pacient-1600.webp 1600w"
+              sizes="(max-width: 900px) 100vw, 45vw"
+              alt="Pacient počas panoramatického röntgenu v prístroji"
+              width="1600"
+              height="1067"
+            />
+          </div>
+          <ul class="service-facts">
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="timer" aria-hidden="true"></i>
+              <span><strong>Pár sekúnd</strong> trvá samotné snímanie</span>
+            </li>
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              <span><strong>Nízka dávka</strong> žiarenia vďaka digitálnej technike</span>
+            </li>
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="hand-heart" aria-hidden="true"></i>
+              <span><strong>Bez bolesti</strong> a bez akejkoľvek prípravy</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- When it is needed -->
+      <section class="section section--gray service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow">
+            <i data-lucide="stethoscope" aria-hidden="true"></i>Kedy ho odporúčame
+          </p>
+          <h2 class="service-part__title">Keď potrebujeme vidieť viac</h2>
+          <ul class="service-grid">
+            <li class="card">
+              <h3 class="card__title">Vstupné vyšetrenie</h3>
+              <p class="card__text">Prvý pohľad na stav celého chrupu pred plánovaním liečby.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Zuby múdrosti</h3>
+              <p class="card__text">Poloha a smer rastu zubov, ktoré ešte nie sú prerezané.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Implantáty a chirurgia</h3>
+              <p class="card__text">Množstvo kosti a priebeh nervov pred zákrokom.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Bolesť bez zjavnej príčiny</h3>
+              <p class="card__text">Zápaly, cysty a skryté kazy, ktoré nie sú vidieť voľným okom.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- How it goes -->
+      <section class="section service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow"><i data-lucide="list-checks" aria-hidden="true"></i>Priebeh</p>
+          <h2 class="service-part__title">Ako vyšetrenie prebieha</h2>
+          <ol class="service-steps">
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/rtg-priprava-800.webp"
+                alt="Pacient s ochrannou zásterou pred prístrojom"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">1</span>
+              <h3 class="card__title">Príprava</h3>
+              <p class="card__text">Odložíte si okuliare, náušnice, retiazku a iné kovové predmety.</p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/rtg-nastavenie-800.webp"
+                alt="Asistent nastavuje pacienta v prístroji"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">2</span>
+              <h3 class="card__title">Nastavenie</h3>
+              <p class="card__text">Postavíte sa do prístroja a zľahka zahryznete do plastového držiaka.</p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/rtg-snimanie-800.webp"
+                alt="Pacient v prístroji počas snímania"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">3</span>
+              <h3 class="card__title">Snímanie</h3>
+              <p class="card__text">Rameno prístroja prejde okolo hlavy. Stačí chvíľu stáť bez pohnutia.</p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/rtg-vysledok-800.webp"
+                alt="Lekárka ukazuje pacientke panoramatickú snímku"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">4</span>
+              <h3 class="card__title">Výsledok</h3>
+              <p class="card__text">Snímka je hneď v počítači a lekár ju s vami prejde.</p>
+            </li>
+          </ol>
+          <p class="service-note">
+            <i data-lucide="info" aria-hidden="true"></i>Ak ste tehotná alebo môžete byť, povedzte nám to pred
+            vyšetrením.
+          </p>
+        </div>
+      </section>
+
+      <!-- Price -->
+      <section class="section section--gray service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow"><i data-lucide="badge-euro" aria-hidden="true"></i>Cena</p>
+          <h2 class="service-part__title">Koľko to stojí</h2>
+          <div class="price-table__wrap">
+            <table class="price-table price-table--two">
+              <thead>
+                <tr>
+                  <th class="price-table__name">Výkon</th>
+                  <th class="price-table__price">Poistenec</th>
+                  <th class="price-table__price">Priama platba</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="price-table__name">Panoramatický RTG snímok</td>
+                  <td class="price-table__price">20 €</td>
+                  <td class="price-table__price">35 €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="service__actions">
+            <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
+            <a href="/cennik/" class="btn btn--blue">Celý cenník</a>
           </div>
         </div>
       </section>
