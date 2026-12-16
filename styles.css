@@ -603,6 +603,123 @@ ul {
   color: var(--blue);
 }
 
+/* ---------- Insurers (logos of partner health insurers) ---------- */
+.insurers {
+  padding: 5rem 0 0;
+}
+.insurers__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  align-items: center;
+  gap: 5rem;
+  padding-inline: 3.75rem;
+}
+.insurers__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.insurers__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.insurers__eyebrow::before {
+  content: '';
+  width: 2.5rem;
+  height: 0.125rem;
+  background: var(--pink-line);
+}
+.insurers__title {
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.05em;
+  color: var(--blue-title);
+}
+.insurers__lead {
+  font-size: 2rem;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.7);
+}
+/* VšZP has a long wordmark, so its card is wider */
+.insurers__list {
+  display: grid;
+  grid-template-columns: 1fr 1.9fr 1fr;
+  gap: 2rem;
+  list-style: none;
+}
+.insurers__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10rem;
+  padding: 2rem;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.insurers__item:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: var(--shadow-soft);
+}
+.insurers__item:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.insurers__item img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 4.5rem;
+}
+.insurers__item--wide img {
+  max-height: none;
+}
+
+@media (max-width: 900px) {
+  .insurers__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-inline: 0;
+  }
+  .insurers__title {
+    font-size: 4.8rem;
+  }
+  .insurers__eyebrow {
+    font-size: 1.6rem;
+  }
+  .insurers__lead {
+    font-size: 2rem;
+  }
+  .insurers__item {
+    height: 14rem;
+  }
+  .insurers__item img {
+    max-height: 6rem;
+  }
+}
+@media (max-width: 520px) {
+  .insurers__list {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .insurers__item {
+    height: 9rem;
+  }
+  .insurers__item img {
+    max-width: 70%;
+    max-height: 4.5rem;
+  }
+}
+
 /* ---------- Pricing promo (landing → /cennik/) ---------- */
 .promo {
   padding: 5rem 0;

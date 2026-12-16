@@ -32,6 +32,31 @@ test('home page', async ({ page, baseURL }) => {
   expect(errors).toEqual([]);
 });
 
+test('home page shows partner health insurers', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('section.insurers');
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText('S vašou poisťovňou sa dohodneme');
+  const logos = section.locator('.insurers__item img');
+  await expect(logos).toHaveCount(3);
+  for (const logo of await logos.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await expect(logo).toBeVisible();
+    await expect(logo).not.toHaveAttribute('alt', '');
+    // The SVG really loaded (a broken image has naturalWidth 0)
+    expect(await logo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
+  // Each logo links to its insurer's site in a new tab
+  const links = section.locator('a.insurers__item');
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute('href', /^https:\/\/www\.(dovera|vszp|union)\.sk\//);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', /noopener/);
+  }
+  // Sits right after the Benefits section
+  await expect(page.locator('section.benefits + section.insurers')).toHaveCount(1);
+});
+
 test('price list page', async ({ page, baseURL }) => {
   const errors = collectErrors(page, baseURL);
   await page.goto('/cennik/');
