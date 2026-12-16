@@ -1,2 +1,11 @@
 scripts
 .claude
+tests
+playwright.config.js
+eslint.config.js
+.prettierrc.json
+.prettierignore
+.stylelintrc.json
+.htmlvalidate.json
+test-results
+playwright-report

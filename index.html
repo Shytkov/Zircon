@@ -1,284 +1,429 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zircon – zubná klinika, Moldava nad Bodvou</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="container header__top">
-      <a href="#" class="logo" aria-label="Zircon – domov">
-        <img src="assets/logo.svg" alt="zircon" width="182" height="48">
-      </a>
-      <div class="header__contact">
-        <img src="assets/icon-pin.svg" alt="" class="icon">
-        <div>
-          <div class="header__city">Moldava nad Bodvou</div>
-          <a class="header__phone" href="tel:+421949112343">+421 949 112 343</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zircon – zubná klinika, Moldava nad Bodvou</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container header__top">
+        <a href="#" class="logo" aria-label="Zircon – domov">
+          <img src="assets/logo.svg" alt="zircon" width="182" height="48" />
+        </a>
+        <div class="header__contact">
+          <img src="assets/icon-pin.svg" alt="" class="icon" />
+          <div>
+            <div class="header__city">Moldava nad Bodvou</div>
+            <a class="header__phone" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          </div>
         </div>
       </div>
-    </div>
-    <nav class="container nav" aria-label="Hlavné menu">
-      <a href="#sluzby">Sluzby</a>
-      <a href="/cennik/">Cennik</a>
-      <a href="#o-nas">O Nas</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-  </header>
+      <nav class="container nav" aria-label="Hlavné menu">
+        <a href="#sluzby">Sluzby</a>
+        <a href="/cennik/">Cennik</a>
+        <a href="#o-nas">O Nas</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero__text">
-      <div class="hero__titles">
-        <p class="hero__eyebrow">Staráme sa o váš úsmev</p>
-        <h1 class="hero__title">Zaviazaní k <br>dokonalosti</h1>
-      </div>
-      <a href="#sluzby" class="btn btn--pink">Zobraziť naše služby</a>
-    </div>
-  </section>
-
-  <!-- Testimonial + booking -->
-  <section class="appointment">
-    <div class="container appointment__inner">
-      <figure class="feedback feedback--blue">
-        <span class="feedback__line"></span>
-        <blockquote>Moja rodina doktorovi Fischerovi úplne dôveruje, je s nami už roky a pri mnohých príležitostiach nám pomohol.</blockquote>
-        <span class="feedback__line"></span>
-        <figcaption class="signature">Pavel Shytkov</figcaption>
-      </figure>
-      <div class="termin">
-        <h2 class="termin__title">Dohodnúť termín</h2>
-        <p class="termin__text">Zanechajte svoje kontaktné údaje a určite vám zavoláme späť.</p>
-        <a href="#kontakt" class="btn btn--blue" data-modal-open>Dohodnúť</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section class="section section--gray services" id="sluzby">
-    <div class="container section__content">
-      <div class="section__head">
-        <h2 class="section-title">Naše služby</h2>
-        <a href="/cennik/" class="btn btn--blue">Všetky služby</a>
-      </div>
-      <div class="services__grid">
-        <article class="card card--service">
-          <img class="card__image" src="assets/illustrations/service-xray.svg" alt="" width="400" height="400" loading="lazy">
-          <h3 class="card__title">Panoramatický <br>röntgen</h3>
-          <p class="card__text">Hĺbkový pohľad na celý chrup vďaka technológiám novej generácie</p>
-        </article>
-        <article class="card card--service">
-          <img class="card__image" src="assets/illustrations/service-hygiene.svg" alt="" width="400" height="400" loading="lazy">
-          <h3 class="card__title">Dentálna<br>hygiena</h3>
-          <p class="card__text">Zdravý úsmev začína pri dôkladnom čistení</p>
-        </article>
-        <article class="card card--service">
-          <img class="card__image" src="assets/illustrations/service-implant.svg" alt="" width="400" height="400" loading="lazy">
-          <h3 class="card__title">Zubné <br>implantáty</h3>
-          <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
-        </article>
-        <article class="card card--service">
-          <img class="card__image" src="assets/illustrations/service-surgery.svg" alt="" width="400" height="400" loading="lazy">
-          <h3 class="card__title">Zubná<br>chirurgia</h3>
-          <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
-        </article>
-        <article class="card card--service">
-          <img class="card__image" src="assets/illustrations/service-whitening.svg" alt="" width="400" height="400" loading="lazy">
-          <h3 class="card__title">Bielenie <br>zubov</h3>
-          <p class="card__text">Bezpečný spôsob, ako rozžiariť váš úsmev</p>
-        </article>
-        <article class="card card--service">
-          <img class="card__image" src="assets/illustrations/service-bridge.svg" alt="" width="400" height="400" loading="lazy">
-          <h3 class="card__title">Korunky a <br>mostíky</h3>
-          <p class="card__text">Estetická náhrada zubu bez kovu – pevná a prirodzená</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Benefits -->
-  <section class="section section--gray benefits">
-    <div class="container section__content">
-      <h2 class="section-title">Benefity</h2>
-      <div class="benefits__body">
-        <img class="benefits__image" src="assets/dental-chair.png" alt="Izometrická ilustrácia zubného kresla" width="640" height="643">
-        <ul class="benefits__list">
-          <li class="card card--accent">Všetko na <br>jednom mieste</li>
-          <li class="card card--accent">Špičkové <br>technológie</li>
-          <li class="card card--accent">Špičkové <br>technológie</li>
-          <li class="card card--accent">Bezbolestné <br>zákroky</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing promo -->
-  <section class="promo">
-    <div class="container">
-      <div class="promo__box">
-        <div class="promo__text">
-          <p class="promo__eyebrow">Cenník</p>
-          <h2 class="promo__title">Ceny bez prekvapení</h2>
-          <p class="promo__lead">Po vyšetrení vám pripravíme plán liečby s presnou cenou, aby ste vedeli, s čím počítať, ešte predtým, ako začneme. Pri rozsiahlejšej liečbe sa dá dohodnúť aj platba po častiach.</p>
-          <a href="#kontakt" class="btn btn--pink" data-modal-open>Objednať sa na konzultáciu</a>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__text">
+        <div class="hero__titles">
+          <p class="hero__eyebrow">Staráme sa o váš úsmev</p>
+          <h1 class="hero__title">Zaviazaní k <br />dokonalosti</h1>
         </div>
-        <div class="promo__card">
-          <i data-lucide="file-text" class="promo__icon" aria-hidden="true"></i>
-          <h3 class="promo__card-title">Všetky ceny na jednom mieste</h3>
-          <p class="promo__card-text">Orientačné ceny našich služieb nájdete v online cenníku.</p>
-          <a href="/cennik/" class="btn btn--white promo__card-btn">Otvoriť cenník</a>
+        <a href="#sluzby" class="btn btn--pink">Zobraziť naše služby</a>
+      </div>
+    </section>
+
+    <!-- Testimonial + booking -->
+    <section class="appointment">
+      <div class="container appointment__inner">
+        <figure class="feedback feedback--blue">
+          <span class="feedback__line"></span>
+          <blockquote>
+            Moja rodina doktorovi Fischerovi úplne dôveruje, je s nami už roky a pri mnohých príležitostiach
+            nám pomohol.
+          </blockquote>
+          <span class="feedback__line"></span>
+          <figcaption class="signature">Pavel Shytkov</figcaption>
+        </figure>
+        <div class="termin">
+          <h2 class="termin__title">Dohodnúť termín</h2>
+          <p class="termin__text">Zanechajte svoje kontaktné údaje a určite vám zavoláme späť.</p>
+          <a href="#kontakt" class="btn btn--blue" data-modal-open>Dohodnúť</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About -->
-  <section class="about" id="o-nas">
-    <div class="container about__inner">
-      <h2 class="section-title about__title">O Nas</h2>
-      <div class="about__row">
-      <figure class="feedback feedback--white">
-        <span class="feedback__line"></span>
-        <blockquote>Verím, že zdravý úsmev dokáže meniť životy. Preto ku každému pacientovi pristupujem s rešpektom, trpezlivosťou a úprimnou snahou pomôcť.</blockquote>
-        <span class="feedback__line"></span>
-        <figcaption class="signature">Miklós Volujko</figcaption>
-      </figure>
-      <div class="about__media">
-        <img class="about__arc" src="assets/about-arc.svg" alt="">
-        <img class="about__photo" src="assets/doctor.png" alt="Zubný lekár s prekríženými rukami" width="758" height="758">
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="contact" id="kontakt">
-    <div class="container contact__inner">
-    <h2 class="section-title section-title--pink">Kontakt</h2>
-    <div class="contact__row">
-      <div class="map">
-        <iframe class="map__frame" title="Mapa – Rožňavská 605, 045 01 Moldava nad Bodvou"
-          src="https://maps.google.com/maps?q=Ro%C5%BE%C5%88avsk%C3%A1+605,+045+01+Moldava+nad+Bodvou&amp;hl=sk&amp;z=16&amp;output=embed"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
-      <div class="timetable">
-        <h3 class="timetable__title">Otvorené</h3>
-        <dl class="timetable__grid">
-          <dt>Pondelok</dt><dd>8:00-15:00</dd>
-          <dt>Utorok</dt><dd>8:00-15:00</dd>
-          <dt>Streda</dt><dd>8:00-15:00</dd>
-          <dt>Štvrtok</dt><dd>8:00-15:00</dd>
-          <dt>Piatok</dt><dd>8:00-13:00</dd>
-          <dt>Sobota</dt><dd>neordinuje</dd>
-          <dt>Nedeľa</dt><dd>neordinuje</dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="info-row">
-      <div class="info">
-        <img src="assets/icon-phone.svg" alt="" class="icon">
-        <h4 class="info__title">Telefón</h4>
-        <a class="info__text" href="tel:+421949112343">+421 949 112 343</a>
-      </div>
-      <div class="info">
-        <img src="assets/icon-address.svg" alt="" class="icon">
-        <h4 class="info__title">Adresa</h4>
-        <p class="info__text">045 01&nbsp; Moldava nad Bodvou<br>Rožňavská&nbsp; 605</p>
-      </div>
-      <div class="info">
-        <img src="assets/icon-mail.svg" alt="" class="icon">
-        <h4 class="info__title">E-mail</h4>
-        <a class="info__text" href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
-      </div>
-      <div class="info">
-        <img src="assets/icon-globe.svg" alt="" class="icon">
-        <h4 class="info__title">Sociálne siete</h4>
-        <div class="info__social">
-          <a href="https://www.facebook.com/zubna.ambulancia.zircon/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.svg" alt=""></a>
-          <a href="#" aria-label="Instagram"><img src="assets/icon-instagram.svg" alt=""></a>
+    <!-- Services -->
+    <section class="section section--gray services" id="sluzby">
+      <div class="container section__content">
+        <div class="section__head">
+          <h2 class="section-title">Naše služby</h2>
+          <a href="/cennik/" class="btn btn--blue">Všetky služby</a>
+        </div>
+        <div class="services__grid">
+          <article class="card card--service">
+            <img
+              class="card__image"
+              src="assets/illustrations/service-xray.svg"
+              alt=""
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Panoramatický <br />röntgen</h3>
+            <p class="card__text">Hĺbkový pohľad na celý chrup vďaka technológiám novej generácie</p>
+          </article>
+          <article class="card card--service">
+            <img
+              class="card__image"
+              src="assets/illustrations/service-hygiene.svg"
+              alt=""
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Dentálna<br />hygiena</h3>
+            <p class="card__text">Zdravý úsmev začína pri dôkladnom čistení</p>
+          </article>
+          <article class="card card--service">
+            <img
+              class="card__image"
+              src="assets/illustrations/service-implant.svg"
+              alt=""
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Zubné <br />implantáty</h3>
+            <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
+          </article>
+          <article class="card card--service">
+            <img
+              class="card__image"
+              src="assets/illustrations/service-surgery.svg"
+              alt=""
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Zubná<br />chirurgia</h3>
+            <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
+          </article>
+          <article class="card card--service">
+            <img
+              class="card__image"
+              src="assets/illustrations/service-whitening.svg"
+              alt=""
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Bielenie <br />zubov</h3>
+            <p class="card__text">Bezpečný spôsob, ako rozžiariť váš úsmev</p>
+          </article>
+          <article class="card card--service">
+            <img
+              class="card__image"
+              src="assets/illustrations/service-bridge.svg"
+              alt=""
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Korunky a <br />mostíky</h3>
+            <p class="card__text">Estetická náhrada zubu bez kovu – pevná a prirodzená</p>
+          </article>
         </div>
       </div>
-    </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="footer"></footer>
-
-  <!-- Booking popup -->
-  <dialog class="modal" id="booking-modal" aria-labelledby="booking-title">
-    <div class="modal__box">
-      <button class="modal__close" type="button" data-modal-close aria-label="Zavrieť">
-        <i data-lucide="x" aria-hidden="true"></i>
-      </button>
-
-      <div class="modal__head">
-        <h2 class="modal__title" id="booking-title">Dohodnúť termín</h2>
-        <span class="modal__line"></span>
-        <p class="modal__lead">Vyberte si, ako nás chcete kontaktovať.</p>
+    <!-- Benefits -->
+    <section class="section section--gray benefits">
+      <div class="container section__content">
+        <h2 class="section-title">Benefity</h2>
+        <div class="benefits__body">
+          <img
+            class="benefits__image"
+            src="assets/dental-chair.png"
+            alt="Izometrická ilustrácia zubného kresla"
+            width="640"
+            height="643"
+          />
+          <ul class="benefits__list">
+            <li class="card card--accent">Všetko na <br />jednom mieste</li>
+            <li class="card card--accent">Špičkové <br />technológie</li>
+            <li class="card card--accent">Špičkové <br />technológie</li>
+            <li class="card card--accent">Bezbolestné <br />zákroky</li>
+          </ul>
+        </div>
       </div>
+    </section>
 
-      <div class="tabs" role="tablist" aria-label="Spôsob kontaktu">
-        <button class="tabs__tab" type="button" role="tab" id="tab-callback" aria-controls="panel-callback" aria-selected="true"><i data-lucide="phone-incoming" aria-hidden="true"></i>Zavolajte mi</button>
-        <button class="tabs__tab" type="button" role="tab" id="tab-call" aria-controls="panel-call" aria-selected="false" tabindex="-1"><i data-lucide="phone" aria-hidden="true"></i>Zavolať</button>
-        <button class="tabs__tab" type="button" role="tab" id="tab-whatsapp" aria-controls="panel-whatsapp" aria-selected="false" tabindex="-1"><i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp</button>
+    <!-- Pricing promo -->
+    <section class="promo">
+      <div class="container">
+        <div class="promo__box">
+          <div class="promo__text">
+            <p class="promo__eyebrow">Cenník</p>
+            <h2 class="promo__title">Ceny bez prekvapení</h2>
+            <p class="promo__lead">
+              Po vyšetrení vám pripravíme plán liečby s presnou cenou, aby ste vedeli, s čím počítať, ešte
+              predtým, ako začneme. Pri rozsiahlejšej liečbe sa dá dohodnúť aj platba po častiach.
+            </p>
+            <a href="#kontakt" class="btn btn--pink" data-modal-open>Objednať sa na konzultáciu</a>
+          </div>
+          <div class="promo__card">
+            <i data-lucide="file-text" class="promo__icon" aria-hidden="true"></i>
+            <h3 class="promo__card-title">Všetky ceny na jednom mieste</h3>
+            <p class="promo__card-text">Orientačné ceny našich služieb nájdete v online cenníku.</p>
+            <a href="/cennik/" class="btn btn--white promo__card-btn">Otvoriť cenník</a>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="tabs__panel" role="tabpanel" id="panel-callback" aria-labelledby="tab-callback">
-        <p class="tabs__text">Nechajte nám svoje údaje a ozveme sa vám späť.</p>
-      <form class="modal__form" id="booking-form" novalidate>
+    <!-- About -->
+    <section class="about" id="o-nas">
+      <div class="container about__inner">
+        <h2 class="section-title about__title">O Nas</h2>
+        <div class="about__row">
+          <figure class="feedback feedback--white">
+            <span class="feedback__line"></span>
+            <blockquote>
+              Verím, že zdravý úsmev dokáže meniť životy. Preto ku každému pacientovi pristupujem s rešpektom,
+              trpezlivosťou a úprimnou snahou pomôcť.
+            </blockquote>
+            <span class="feedback__line"></span>
+            <figcaption class="signature">Miklós Volujko</figcaption>
+          </figure>
+          <div class="about__media">
+            <img class="about__arc" src="assets/about-arc.svg" alt="" />
+            <img
+              class="about__photo"
+              src="assets/doctor.png"
+              alt="Zubný lekár s prekríženými rukami"
+              width="758"
+              height="758"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="modal__grid">
-          <label class="field">
-            <span class="field__label">Meno a priezvisko <span class="field__req" aria-hidden="true">*</span></span>
-            <input class="field__input" type="text" name="name" autocomplete="name" required>
-          </label>
-          <label class="field">
-            <span class="field__label">Telefón <span class="field__req" aria-hidden="true">*</span></span>
-            <input class="field__input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+421 xxx xxx xxx" maxlength="20" required>
-          </label>
-          <label class="field field--wide">
-            <span class="field__label">S čím vám môžeme pomôcť?</span>
-            <textarea class="field__input field__input--area" name="message" rows="4" placeholder="Opíšte, s čím vám môžeme pomôcť…"></textarea>
-          </label>
+    <!-- Contact -->
+    <section class="contact" id="kontakt">
+      <div class="container contact__inner">
+        <h2 class="section-title section-title--pink">Kontakt</h2>
+        <div class="contact__row">
+          <div class="map">
+            <iframe
+              class="map__frame"
+              title="Mapa – Rožňavská 605, 045 01 Moldava nad Bodvou"
+              src="https://maps.google.com/maps?q=Ro%C5%BE%C5%88avsk%C3%A1+605,+045+01+Moldava+nad+Bodvou&amp;hl=sk&amp;z=16&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="timetable">
+            <h3 class="timetable__title">Otvorené</h3>
+            <dl class="timetable__grid">
+              <dt>Pondelok</dt>
+              <dd>8:00-15:00</dd>
+              <dt>Utorok</dt>
+              <dd>8:00-15:00</dd>
+              <dt>Streda</dt>
+              <dd>8:00-15:00</dd>
+              <dt>Štvrtok</dt>
+              <dd>8:00-15:00</dd>
+              <dt>Piatok</dt>
+              <dd>8:00-13:00</dd>
+              <dt>Sobota</dt>
+              <dd>neordinuje</dd>
+              <dt>Nedeľa</dt>
+              <dd>neordinuje</dd>
+            </dl>
+          </div>
         </div>
 
-        <label class="consent">
-          <input type="checkbox" name="consent" required>
-          <span>Súhlasím so spracúvaním kontaktných údajov spoločnosťou VLADE s.r.o. na účel vybavenia môjho dopytu. <a href="#" target="_blank" rel="noopener">Ochrana osobných údajov</a>.</span>
-        </label>
-
-        <button class="modal__submit" type="submit"><i data-lucide="send" aria-hidden="true"></i>Odoslať správu</button>
-      </form>
+        <div class="info-row">
+          <div class="info">
+            <img src="assets/icon-phone.svg" alt="" class="icon" />
+            <h4 class="info__title">Telefón</h4>
+            <a class="info__text" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          </div>
+          <div class="info">
+            <img src="assets/icon-address.svg" alt="" class="icon" />
+            <h4 class="info__title">Adresa</h4>
+            <p class="info__text">045 01&nbsp; Moldava nad Bodvou<br />Rožňavská&nbsp; 605</p>
+          </div>
+          <div class="info">
+            <img src="assets/icon-mail.svg" alt="" class="icon" />
+            <h4 class="info__title">E-mail</h4>
+            <a class="info__text" href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
+          </div>
+          <div class="info">
+            <img src="assets/icon-globe.svg" alt="" class="icon" />
+            <h4 class="info__title">Sociálne siete</h4>
+            <div class="info__social">
+              <a
+                href="https://www.facebook.com/zubna.ambulancia.zircon/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Facebook"
+                ><img src="assets/icon-facebook.svg" alt=""
+              /></a>
+              <a href="#" aria-label="Instagram"><img src="assets/icon-instagram.svg" alt="" /></a>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="tabs__panel" role="tabpanel" id="panel-call" aria-labelledby="tab-call" hidden>
-        <p class="tabs__text">Zavolajte nám v ordinačných hodinách. Pri akútnej bolesti sa vám budeme venovať prednostne.</p>
-        <a class="tabs__phone" href="tel:+421949112343">+421 949 112 343</a>
-        <p class="tabs__hours">Po – Št 8:00 – 15:00 · Pi 8:00 – 13:00</p>
-        <a class="modal__submit" href="tel:+421949112343"><i data-lucide="phone" aria-hidden="true"></i>Zavolať</a>
+    <footer class="footer"></footer>
+
+    <!-- Booking popup -->
+    <dialog class="modal" id="booking-modal" aria-labelledby="booking-title">
+      <div class="modal__box">
+        <button class="modal__close" type="button" data-modal-close aria-label="Zavrieť">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+
+        <div class="modal__head">
+          <h2 class="modal__title" id="booking-title">Dohodnúť termín</h2>
+          <span class="modal__line"></span>
+          <p class="modal__lead">Vyberte si, ako nás chcete kontaktovať.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Spôsob kontaktu">
+          <button
+            class="tabs__tab"
+            type="button"
+            role="tab"
+            id="tab-callback"
+            aria-controls="panel-callback"
+            aria-selected="true"
+          >
+            <i data-lucide="phone-incoming" aria-hidden="true"></i>Zavolajte mi
+          </button>
+          <button
+            class="tabs__tab"
+            type="button"
+            role="tab"
+            id="tab-call"
+            aria-controls="panel-call"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <i data-lucide="phone" aria-hidden="true"></i>Zavolať
+          </button>
+          <button
+            class="tabs__tab"
+            type="button"
+            role="tab"
+            id="tab-whatsapp"
+            aria-controls="panel-whatsapp"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp
+          </button>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-callback" aria-labelledby="tab-callback">
+          <p class="tabs__text">Nechajte nám svoje údaje a ozveme sa vám späť.</p>
+          <form class="modal__form" id="booking-form" novalidate>
+            <div class="modal__grid">
+              <label class="field">
+                <span class="field__label"
+                  >Meno a priezvisko <span class="field__req" aria-hidden="true">*</span></span
+                >
+                <input class="field__input" type="text" name="name" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Telefón <span class="field__req" aria-hidden="true">*</span></span>
+                <input
+                  class="field__input"
+                  type="tel"
+                  name="phone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="+421 xxx xxx xxx"
+                  maxlength="20"
+                  required
+                />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label">S čím vám môžeme pomôcť?</span>
+                <textarea
+                  class="field__input field__input--area"
+                  name="message"
+                  rows="4"
+                  placeholder="Opíšte, s čím vám môžeme pomôcť…"
+                ></textarea>
+              </label>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" required />
+              <span
+                >Súhlasím so spracúvaním kontaktných údajov spoločnosťou VLADE s.r.o. na účel vybavenia môjho
+                dopytu. <a href="#" target="_blank" rel="noopener">Ochrana osobných údajov</a>.</span
+              >
+            </label>
+
+            <button class="modal__submit" type="submit">
+              <i data-lucide="send" aria-hidden="true"></i>Odoslať správu
+            </button>
+          </form>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-call" aria-labelledby="tab-call" hidden>
+          <p class="tabs__text">
+            Zavolajte nám v ordinačných hodinách. Pri akútnej bolesti sa vám budeme venovať prednostne.
+          </p>
+          <a class="tabs__phone" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          <p class="tabs__hours">Po – Št 8:00 – 15:00 · Pi 8:00 – 13:00</p>
+          <a class="modal__submit" href="tel:+421949112343"
+            ><i data-lucide="phone" aria-hidden="true"></i>Zavolať</a
+          >
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" hidden>
+          <p class="tabs__text">
+            Napíšte nám na WhatsApp. Odpovieme vám čo najskôr, zvyčajne ešte v ten istý pracovný deň.
+          </p>
+          <a class="tabs__phone" href="https://wa.me/421949112343" target="_blank" rel="noopener"
+            >+421&nbsp;949&nbsp;112&nbsp;343</a
+          >
+          <a
+            class="modal__submit modal__submit--whatsapp"
+            href="https://wa.me/421949112343"
+            target="_blank"
+            rel="noopener"
+            ><i data-lucide="message-circle" aria-hidden="true"></i>Napísať na WhatsApp</a
+          >
+        </div>
       </div>
+    </dialog>
 
-      <div class="tabs__panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" hidden>
-        <p class="tabs__text">Napíšte nám na WhatsApp. Odpovieme vám čo najskôr, zvyčajne ešte v ten istý pracovný deň.</p>
-        <a class="tabs__phone" href="https://wa.me/421949112343" target="_blank" rel="noopener">+421 949 112 343</a>
-        <a class="modal__submit modal__submit--whatsapp" href="https://wa.me/421949112343" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i>Napísať na WhatsApp</a>
-      </div>
-
-    </div>
-  </dialog>
-
-  <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
-  <script>lucide.createIcons();</script>
-  <script src="modal.js"></script>
-
-
-</body>
+    <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+    <script src="modal.js"></script>
+  </body>
 </html>

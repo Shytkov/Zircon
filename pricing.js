@@ -18,13 +18,18 @@
   }
 
   function table(cat) {
-    var twoCols = cat.items.some(function (item) { return item.price2; });
+    var twoCols = cat.items.some(function (item) {
+      return item.price2;
+    });
     var wrap = el('div', 'price-table__wrap');
     var t = el('table', 'price-table' + (twoCols ? ' price-table--two' : ''));
     var head = el('tr');
     head.append(el('th', 'price-table__name', 'Výkon'));
     if (twoCols) {
-      head.append(el('th', 'price-table__price', 'Poistenec'), el('th', 'price-table__price', 'Priama platba'));
+      head.append(
+        el('th', 'price-table__price', 'Poistenec'),
+        el('th', 'price-table__price', 'Priama platba'),
+      );
     } else {
       head.append(el('th', 'price-table__price', 'Cena'));
     }
@@ -55,9 +60,13 @@
 
   function applyFilter(id) {
     var groups = list.querySelectorAll('.price-group');
-    var exists = Array.prototype.some.call(groups, function (g) { return g.id === id; });
+    var exists = Array.prototype.some.call(groups, function (g) {
+      return g.id === id;
+    });
     if (!exists) id = 'all';
-    Array.prototype.forEach.call(groups, function (g) { g.hidden = id !== 'all' && g.id !== id; });
+    Array.prototype.forEach.call(groups, function (g) {
+      g.hidden = id !== 'all' && g.id !== id;
+    });
     Array.prototype.forEach.call(nav.children, function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.filter === id));
     });
@@ -93,24 +102,33 @@
     var notes = [
       'Všetky ceny sú uvedené v eurách.',
       'Ak je namiesto sumy pomlčka (—), táto hodnota v cenníku nie je stanovená.',
-      'Výšku úhrady od poisťovne a konečnú cenu vašej liečby vám potvrdíme priamo v ambulancii.'
+      'Výšku úhrady od poisťovne a konečnú cenu vašej liečby vám potvrdíme priamo v ambulancii.',
     ];
     if (data.note) notes.unshift(data.note);
     var ul = document.getElementById('pricing-note-list');
     ul.replaceChildren();
-    notes.forEach(function (text) { ul.append(el('li', null, text)); });
+    notes.forEach(function (text) {
+      ul.append(el('li', null, text));
+    });
     info.hidden = false;
     var updated = data.updatedAt && new Date(data.updatedAt);
     if (updated && !isNaN(updated)) {
-      dateEl.textContent = 'Aktualizované ' + updated.toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric' });
+      dateEl.textContent =
+        'Aktualizované ' +
+        updated.toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric' });
       dateEl.hidden = false;
     }
   }
 
   fetch('/api/prices')
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
     .then(render)
     .catch(function () {
-      list.replaceChildren(el('p', 'pricing__empty', 'Cenník sa nepodarilo načítať. Zavolajte nám prosím na +421 949 112 343.'));
+      list.replaceChildren(
+        el('p', 'pricing__empty', 'Cenník sa nepodarilo načítať. Zavolajte nám prosím na +421 949 112 343.'),
+      );
     });
 })();

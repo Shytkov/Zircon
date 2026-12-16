@@ -1,78 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cenník – Zircon, zubná klinika Moldava nad Bodvou</title>
-  <meta name="description" content="Cenník služieb zubnej kliniky Zircon v Moldave nad Bodvou: vyšetrenie, dentálna hygiena, implantáty, chirurgia, protetika.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="container header__top">
-      <a href="/" class="logo" aria-label="Zircon – domov">
-        <img src="/assets/logo.svg" alt="zircon" width="182" height="48">
-      </a>
-      <div class="header__contact">
-        <img src="/assets/icon-pin.svg" alt="" class="icon">
-        <div>
-          <div class="header__city">Moldava nad Bodvou</div>
-          <a class="header__phone" href="tel:+421949112343">+421 949 112 343</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cenník – Zircon, zubná klinika Moldava nad Bodvou</title>
+    <meta
+      name="description"
+      content="Cenník služieb zubnej kliniky Zircon v Moldave nad Bodvou: vyšetrenie, dentálna hygiena, implantáty, chirurgia, protetika."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container header__top">
+        <a href="/" class="logo" aria-label="Zircon – domov">
+          <img src="/assets/logo.svg" alt="zircon" width="182" height="48" />
+        </a>
+        <div class="header__contact">
+          <img src="/assets/icon-pin.svg" alt="" class="icon" />
+          <div>
+            <div class="header__city">Moldava nad Bodvou</div>
+            <a class="header__phone" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          </div>
         </div>
       </div>
-    </div>
-    <nav class="container nav" aria-label="Hlavné menu">
-      <a href="/#sluzby">Sluzby</a>
-      <a href="/cennik/" aria-current="page">Cennik</a>
-      <a href="/#o-nas">O Nas</a>
-      <a href="/#kontakt">Kontakt</a>
-    </nav>
-  </header>
+      <nav class="container nav" aria-label="Hlavné menu">
+        <a href="/#sluzby">Sluzby</a>
+        <a href="/cennik/" aria-current="page">Cennik</a>
+        <a href="/#o-nas">O Nas</a>
+        <a href="/#kontakt">Kontakt</a>
+      </nav>
+    </header>
 
-  <main>
-    <!-- Price list (edited in /admin, loaded from /api/prices) -->
-    <section class="section pricing">
-      <div class="container section__content">
-        <div class="pricing__intro">
-          <h1 class="section-title">Cenník</h1>
-          <p class="pricing__lead">Prehľad cien stomatologických ošetrení pre poistencov aj pre pacientov s priamou platbou.</p>
-          <p class="pricing__date" id="pricing-date" hidden></p>
+    <main>
+      <!-- Price list (edited in /admin, loaded from /api/prices) -->
+      <section class="section pricing">
+        <div class="container section__content">
+          <div class="pricing__intro">
+            <h1 class="section-title">Cenník</h1>
+            <p class="pricing__lead">
+              Prehľad cien stomatologických ošetrení pre poistencov aj pre pacientov s priamou platbou.
+            </p>
+            <p class="pricing__date" id="pricing-date" hidden></p>
+          </div>
+          <nav class="pricing__nav" id="pricing-nav" aria-label="Kategórie cenníka"></nav>
+          <details class="pricing__info" id="pricing-note" hidden>
+            <summary class="pricing__info-toggle">
+              <i data-lucide="info" aria-hidden="true"></i>Ako čítať cenník<i
+                data-lucide="chevron-down"
+                class="pricing__info-chevron"
+                aria-hidden="true"
+              ></i>
+            </summary>
+            <ul class="pricing__info-list" id="pricing-note-list"></ul>
+          </details>
+          <div class="pricing__list" id="pricing-list" aria-live="polite">
+            <p class="pricing__empty">Cenník sa načítava…</p>
+          </div>
         </div>
-        <nav class="pricing__nav" id="pricing-nav" aria-label="Kategórie cenníka"></nav>
-        <details class="pricing__info" id="pricing-note" hidden>
-          <summary class="pricing__info-toggle"><i data-lucide="info" aria-hidden="true"></i>Ako čítať cenník<i data-lucide="chevron-down" class="pricing__info-chevron" aria-hidden="true"></i></summary>
-          <ul class="pricing__info-list" id="pricing-note-list"></ul>
-        </details>
-        <div class="pricing__list" id="pricing-list" aria-live="polite">
-          <p class="pricing__empty">Cenník sa načítava…</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Call to action -->
-    <section class="section section--gray pricing-cta">
-      <div class="container pricing-cta__inner">
-        <div>
-          <h2 class="termin__title">Dohodnúť termín</h2>
-          <p class="termin__text">Zavolajte nám alebo nám napíšte – nájdeme vám vhodný termín.</p>
+      <!-- Call to action -->
+      <section class="section section--gray pricing-cta">
+        <div class="container pricing-cta__inner">
+          <div>
+            <h2 class="termin__title">Dohodnúť termín</h2>
+            <p class="termin__text">Zavolajte nám alebo nám napíšte – nájdeme vám vhodný termín.</p>
+          </div>
+          <div class="pricing-cta__actions">
+            <a href="tel:+421949112343" class="btn btn--blue"
+              ><i data-lucide="phone" aria-hidden="true"></i>+421&nbsp;949&nbsp;112&nbsp;343</a
+            >
+            <a href="/#kontakt" class="btn btn--pink">Kontakt</a>
+          </div>
         </div>
-        <div class="pricing-cta__actions">
-          <a href="tel:+421949112343" class="btn btn--blue"><i data-lucide="phone" aria-hidden="true"></i>+421 949 112 343</a>
-          <a href="/#kontakt" class="btn btn--pink">Kontakt</a>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="footer"></footer>
+    <footer class="footer"></footer>
 
-  <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
-  <script>lucide.createIcons();</script>
-  <script src="/pricing.js" defer></script>
-</body>
+    <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+    <script src="/pricing.js" defer></script>
+  </body>
 </html>

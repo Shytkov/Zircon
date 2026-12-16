@@ -11,18 +11,30 @@ const port = Number(process.env.PORT) || 3000;
 process.env.ADMIN_PASSWORD ??= 'admin';
 
 const types = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.ico': 'image/x-icon',
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.ico': 'image/x-icon',
 };
 
 async function handleApi(req, res, url) {
   const name = url.pathname.slice(5).replace(/[^a-z0-9-]/gi, '');
   let mod;
-  try { mod = await import(pathToFileURL(join(root, 'api', `${name}.js`)).href); }
-  catch { res.writeHead(404).end('Not found'); return; }
+  try {
+    mod = await import(pathToFileURL(join(root, 'api', `${name}.js`)).href);
+  } catch {
+    res.writeHead(404).end('Not found');
+    return;
+  }
   const handler = mod[req.method];
-  if (!handler) { res.writeHead(405).end('Method not allowed'); return; }
+  if (!handler) {
+    res.writeHead(405).end('Method not allowed');
+    return;
+  }
   const chunks = [];
   for await (const c of req) chunks.push(c);
   const body = ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks);
@@ -33,7 +45,10 @@ async function handleApi(req, res, url) {
 
 async function handleStatic(res, url) {
   let path = normalize(join(root, decodeURIComponent(url.pathname)));
-  if (!path.startsWith(root)) { res.writeHead(403).end(); return; }
+  if (!path.startsWith(root)) {
+    res.writeHead(403).end();
+    return;
+  }
   try {
     if ((await stat(path)).isDirectory()) path = join(path, 'index.html');
     const data = await readFile(path);
@@ -52,4 +67,8 @@ createServer(async (req, res) => {
     console.error(err);
     res.writeHead(500).end('Server error');
   }
-}).listen(port, () => console.log(`http://localhost:${port}  (admin: /admin/, password: ${process.env.ADMIN_PASSWORD === 'admin' ? 'admin' : '***'})`));
+}).listen(port, () =>
+  console.log(
+    `http://localhost:${port}  (admin: /admin/, password: ${process.env.ADMIN_PASSWORD === 'admin' ? 'admin' : '***'})`,
+  ),
+);

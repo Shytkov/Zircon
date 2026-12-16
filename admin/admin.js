@@ -2,9 +2,15 @@ const $ = (sel, el = document) => el.querySelector(sel);
 const KEY = 'zircon-admin-password';
 
 const els = {
-  login: $('#login'), loginForm: $('#login-form'), password: $('#password'), loginError: $('#login-error'),
-  editor: $('#editor'), categories: $('#categories'), note: $('#note'),
-  save: $('#save'), status: $('#status'),
+  login: $('#login'),
+  loginForm: $('#login-form'),
+  password: $('#password'),
+  loginError: $('#login-error'),
+  editor: $('#editor'),
+  categories: $('#categories'),
+  note: $('#note'),
+  save: $('#save'),
+  status: $('#status'),
 };
 const tplCategory = $('#tpl-category');
 const tplItem = $('#tpl-item');
@@ -16,7 +22,11 @@ let dirty = false;
 async function api(path, options = {}) {
   const res = await fetch(path, {
     ...options,
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${password}`, ...(options.headers || {}) },
+    headers: {
+      'content-type': 'application/json',
+      authorization: `Bearer ${password}`,
+      ...(options.headers || {}),
+    },
   });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
@@ -109,7 +119,11 @@ function collect() {
     categories: [...els.categories.querySelectorAll('.cat')].map((section) => ({
       title: $('.cat__title', section).value,
       items: [...section.querySelectorAll('.row:not(.row--head)')]
-        .map((row) => Object.fromEntries([...row.querySelectorAll('[data-field]')].map((i) => [i.dataset.field, i.value])))
+        .map((row) =>
+          Object.fromEntries(
+            [...row.querySelectorAll('[data-field]')].map((i) => [i.dataset.field, i.value]),
+          ),
+        )
         .filter((it) => Object.values(it).some((v) => v.trim())),
     })),
   };
@@ -120,13 +134,22 @@ function validate() {
   for (const input of els.categories.querySelectorAll('input')) input.classList.remove('invalid');
   for (const section of els.categories.querySelectorAll('.cat')) {
     const title = $('.cat__title', section);
-    if (!title.value.trim()) { title.classList.add('invalid'); first ??= title; }
+    if (!title.value.trim()) {
+      title.classList.add('invalid');
+      first ??= title;
+    }
     for (const row of section.querySelectorAll('.row:not(.row--head)')) {
       const [name, ...rest] = row.querySelectorAll('[data-field]');
-      if (!name.value.trim() && rest.some((i) => i.value.trim())) { name.classList.add('invalid'); first ??= name; }
+      if (!name.value.trim() && rest.some((i) => i.value.trim())) {
+        name.classList.add('invalid');
+        first ??= name;
+      }
     }
   }
-  if (first) { first.focus(); setStatus('Vyplňte zvýraznené polia', 'err'); }
+  if (first) {
+    first.focus();
+    setStatus('Vyplňte zvýraznené polia', 'err');
+  }
   return !first;
 }
 
@@ -151,7 +174,12 @@ async function save() {
     setStatus(`Uložené ${new Date(saved.updatedAt).toLocaleTimeString('sk-SK')}`);
   } catch (err) {
     els.save.disabled = false;
-    if (err.status === 401) { alert('Relácia vypršala, prihláste sa znova.'); sessionStorage.removeItem(KEY); location.reload(); return; }
+    if (err.status === 401) {
+      alert('Relácia vypršala, prihláste sa znova.');
+      sessionStorage.removeItem(KEY);
+      location.reload();
+      return;
+    }
     setStatus(`Chyba: ${err.message}`, 'err');
   }
 }
@@ -159,11 +187,21 @@ async function save() {
 // ---------- events ----------
 els.save.addEventListener('click', save);
 document.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 's' && !els.editor.hidden) { e.preventDefault(); if (dirty) save(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === 's' && !els.editor.hidden) {
+    e.preventDefault();
+    if (dirty) save();
+  }
 });
-els.editor.addEventListener('input', (e) => { e.target.classList.remove('invalid'); markDirty(); });
+els.editor.addEventListener('input', (e) => {
+  e.target.classList.remove('invalid');
+  markDirty();
+});
 
-$('#add-category').addEventListener('click', () => { addCategory(undefined, true); updateMoveButtons(); markDirty(); });
+$('#add-category').addEventListener('click', () => {
+  addCategory(undefined, true);
+  updateMoveButtons();
+  markDirty();
+});
 
 els.categories.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-act]');
@@ -190,10 +228,15 @@ els.categories.addEventListener('click', (e) => {
   markDirty();
 });
 
-window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+window.addEventListener('beforeunload', (e) => {
+  if (dirty) e.preventDefault();
+});
 
 // ---------- start ----------
 lucide.createIcons({ inTemplates: true });
 if (password) {
-  tryLogin(password).catch(() => { sessionStorage.removeItem(KEY); password = ''; });
+  tryLogin(password).catch(() => {
+    sessionStorage.removeItem(KEY);
+    password = '';
+  });
 }

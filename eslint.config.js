@@ -1,0 +1,20 @@
+import js from '@eslint/js';
+import globals from 'globals';
+
+export default [
+  { ignores: ['node_modules/**', '.vercel/**', '.claude/**', 'test-results/**', 'playwright-report/**'] },
+  js.configs.recommended,
+  {
+    // Scripts loaded by the pages with a plain <script> tag
+    files: ['modal.js', 'pricing.js', 'admin/**/*.js'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: { ...globals.browser, lucide: 'readonly' },
+    },
+  },
+  {
+    // Vercel functions, dev server, tests, configs
+    files: ['api/**/*.js', 'lib/**/*.js', 'scripts/**/*.mjs', 'tests/**/*.js', '*.config.js'],
+    languageOptions: { sourceType: 'module', globals: { ...globals.node } },
+  },
+];

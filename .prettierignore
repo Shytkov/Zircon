@@ -1,0 +1,8 @@
+node_modules
+package-lock.json
+data
+assets
+.vercel
+.claude
+test-results
+playwright-report

@@ -9,7 +9,7 @@
     el.addEventListener('click', (e) => {
       e.preventDefault();
       modal.showModal();
-    })
+    }),
   );
 
   modal.querySelector('[data-modal-close]').addEventListener('click', () => modal.close());
@@ -58,7 +58,12 @@
     else if (d.startsWith('421')) d = d.slice(3);
     else if ('421'.startsWith(d)) d = ''; // only (part of) the prefix is left
     // The national trunk 0 ("0949…") never follows +421.
-    return d.replace(/^0+/, '').slice(0, 9);
+    d = d.replace(/^0+/, '');
+    // "+421 " is already in the field, so typing "+421 912…" key by key gives "421 912…"
+    // after it. A Slovak number has 9 digits: once there are more, a leading 421 is the
+    // country code typed again, not part of the number.
+    while (d.length > 9 && d.startsWith('421')) d = d.slice(3).replace(/^0+/, '');
+    return d.slice(0, 9);
   }
 
   const formatPhone = (value) => PREFIX + (nationalDigits(value).match(/\d{1,3}/g) || []).join(' ');
@@ -134,22 +139,20 @@
   // No mail backend yet: hand the message to the visitor's mail app.
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const invalid = Object.keys(rules).map((n) => form.elements[n]).filter((el) => !check(el));
+    const invalid = Object.keys(rules)
+      .map((n) => form.elements[n])
+      .filter((el) => !check(el));
     if (invalid.length) {
       invalid[0].focus();
       return;
     }
 
     const d = new FormData(form);
-    const body = [
-      `Meno: ${d.get('name')}`,
-      `Telefón: ${d.get('phone')}`,
-      '',
-      d.get('message') || '',
-    ].join('\n');
+    const body = [`Meno: ${d.get('name')}`, `Telefón: ${d.get('phone')}`, '', d.get('message') || ''].join(
+      '\n',
+    );
     const subject = `Dopyt z webu – ${d.get('name')}`;
-    window.location.href =
-      `mailto:mail@zirkon.sk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:mail@zirkon.sk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     modal.close();
   });
 })();

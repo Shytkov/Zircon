@@ -3,9 +3,27 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/dev.mjs"
+    "dev": "node scripts/dev.mjs",
+    "format": "prettier --write .",
+    "lint:format": "prettier --check .",
+    "lint:html": "html-validate index.html cennik/index.html admin/index.html",
+    "lint:css": "stylelint \"**/*.css\"",
+    "lint:js": "eslint .",
+    "check": "npm run lint:format && npm run lint:html && npm run lint:css && npm run lint:js",
+    "test": "playwright test",
+    "verify": "npm run check && npm run test"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.29.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0"
   }
 }
