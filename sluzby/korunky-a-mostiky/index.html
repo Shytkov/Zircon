@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Korunky a mostíky – Zircon, zubná klinika Moldava nad Bodvou</title>
+    <meta
+      name="description"
+      content="Korunky a mostíky v zubnej klinike Zircon v Moldave nad Bodvou. Estetická náhrada zubu bez kovu – pevná a prirodzená."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container header__top">
+        <a href="/" class="logo" aria-label="Zircon – domov">
+          <img src="/assets/logo.svg" alt="zircon" width="182" height="48" />
+        </a>
+        <div class="header__contact">
+          <img src="/assets/icon-pin.svg" alt="" class="icon" />
+          <div>
+            <div class="header__city">Moldava nad Bodvou</div>
+            <a class="header__phone" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          </div>
+        </div>
+      </div>
+      <nav class="container nav" aria-label="Hlavné menu">
+        <div class="nav__item">
+          <button
+            class="nav__toggle nav__toggle--current"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-sluzby"
+          >
+            Sluzby<i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="nav__menu" id="nav-sluzby" hidden>
+            <li><a href="/sluzby/panoramaticky-rontgen/">Panoramatický röntgen</a></li>
+            <li><a href="/sluzby/dentalna-hygiena/">Dentálna hygiena</a></li>
+            <li><a href="/sluzby/zubne-implantaty/">Zubné implantáty</a></li>
+            <li><a href="/sluzby/zubna-chirurgia/">Zubná chirurgia</a></li>
+            <li><a href="/sluzby/bielenie-zubov/">Bielenie zubov</a></li>
+            <li><a href="/sluzby/korunky-a-mostiky/" aria-current="page">Korunky a mostíky</a></li>
+            <li class="nav__menu-all"><a href="/sluzby/">Všetky služby</a></li>
+          </ul>
+        </div>
+        <a href="/cennik/">Cennik</a>
+        <a href="/#o-nas">O Nas</a>
+        <a href="/#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section service">
+        <div class="container section__content">
+          <div class="service__body">
+            <div class="service__text">
+              <a class="service__back" href="/sluzby/"
+                ><i data-lucide="chevron-left" aria-hidden="true"></i>Naše služby</a
+              >
+              <h1 class="section-title">Korunky a mostíky</h1>
+              <span class="service__line"></span>
+              <p class="service__lead">Estetická náhrada zubu bez kovu – pevná a prirodzená</p>
+              <div class="service__actions">
+                <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
+                <a href="/cennik/" class="btn btn--blue">Cenník</a>
+              </div>
+            </div>
+            <img
+              class="service__image"
+              src="/assets/illustrations/service-bridge.svg"
+              alt=""
+              width="400"
+              height="400"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <!-- Booking popup (same as on the home page) -->
+    <dialog class="modal" id="booking-modal" aria-labelledby="booking-title">
+      <div class="modal__box">
+        <button class="modal__close" type="button" data-modal-close aria-label="Zavrieť">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+
+        <div class="modal__head">
+          <h2 class="modal__title" id="booking-title">Dohodnúť termín</h2>
+          <span class="modal__line"></span>
+          <p class="modal__lead">Vyberte si, ako nás chcete kontaktovať.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Spôsob kontaktu">
+          <button
+            class="tabs__tab"
+            type="button"
+            role="tab"
+            id="tab-callback"
+            aria-controls="panel-callback"
+            aria-selected="true"
+          >
+            <i data-lucide="phone-incoming" aria-hidden="true"></i>Zavolajte mi
+          </button>
+          <button
+            class="tabs__tab"
+            type="button"
+            role="tab"
+            id="tab-call"
+            aria-controls="panel-call"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <i data-lucide="phone" aria-hidden="true"></i>Zavolať
+          </button>
+          <button
+            class="tabs__tab"
+            type="button"
+            role="tab"
+            id="tab-whatsapp"
+            aria-controls="panel-whatsapp"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp
+          </button>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-callback" aria-labelledby="tab-callback">
+          <p class="tabs__text">Nechajte nám svoje údaje a ozveme sa vám späť.</p>
+          <form class="modal__form" id="booking-form" novalidate>
+            <div class="modal__grid">
+              <label class="field">
+                <span class="field__label"
+                  >Meno a priezvisko <span class="field__req" aria-hidden="true">*</span></span
+                >
+                <input class="field__input" type="text" name="name" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Telefón <span class="field__req" aria-hidden="true">*</span></span>
+                <input
+                  class="field__input"
+                  type="tel"
+                  name="phone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="+421 xxx xxx xxx"
+                  maxlength="20"
+                  required
+                />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label">S čím vám môžeme pomôcť?</span>
+                <textarea
+                  class="field__input field__input--area"
+                  name="message"
+                  rows="4"
+                  placeholder="Opíšte, s čím vám môžeme pomôcť…"
+                ></textarea>
+              </label>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" required />
+              <span
+                >Súhlasím so spracúvaním kontaktných údajov spoločnosťou VLADE s.r.o. na účel vybavenia môjho
+                dopytu. <a href="#" target="_blank" rel="noopener">Ochrana osobných údajov</a>.</span
+              >
+            </label>
+
+            <!-- Spam trap: hidden from people, bots fill it in and the server then sends nothing -->
+            <div class="hp" aria-hidden="true">
+              <label>Nevypĺňajte <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <p class="form__error" id="booking-error" role="alert" hidden>
+              <span
+                >Správu sa nepodarilo odoslať. Skúste to znova alebo nám zavolajte na
+                <a href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>.</span
+              >
+            </p>
+
+            <button class="modal__submit" type="submit">
+              <i data-lucide="send" aria-hidden="true"></i>Odoslať správu
+            </button>
+          </form>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-call" aria-labelledby="tab-call" hidden>
+          <p class="tabs__text">
+            Zavolajte nám v ordinačných hodinách. Pri akútnej bolesti sa vám budeme venovať prednostne.
+          </p>
+          <a class="tabs__phone" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          <p class="tabs__hours">Po – Št 8:00 – 15:00 · Pi 8:00 – 13:00</p>
+          <a class="modal__submit" href="tel:+421949112343"
+            ><i data-lucide="phone" aria-hidden="true"></i>Zavolať</a
+          >
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" hidden>
+          <p class="tabs__text">
+            Napíšte nám na WhatsApp. Odpovieme vám čo najskôr, zvyčajne ešte v ten istý pracovný deň.
+          </p>
+          <a class="tabs__phone" href="https://wa.me/421949112343" target="_blank" rel="noopener"
+            >+421&nbsp;949&nbsp;112&nbsp;343</a
+          >
+          <a
+            class="modal__submit modal__submit--whatsapp"
+            href="https://wa.me/421949112343"
+            target="_blank"
+            rel="noopener"
+            ><i data-lucide="message-circle" aria-hidden="true"></i>Napísať na WhatsApp</a
+          >
+        </div>
+
+        <!-- Shown instead of the tabs once the form has been sent -->
+        <div class="modal__done" id="booking-done" hidden>
+          <span class="modal__done-icon"><i data-lucide="circle-check" aria-hidden="true"></i></span>
+          <h2 class="modal__title" id="booking-done-title" tabindex="-1">Ďakujeme!</h2>
+          <span class="modal__line"></span>
+          <p>Vašu správu sme dostali, čoskoro sa vám ozveme.</p>
+          <button class="modal__submit" type="button" data-modal-close>Zavrieť</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+    <script src="/modal.js"></script>
+    <script src="/nav.js"></script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+import { test, expect } from '@playwright/test';
+
+// Service pages (placeholders for now), the "Sluzby" submenu and the links from the home page.
+
+const services = [
+  ['/sluzby/panoramaticky-rontgen/', 'Panoramatický röntgen'],
+  ['/sluzby/dentalna-hygiena/', 'Dentálna hygiena'],
+  ['/sluzby/zubne-implantaty/', 'Zubné implantáty'],
+  ['/sluzby/zubna-chirurgia/', 'Zubná chirurgia'],
+  ['/sluzby/bielenie-zubov/', 'Bielenie zubov'],
+  ['/sluzby/korunky-a-mostiky/', 'Korunky a mostíky'],
+];
+
+function collectErrors(page, baseURL) {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  page.on('console', (msg) => {
+    const url = msg.location().url;
+    if (url.endsWith('/favicon.ico')) return;
+    if (msg.type() === 'error' && url.startsWith(baseURL)) errors.push(`${msg.text()} (${url})`);
+  });
+  page.on('response', (res) => {
+    if (res.url().startsWith(baseURL) && res.status() >= 400) errors.push(`${res.status()} ${res.url()}`);
+  });
+  return errors;
+}
+
+const toggle = (page) => page.locator('.nav__toggle');
+const menu = (page) => page.locator('#nav-sluzby');
+
+for (const [url, title] of services) {
+  test(`service page ${url}`, async ({ page, baseURL }) => {
+    const errors = collectErrors(page, baseURL);
+    await page.goto(url);
+    await expect(page).toHaveTitle(new RegExp(`^${title} – Zircon`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page.locator('.service__image')).toBeVisible();
+    expect(await page.locator('.service__image').evaluate((img) => img.naturalWidth > 0)).toBe(true);
+    // The submenu marks this page as current
+    await expect(menu(page).locator('[aria-current="page"]')).toHaveText(title);
+    await expect(toggle(page)).toHaveClass(/nav__toggle--current/);
+    await expect(page.locator('.service__back')).toHaveAttribute('href', '/sluzby/');
+    await page.waitForLoadState('networkidle');
+    expect(errors).toEqual([]);
+  });
+}
+
+test('service page opens the booking popup', async ({ page }) => {
+  await page.goto('/sluzby/dentalna-hygiena/');
+  await page.locator('.service__actions [data-modal-open]').click();
+  await expect(page.locator('#booking-modal')).toBeVisible();
+  await expect(page.locator('#booking-title')).toHaveText('Dohodnúť termín');
+});
+
+test('services overview lists every service', async ({ page, baseURL }) => {
+  const errors = collectErrors(page, baseURL);
+  await page.goto('/sluzby/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Naše služby');
+  const cards = page.locator('.services__grid a.card--service');
+  await expect(cards).toHaveCount(services.length);
+  for (const [i, [url]] of services.entries()) await expect(cards.nth(i)).toHaveAttribute('href', url);
+  await page.waitForLoadState('networkidle');
+  expect(errors).toEqual([]);
+});
+
+test('home service cards link to their pages', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#sluzby .services__grid a.card--service');
+  await expect(cards).toHaveCount(services.length);
+  for (const [i, [url]] of services.entries()) await expect(cards.nth(i)).toHaveAttribute('href', url);
+  await cards.nth(4).click();
+  await expect(page).toHaveURL(/\/sluzby\/bielenie-zubov\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bielenie zubov');
+});
+
+test.describe('Sluzby submenu', () => {
+  for (const start of ['/', '/cennik/', '/sluzby/zubna-chirurgia/']) {
+    test(`opens and navigates from ${start}`, async ({ page }) => {
+      await page.goto(start);
+      await expect(menu(page)).toBeHidden();
+      await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+      await toggle(page).click();
+      await expect(menu(page)).toBeVisible();
+      await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+      await expect(menu(page).getByRole('link')).toHaveCount(services.length + 1);
+      await menu(page).getByRole('link', { name: 'Korunky a mostíky' }).click();
+      await expect(page).toHaveURL(/\/sluzby\/korunky-a-mostiky\/$/);
+    });
+  }
+
+  test('"Všetky služby" leads to the overview', async ({ page }) => {
+    await page.goto('/');
+    await toggle(page).click();
+    await menu(page).getByRole('link', { name: 'Všetky služby' }).click();
+    await expect(page).toHaveURL(/\/sluzby\/$/);
+  });
+
+  test('closes on a second click, Esc and a click outside', async ({ page }) => {
+    await page.goto('/');
+    await toggle(page).click();
+    await toggle(page).click();
+    await expect(menu(page)).toBeHidden();
+
+    await toggle(page).click();
+    await page.keyboard.press('Escape');
+    await expect(menu(page)).toBeHidden();
+    await expect(toggle(page)).toBeFocused();
+
+    await toggle(page).click();
+    // Top-left corner of the header: outside the menu at every width (the open list covers the hero on mobile)
+    await page.mouse.click(5, 5);
+    await expect(menu(page)).toBeHidden();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('closes when keyboard focus leaves it', async ({ page }) => {
+    await page.goto('/');
+    await toggle(page).click();
+    // Toggle + 7 links, then focus moves on to "Cennik"
+    for (let i = 0; i < services.length + 2; i++) await page.keyboard.press('Tab');
+    await expect(page.locator('.nav > a[href="/cennik/"]')).toBeFocused();
+    await expect(menu(page)).toBeHidden();
+  });
+});

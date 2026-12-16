@@ -28,7 +28,20 @@
         </div>
       </div>
       <nav class="container nav" aria-label="Hlavné menu">
-        <a href="#sluzby">Sluzby</a>
+        <div class="nav__item">
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sluzby">
+            Sluzby<i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="nav__menu" id="nav-sluzby" hidden>
+            <li><a href="/sluzby/panoramaticky-rontgen/">Panoramatický röntgen</a></li>
+            <li><a href="/sluzby/dentalna-hygiena/">Dentálna hygiena</a></li>
+            <li><a href="/sluzby/zubne-implantaty/">Zubné implantáty</a></li>
+            <li><a href="/sluzby/zubna-chirurgia/">Zubná chirurgia</a></li>
+            <li><a href="/sluzby/bielenie-zubov/">Bielenie zubov</a></li>
+            <li><a href="/sluzby/korunky-a-mostiky/">Korunky a mostíky</a></li>
+            <li class="nav__menu-all"><a href="/sluzby/">Všetky služby</a></li>
+          </ul>
+        </div>
         <a href="/cennik/">Cennik</a>
         <a href="#o-nas">O Nas</a>
         <a href="#kontakt">Kontakt</a>
@@ -74,10 +87,10 @@
           <a href="/cennik/" class="btn btn--blue">Všetky služby</a>
         </div>
         <div class="services__grid">
-          <article class="card card--service">
+          <a class="card card--service" href="/sluzby/panoramaticky-rontgen/">
             <img
               class="card__image"
-              src="assets/illustrations/service-xray.svg"
+              src="/assets/illustrations/service-xray.svg"
               alt=""
               width="400"
               height="400"
@@ -85,11 +98,11 @@
             />
             <h3 class="card__title">Panoramatický <br />röntgen</h3>
             <p class="card__text">Hĺbkový pohľad na celý chrup vďaka technológiám novej generácie</p>
-          </article>
-          <article class="card card--service">
+          </a>
+          <a class="card card--service" href="/sluzby/dentalna-hygiena/">
             <img
               class="card__image"
-              src="assets/illustrations/service-hygiene.svg"
+              src="/assets/illustrations/service-hygiene.svg"
               alt=""
               width="400"
               height="400"
@@ -97,11 +110,11 @@
             />
             <h3 class="card__title">Dentálna<br />hygiena</h3>
             <p class="card__text">Zdravý úsmev začína pri dôkladnom čistení</p>
-          </article>
-          <article class="card card--service">
+          </a>
+          <a class="card card--service" href="/sluzby/zubne-implantaty/">
             <img
               class="card__image"
-              src="assets/illustrations/service-implant.svg"
+              src="/assets/illustrations/service-implant.svg"
               alt=""
               width="400"
               height="400"
@@ -109,11 +122,11 @@
             />
             <h3 class="card__title">Zubné <br />implantáty</h3>
             <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
-          </article>
-          <article class="card card--service">
+          </a>
+          <a class="card card--service" href="/sluzby/zubna-chirurgia/">
             <img
               class="card__image"
-              src="assets/illustrations/service-surgery.svg"
+              src="/assets/illustrations/service-surgery.svg"
               alt=""
               width="400"
               height="400"
@@ -121,11 +134,11 @@
             />
             <h3 class="card__title">Zubná<br />chirurgia</h3>
             <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
-          </article>
-          <article class="card card--service">
+          </a>
+          <a class="card card--service" href="/sluzby/bielenie-zubov/">
             <img
               class="card__image"
-              src="assets/illustrations/service-whitening.svg"
+              src="/assets/illustrations/service-whitening.svg"
               alt=""
               width="400"
               height="400"
@@ -133,11 +146,11 @@
             />
             <h3 class="card__title">Bielenie <br />zubov</h3>
             <p class="card__text">Bezpečný spôsob, ako rozžiariť váš úsmev</p>
-          </article>
-          <article class="card card--service">
+          </a>
+          <a class="card card--service" href="/sluzby/korunky-a-mostiky/">
             <img
               class="card__image"
-              src="assets/illustrations/service-bridge.svg"
+              src="/assets/illustrations/service-bridge.svg"
               alt=""
               width="400"
               height="400"
@@ -145,7 +158,7 @@
             />
             <h3 class="card__title">Korunky a <br />mostíky</h3>
             <p class="card__text">Estetická náhrada zubu bez kovu – pevná a prirodzená</p>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -502,6 +515,7 @@
       lucide.createIcons();
     </script>
     <script src="modal.js"></script>
+    <script src="nav.js"></script>
     <script src="hours.js" defer></script>
   </body>
 </html>

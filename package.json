@@ -6,7 +6,7 @@
     "dev": "node scripts/dev.mjs",
     "format": "prettier --write .",
     "lint:format": "prettier --check .",
-    "lint:html": "html-validate index.html cennik/index.html admin/index.html",
+    "lint:html": "html-validate index.html cennik/index.html admin/index.html \"sluzby/**/*.html\"",
     "lint:css": "stylelint \"**/*.css\"",
     "lint:js": "eslint .",
     "check": "npm run lint:format && npm run lint:html && npm run lint:css && npm run lint:js",

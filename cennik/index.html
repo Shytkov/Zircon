@@ -32,7 +32,20 @@
         </div>
       </div>
       <nav class="container nav" aria-label="Hlavné menu">
-        <a href="/#sluzby">Sluzby</a>
+        <div class="nav__item">
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sluzby">
+            Sluzby<i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="nav__menu" id="nav-sluzby" hidden>
+            <li><a href="/sluzby/panoramaticky-rontgen/">Panoramatický röntgen</a></li>
+            <li><a href="/sluzby/dentalna-hygiena/">Dentálna hygiena</a></li>
+            <li><a href="/sluzby/zubne-implantaty/">Zubné implantáty</a></li>
+            <li><a href="/sluzby/zubna-chirurgia/">Zubná chirurgia</a></li>
+            <li><a href="/sluzby/bielenie-zubov/">Bielenie zubov</a></li>
+            <li><a href="/sluzby/korunky-a-mostiky/">Korunky a mostíky</a></li>
+            <li class="nav__menu-all"><a href="/sluzby/">Všetky služby</a></li>
+          </ul>
+        </div>
         <a href="/cennik/" aria-current="page">Cennik</a>
         <a href="/#o-nas">O Nas</a>
         <a href="/#kontakt">Kontakt</a>
@@ -90,6 +103,7 @@
     <script>
       lucide.createIcons();
     </script>
+    <script src="/nav.js"></script>
     <script src="/pricing.js" defer></script>
   </body>
 </html>
