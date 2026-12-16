@@ -632,7 +632,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 1.5rem;
+  font-size: var(--fs-body);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -645,14 +645,14 @@ ul {
   background: var(--pink-line);
 }
 .insurers__title {
-  font-size: 4rem;
+  font-size: var(--fs-h1);
   font-weight: 500;
   line-height: 1.17;
   letter-spacing: -0.05em;
   color: var(--blue-title);
 }
 .insurers__lead {
-  font-size: 2rem;
+  font-size: var(--fs-lead);
   line-height: 1.4;
   color: rgba(0, 0, 0, 0.7);
 }
