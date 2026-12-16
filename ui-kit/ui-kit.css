@@ -1,0 +1,474 @@
+/*
+  UI-kit page chrome. Samples use the real classes from /styles.css;
+  everything here only lays the page out. Chrome sizes are in px so the
+  reference stays readable at any window width.
+*/
+
+.kit {
+  background: var(--gray-bg);
+  color: #1e1e1e;
+  font-size: 15px;
+}
+
+.kit code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgba(14, 84, 174, 0.08);
+  color: var(--blue);
+  font-size: 0.92em;
+}
+
+.kit__muted {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.kit__head {
+  padding: 48px 0 40px;
+  border-bottom: 1px solid #e0e2e6;
+  background: #fff;
+}
+
+.kit__crumb {
+  color: var(--pink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kit__h1 {
+  margin-top: 8px;
+  color: var(--blue-title);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.05em;
+}
+
+.kit__lead {
+  max-width: 720px;
+  margin-top: 12px;
+  color: rgba(0, 0, 0, 0.7);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.kit__now {
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+.kit__main {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 48px 0 96px;
+}
+
+.kit__h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--blue-title);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.03em;
+}
+
+.kit__h2 span {
+  color: var(--pink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.kit__h3 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.kit__note {
+  margin: -8px 0 20px;
+  font-size: 15px;
+}
+
+/* Fonts */
+.kit__fonts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.kit__font {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.kit__font-big {
+  color: var(--blue-title);
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.kit__font-big--sign {
+  color: #1e1e1e;
+  font-family: var(--font-sign);
+  font-size: 60px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.kit__weights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.kit__weights span {
+  color: #1e1e1e;
+  font-size: 20px;
+}
+
+.kit__w400 {
+  font-weight: 400;
+}
+
+.kit__w500 {
+  font-weight: 500;
+}
+
+.kit__w600 {
+  font-weight: 600;
+}
+
+/* Scale */
+.kit__scale {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.kit__step {
+  display: grid;
+  grid-template-columns: 110px 90px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 24px;
+  border-top: 1px solid #eceef1;
+}
+
+.kit__step:first-child {
+  border-top: 0;
+}
+
+.kit__step b {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.kit__step-aa {
+  overflow: hidden;
+  color: #1e1e1e;
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kit__step-aa small {
+  margin-left: 12px;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Spec rows */
+.kit__specs {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.kit__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  border-top: 1px solid #eceef1;
+}
+
+.kit__row:first-child {
+  border-top: 0;
+}
+
+.kit__sample {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.kit__sample > * {
+  margin: 0;
+}
+
+.kit__sample--blue {
+  background: var(--blue);
+  color: #fff;
+}
+
+.kit__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px;
+  border-left: 1px solid #eceef1;
+  background: #fafbfc;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.kit__meta-name {
+  color: #1e1e1e;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.kit__meta-size {
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.kit__meta dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 6px 0 0;
+}
+
+.kit__meta dt {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.kit__meta dd {
+  margin: 0;
+}
+
+.kit__swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  vertical-align: -1px;
+}
+
+/* Popup section: a static copy of the dialog box */
+.kit__modal {
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.kit__modal .kit__specs {
+  box-shadow: var(--shadow-soft);
+}
+
+.kit__modal .field__input {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Rules */
+.kit__rules {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 24px 24px 44px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.kit__rules b {
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .kit__fonts,
+  .kit__row {
+    grid-template-columns: 1fr;
+  }
+
+  .kit__meta {
+    border-top: 1px solid #eceef1;
+    border-left: 0;
+  }
+
+  .kit__h1 {
+    font-size: 40px;
+  }
+
+  .kit__step {
+    grid-template-columns: 80px 70px 1fr;
+    padding: 10px 16px;
+  }
+}
+
+/* Proposed scale */
+.kit__tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(188, 116, 165, 0.15);
+  color: var(--pink-line);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kit__sub {
+  margin: 28px 0 12px;
+}
+
+.kit__proposal {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.kit__token {
+  display: grid;
+  grid-template-columns: 130px 120px minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 24px;
+  border-top: 1px solid #eceef1;
+}
+
+.kit__token:first-child {
+  border-top: 0;
+}
+
+.kit__token-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.kit__token-name span {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.kit__token-size {
+  color: var(--blue);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.kit__token-size b {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.kit__token-aa {
+  color: var(--blue-title);
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.05em;
+}
+
+.kit__token-aa--600 {
+  font-weight: 600;
+}
+
+.kit__token-aa--400 {
+  color: #1e1e1e;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.kit__token-use {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.kit__changes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.kit__change {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 20px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  font-size: 13px;
+}
+
+.kit__change code {
+  align-self: flex-start;
+}
+
+.kit__change span {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.kit__change-diff {
+  color: #1e1e1e;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.kit__change-diff s {
+  color: rgba(0, 0, 0, 0.4);
+  font-weight: 400;
+}
+
+.kit__change-diff small {
+  margin-left: 6px;
+  color: var(--pink-line);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .kit__token {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    padding: 14px 16px;
+  }
+
+  .kit__token-aa,
+  .kit__token-use {
+    grid-column: 1 / -1;
+  }
+
+  .kit__changes {
+    grid-template-columns: 1fr;
+  }
+}

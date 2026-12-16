@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Zircon — UI-стандарты: типографика</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="ui-kit.css" />
+  </head>
+  <body class="kit">
+    <header class="kit__head">
+      <div class="container">
+        <p class="kit__crumb">Zircon · UI-стандарты</p>
+        <h1 class="kit__h1">Типографика</h1>
+        <p class="kit__lead">
+          Все образцы ниже свёрстаны настоящими классами из <code>styles.css</code>, а размеры в таблицах
+          браузер считает сам — страница не может разойтись с сайтом. Измените ширину окна, и цифры
+          пересчитаются.
+        </p>
+        <p class="kit__now">
+          Сейчас: ширина окна <b data-vw></b>, 1rem = <b data-rem></b>
+          <span class="kit__muted">(от 9 px на узких экранах до 14.4 px на 2200 px и шире)</span>
+        </p>
+      </div>
+    </header>
+
+    <main class="container kit__main">
+      <!-- 1. Fonts -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>01</span> Шрифты</h2>
+        <div class="kit__fonts">
+          <article class="kit__font">
+            <p class="kit__font-big">Aa Šč Žý</p>
+            <h3 class="kit__h3">Roboto Condensed</h3>
+            <p class="kit__muted">
+              Весь сайт: заголовки, текст, кнопки, формы. Переменная <code>--font</code>.
+            </p>
+            <ul class="kit__weights">
+              <li><span class="kit__w400">400 Regular</span> — текст, подписи</li>
+              <li><span class="kit__w500">500 Medium</span> — заголовки секций и карточек</li>
+              <li><span class="kit__w600">600 SemiBold</span> — только главный заголовок</li>
+            </ul>
+          </article>
+          <article class="kit__font">
+            <p class="kit__font-big kit__font-big--sign">Anna Nováková</p>
+            <h3 class="kit__h3">Whisper</h3>
+            <p class="kit__muted">
+              Только подписи под отзывами (<code>.signature</code>). Переменная
+              <code>--font-sign</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Type scale -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>02</span> Шкала</h2>
+        <p class="kit__muted kit__note">
+          Только эти 6 размеров. У обычного текста один размер — 1.5rem; крупнее только lead и заголовки.
+          Каждый шаг — переменная в <code>:root</code>, например <code>font-size: var(--fs-h1)</code>.
+        </p>
+        <div class="kit__proposal">
+          <div class="kit__token" data-token="--fs-display">
+            <div class="kit__token-name"><code>--fs-display</code><span>Display</span></div>
+            <div class="kit__token-size"></div>
+            <p class="kit__token-aa kit__token-aa--600">Úsmev</p>
+            <p class="kit__token-use">Главный заголовок, заголовки секций</p>
+          </div>
+          <div class="kit__token" data-token="--fs-h1">
+            <div class="kit__token-name"><code>--fs-h1</code><span>H1</span></div>
+            <div class="kit__token-size"></div>
+            <p class="kit__token-aa">Dohodnúť termín</p>
+            <p class="kit__token-use">Заголовок блока «Termín», заголовок промо</p>
+          </div>
+          <div class="kit__token" data-token="--fs-h2">
+            <div class="kit__token-name"><code>--fs-h2</code><span>H2</span></div>
+            <div class="kit__token-size"></div>
+            <p class="kit__token-aa">Dentálna hygiena</p>
+            <p class="kit__token-use">Группы цен, надзаголовок первого экрана</p>
+          </div>
+          <div class="kit__token" data-token="--fs-h3">
+            <div class="kit__token-name"><code>--fs-h3</code><span>H3</span></div>
+            <div class="kit__token-size"></div>
+            <p class="kit__token-aa">Zubné implantáty</p>
+            <p class="kit__token-use">Карточки услуг, карточки промо, «Otvorené», акцентная карточка</p>
+          </div>
+          <div class="kit__token" data-token="--fs-lead">
+            <div class="kit__token-name"><code>--fs-lead</code><span>Lead</span></div>
+            <div class="kit__token-size"></div>
+            <p class="kit__token-aa kit__token-aa--400">Zavoláme vám späť.</p>
+            <p class="kit__token-use">Крупный текст: «Termín», отзывы, часы работы, вводные абзацы</p>
+          </div>
+          <div class="kit__token" data-token="--fs-body">
+            <div class="kit__token-name"><code>--fs-body</code><span>Body</span></div>
+            <div class="kit__token-size"></div>
+            <p class="kit__token-aa kit__token-aa--400">Platba v hotovosti alebo kartou.</p>
+            <p class="kit__token-use">
+              Весь обычный текст: кнопки, меню, карточки, таблица цен, чипы, пояснения, шапка, контакты,
+              сноски
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sizes in use -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>03</span> Размеры на страницах</h2>
+        <p class="kit__muted kit__note">
+          Проверка: какие размеры реально стоят у образцов ниже. Всё, кроме шагов шкалы, — ошибка. В скобках —
+          сколько стилей используют размер.
+        </p>
+        <div class="kit__scale" data-scale></div>
+      </section>
+
+      <!-- 3. Headings -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>04</span> Заголовки</h2>
+        <div class="kit__specs">
+          <div class="kit__row" data-spec="Главный заголовок" data-where="Первый экран">
+            <div class="kit__sample"><p class="hero__title">Zaviazaní k dokonalosti</p></div>
+          </div>
+          <div class="kit__row" data-spec="Заголовок секции" data-where="Služby, O nás, Kontakt">
+            <div class="kit__sample"><h2 class="section-title">Naše služby</h2></div>
+          </div>
+          <div class="kit__row" data-spec="Заголовок блока" data-where="Dohodnúť termín">
+            <div class="kit__sample"><p class="termin__title">Dohodnúť termín</p></div>
+          </div>
+          <div class="kit__row" data-spec="Заголовок промо" data-where="Цены, промо-блок">
+            <div class="kit__sample kit__sample--blue">
+              <p class="promo__title">Prvá konzultácia</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Заголовок группы цен" data-where="Cenník">
+            <div class="kit__sample"><p class="price-group__title">Dentálna hygiena</p></div>
+          </div>
+          <div class="kit__row" data-spec="Заголовок карточки промо" data-where="Промо-блок">
+            <div class="kit__sample kit__sample--blue">
+              <p class="promo__card-title">Bez bolesti</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Заголовок часов работы" data-where="Otvorené">
+            <div class="kit__sample kit__sample--blue">
+              <p class="timetable__title">Otvorené</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Заголовок карточки" data-where="Карточки услуг">
+            <div class="kit__sample"><p class="card__title">Zubné implantáty</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Accents -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>05</span> Надзаголовки и акценты</h2>
+        <div class="kit__specs">
+          <div class="kit__row" data-spec="Надзаголовок первого экрана" data-where="Первый экран">
+            <div class="kit__sample"><p class="hero__eyebrow">Staráme sa o váš úsmev</p></div>
+          </div>
+          <div class="kit__row" data-spec="Бровь (капс)" data-where="Промо-блок">
+            <div class="kit__sample kit__sample--blue">
+              <p class="promo__eyebrow">Novinka</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Подпись под отзывом" data-where="Отзывы">
+            <div class="kit__sample"><p class="signature">Anna Nováková</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Body -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>06</span> Текст</h2>
+        <div class="kit__specs">
+          <div class="kit__row" data-spec="Крупный текст" data-where="Termín, отзывы, часы">
+            <div class="kit__sample">
+              <p class="termin__text">Zanechajte svoje kontaktné údaje a určite vám zavoláme späť.</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Вводный текст" data-where="Cenník">
+            <div class="kit__sample">
+              <p class="pricing__lead">Ceny sú orientačné, presnú cenu povieme po prehliadke.</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Текст промо" data-where="Промо-блок">
+            <div class="kit__sample kit__sample--blue">
+              <p class="promo__card-text">Moderné ošetrenie s lokálnou anestézou.</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Таблица цен" data-where="Cenník">
+            <div class="kit__sample">
+              <p class="price-table">Panoramatický röntgen</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Подзаголовок в шапке" data-where="Шапка, блок контактов">
+            <div class="kit__sample"><p class="header__city">Moldava nad Bodvou</p></div>
+          </div>
+          <div class="kit__row" data-spec="Текст карточки" data-where="Карточки услуг">
+            <div class="kit__sample">
+              <p class="card__text">Náhrada chýbajúceho zuba titánovým implantátom.</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Пояснение" data-where="Cenník">
+            <div class="kit__sample">
+              <p class="pricing__info">Platba v hotovosti alebo kartou.</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Дата / мелкий текст" data-where="Cenník">
+            <div class="kit__sample">
+              <p class="pricing__date">Platné od 1. 1. 2026</p>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Подпись" data-where="Шапка, контакты">
+            <div class="kit__sample"><p class="info__text">Rožňavská 605</p></div>
+          </div>
+          <div class="kit__row" data-spec="Сноска" data-where="Cenník">
+            <div class="kit__sample">
+              <p class="price-table__note">Cena závisí od rozsahu ošetrenia.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Interface -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>07</span> Интерфейс</h2>
+        <div class="kit__specs">
+          <div class="kit__row" data-spec="Меню" data-where="Шапка" data-pick=".nav a">
+            <div class="kit__sample">
+              <nav class="nav" aria-label="Пример меню"><a href="#">Služby</a></nav>
+            </div>
+          </div>
+          <div class="kit__row" data-spec="Кнопка" data-where="Везде" data-pick=".btn">
+            <div class="kit__sample"><a href="#" class="btn btn--pink">Dohodnúť termín</a></div>
+          </div>
+          <div class="kit__row" data-spec="Чип фильтра" data-where="Cenník">
+            <div class="kit__sample">
+              <button type="button" class="pricing__chip">Všetko</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Popup -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>08</span> Попап и формы</h2>
+        <p class="kit__muted kit__note">
+          У попапа своя база <b>14.4 px</b>, не зависящая от ширины окна; внутри — <code>em</code>. Поэтому
+          здесь размеры не плавают.
+        </p>
+        <div class="modal kit__modal">
+          <div class="kit__specs">
+            <div class="kit__row" data-spec="Заголовок попапа" data-where="Dohodnúť termín">
+              <div class="kit__sample"><p class="modal__title">Dohodnúť termín</p></div>
+            </div>
+            <div class="kit__row" data-spec="Номер телефона" data-where="Вкладка «Zavolať»">
+              <div class="kit__sample"><p class="tabs__phone">+421 xxx xxx xxx</p></div>
+            </div>
+            <div class="kit__row" data-spec="Подзаголовок" data-where="Под заголовком">
+              <div class="kit__sample">
+                <p class="modal__lead">Vyberte si, ako nás chcete kontaktovať.</p>
+              </div>
+            </div>
+            <div class="kit__row" data-spec="Кнопка отправки" data-where="Форма">
+              <div class="kit__sample">
+                <button type="button" class="modal__submit">Odoslať správu</button>
+              </div>
+            </div>
+            <div class="kit__row" data-spec="Поле ввода" data-where="Форма">
+              <div class="kit__sample">
+                <input class="field__input" value="Ján Novák" aria-label="Пример поля" readonly />
+              </div>
+            </div>
+            <div class="kit__row" data-spec="Подпись поля" data-where="Форма">
+              <div class="kit__sample"><p class="field__label">Meno a priezvisko *</p></div>
+            </div>
+            <div class="kit__row" data-spec="Ошибка / согласие" data-where="Форма">
+              <div class="kit__sample">
+                <p class="field__error">Zadajte telefón v tvare +421 xxx xxx xxx.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Rules -->
+      <section class="kit__section">
+        <h2 class="kit__h2"><span>09</span> Правила</h2>
+        <ul class="kit__rules">
+          <li>
+            <b>Межстрочный интервал:</b> 1.17 у заголовков и крупного текста, 1.15 у мелкого, 1.3–1.4 у
+            абзацев в несколько строк.
+          </li>
+          <li>
+            <b>Вес и трекинг заголовков:</b> 500 и −0.05em у всех; 600 — только главный заголовок первого
+            экрана. Капс-брови — +0.06…0.08em.
+          </li>
+          <li>
+            <b>Цвет:</b> заголовки — <code>--blue-title</code> / <code>--blue</code>, текст — чёрный с
+            прозрачностью 0.6–0.8, на синем фоне — белый.
+          </li>
+          <li>
+            <b>Перевод из макета:</b> N px в Figma → <code>N/16 rem</code>; масштаб 90 % уже заложен в
+            корневом размере.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="ui-kit.js"></script>
+  </body>
+</html>

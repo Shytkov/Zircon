@@ -6,7 +6,7 @@ export default [
   js.configs.recommended,
   {
     // Scripts loaded by the pages with a plain <script> tag
-    files: ['modal.js', 'pricing.js', 'hours.js'],
+    files: ['modal.js', 'pricing.js', 'hours.js', 'ui-kit/**/*.js'],
     languageOptions: {
       sourceType: 'script',
       globals: { ...globals.browser, lucide: 'readonly' },
