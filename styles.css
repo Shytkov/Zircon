@@ -631,18 +631,16 @@ ul {
 .insurers__eyebrow {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  font-size: var(--fs-body);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 0.75rem;
+  font-size: var(--fs-lead);
+  font-weight: 500;
   color: var(--pink);
 }
-.insurers__eyebrow::before {
-  content: '';
-  width: 2.5rem;
-  height: 0.125rem;
-  background: var(--pink-line);
+.insurers__eyebrow-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  stroke-width: 1.8;
 }
 .insurers__title {
   font-size: var(--fs-h1);
@@ -703,7 +701,7 @@ ul {
     font-size: 4.8rem;
   }
   .insurers__eyebrow {
-    font-size: 1.6rem;
+    font-size: 2rem;
   }
   .insurers__lead {
     font-size: 2rem;
@@ -752,17 +750,15 @@ ul {
 .promo__eyebrow {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  font-size: var(--fs-body);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 0.75rem;
+  font-size: var(--fs-lead);
+  font-weight: 500;
 }
-.promo__eyebrow::before {
-  content: '';
-  width: 2.5rem;
-  height: 0.125rem;
-  background: currentColor;
+.promo__eyebrow-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  stroke-width: 1.8;
 }
 .promo__title {
   font-size: var(--fs-h1);

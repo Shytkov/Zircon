@@ -163,9 +163,11 @@
           <div class="kit__row" data-spec="Надзаголовок первого экрана" data-where="Первый экран">
             <div class="kit__sample"><p class="hero__eyebrow">Staráme sa o váš úsmev</p></div>
           </div>
-          <div class="kit__row" data-spec="Бровь (капс)" data-where="Промо-блок">
+          <div class="kit__row" data-spec="Бровь (иконка + текст)" data-where="Промо-блок, страховые">
             <div class="kit__sample kit__sample--blue">
-              <p class="promo__eyebrow">Novinka</p>
+              <p class="promo__eyebrow">
+                <i data-lucide="badge-euro" class="promo__eyebrow-icon" aria-hidden="true"></i>Cenník
+              </p>
             </div>
           </div>
           <div class="kit__row" data-spec="Подпись под отзывом" data-where="Отзывы">
@@ -313,6 +315,10 @@
       </section>
     </main>
 
+    <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
     <script src="ui-kit.js"></script>
   </body>
 </html>
