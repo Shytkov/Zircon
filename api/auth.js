@@ -1,4 +1,4 @@
-import { isAuthorized, json } from '../lib/prices-store.js';
+import { isAuthorized, json } from '../lib/json-store.js';
 
 // Admin login check: 204 if the password (Authorization: Bearer …) is right.
 export async function POST(request) {

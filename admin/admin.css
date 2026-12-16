@@ -147,11 +147,35 @@ input.invalid {
 .bar__logo img {
   display: block;
 }
-.bar__title {
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--blue-dark);
+
+/* Section tabs in the bar: active tab is blue with a 3 px underline (UI-SPEC) */
+.tabs {
+  display: flex;
+  gap: 4px;
   margin-right: auto;
+  align-self: stretch;
+}
+.tab {
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tab:hover {
+  color: var(--blue);
+}
+.tab[aria-selected='true'] {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
 }
 .status {
   color: var(--muted);
@@ -270,6 +294,173 @@ input.invalid {
   resize: vertical;
 }
 
+/* Opening hours */
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  border-left: 6px solid var(--pink);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+}
+.hours__title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--blue-dark);
+}
+.day {
+  display: grid;
+  grid-template-columns: 120px auto auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-bg);
+}
+.day:last-child {
+  border-bottom: 0;
+}
+.day__name {
+  font-weight: 500;
+}
+.day.is-closed .day__name {
+  color: var(--muted);
+}
+.day__time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.day__closed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.day__closed input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.day__err {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 0;
+  color: var(--danger);
+  font-size: 14px;
+}
+.day__err::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>')
+    center / contain no-repeat;
+}
+
+/* Time picker (admin/time-picker.js): button + our own list, styled like the fields */
+.tp {
+  position: relative;
+  display: inline-block;
+}
+.tp__btn {
+  position: relative;
+  width: 96px;
+  padding: 9px 34px 9px 12px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.tp__btn::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--muted);
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>')
+    center / contain no-repeat;
+  transition: transform 0.15s;
+}
+.tp__btn:hover:not(:disabled),
+.tp__btn[aria-expanded='true'] {
+  border-color: var(--blue);
+}
+.tp__btn:hover:not(:disabled)::after,
+.tp__btn[aria-expanded='true']::after {
+  background: var(--blue);
+}
+.tp__btn[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+.tp__btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+.tp__btn:disabled {
+  background: var(--gray-bg);
+  color: var(--muted);
+  cursor: default;
+}
+.tp__btn:disabled::after {
+  opacity: 0.4;
+}
+.tp__btn.invalid {
+  border-color: var(--danger);
+  background: #fff5f4;
+}
+.tp__list {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  max-height: 232px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.tp__opt {
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  cursor: pointer;
+}
+.tp__opt.is-active {
+  background: var(--gray-bg);
+  color: var(--blue);
+}
+.tp__opt[aria-selected='true'] {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 500;
+}
+
 @media (max-width: 720px) {
   .row {
     grid-template-columns: 1fr 1fr;
@@ -288,5 +479,21 @@ input.invalid {
   .row:not(.row--head) {
     padding-bottom: 10px;
     border-bottom: 1px solid var(--gray-bg);
+  }
+
+  .day {
+    grid-template-columns: auto auto 1fr;
+    row-gap: 8px;
+  }
+  .day__name {
+    grid-column: 1;
+  }
+  .day__closed {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .day__err {
+    grid-column: 1 / -1;
   }
 }

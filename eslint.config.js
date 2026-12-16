@@ -6,9 +6,17 @@ export default [
   js.configs.recommended,
   {
     // Scripts loaded by the pages with a plain <script> tag
-    files: ['modal.js', 'pricing.js', 'admin/**/*.js'],
+    files: ['modal.js', 'pricing.js', 'hours.js'],
     languageOptions: {
       sourceType: 'script',
+      globals: { ...globals.browser, lucide: 'readonly' },
+    },
+  },
+  {
+    // Admin page scripts: ES modules (<script type="module">)
+    files: ['admin/**/*.js'],
+    languageOptions: {
+      sourceType: 'module',
       globals: { ...globals.browser, lucide: 'readonly' },
     },
   },

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Zircon – správa cenníka</title>
+    <title>Zircon – správa webu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,7 +18,7 @@
     <div class="login" id="login">
       <form class="login__card" id="login-form">
         <img src="../assets/logo.svg" alt="zircon" width="182" height="48" />
-        <h1>Správa cenníka</h1>
+        <h1>Správa webu</h1>
         <label
           >Heslo
           <input type="password" id="password" autocomplete="current-password" required autofocus />
@@ -34,9 +34,33 @@
         <a href="../" class="bar__logo" target="_blank" rel="noopener"
           ><img src="../assets/logo.svg" alt="zircon" width="120" height="32"
         /></a>
-        <span class="bar__title">Cenník</span>
+        <div class="tabs" role="tablist" aria-label="Sekcie">
+          <button
+            class="tab"
+            id="tab-prices"
+            role="tab"
+            type="button"
+            aria-selected="true"
+            aria-controls="panel-prices"
+            data-section="prices"
+          >
+            Cenník
+          </button>
+          <button
+            class="tab"
+            id="tab-hours"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-hours"
+            data-section="hours"
+            tabindex="-1"
+          >
+            Otváracie hodiny
+          </button>
+        </div>
         <span class="status" id="status" aria-live="polite"></span>
-        <a class="btn btn--ghost" href="/cennik/" target="_blank" rel="noopener"
+        <a class="btn btn--ghost" id="view" href="/cennik/" target="_blank" rel="noopener"
           ><i data-lucide="external-link"></i>Zobraziť na webe</a
         >
         <button class="btn btn--blue" id="save" type="button" disabled>
@@ -47,16 +71,25 @@
         </button>
       </header>
 
-      <main class="content">
-        <div id="categories"></div>
-        <button class="btn btn--dashed" id="add-category" type="button">
-          <i data-lucide="folder-plus"></i>Pridať kategóriu
-        </button>
+      <main>
+        <div class="content" id="panel-prices" role="tabpanel" aria-labelledby="tab-prices">
+          <div id="categories"></div>
+          <button class="btn btn--dashed" id="add-category" type="button">
+            <i data-lucide="folder-plus"></i>Pridať kategóriu
+          </button>
 
-        <label class="field field--note"
-          >Poznámka pod cenníkom
-          <textarea id="note" rows="2" maxlength="300" placeholder="Napr. Ceny sú orientačné…"></textarea>
-        </label>
+          <label class="field field--note"
+            >Poznámka pod cenníkom
+            <textarea id="note" rows="2" maxlength="300" placeholder="Napr. Ceny sú orientačné…"></textarea>
+          </label>
+        </div>
+
+        <div class="content" id="panel-hours" role="tabpanel" aria-labelledby="tab-hours" hidden>
+          <section class="hours" aria-labelledby="hours-title">
+            <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
+            <div id="hours"></div>
+          </section>
+        </div>
       </main>
     </div>
 

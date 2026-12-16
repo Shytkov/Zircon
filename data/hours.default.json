@@ -1,0 +1,11 @@
+{
+  "days": [
+    { "closed": false, "from": "8:00", "to": "15:00" },
+    { "closed": false, "from": "8:00", "to": "15:00" },
+    { "closed": false, "from": "8:00", "to": "15:00" },
+    { "closed": false, "from": "8:00", "to": "15:00" },
+    { "closed": false, "from": "8:00", "to": "13:00" },
+    { "closed": true },
+    { "closed": true }
+  ]
+}

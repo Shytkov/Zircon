@@ -1,7 +1,7 @@
 .vercel
 node_modules
 .env*
-data/prices.local.json
+data/*.local.json
 .claude/worktrees
 test-results
 playwright-report

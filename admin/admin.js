@@ -1,3 +1,5 @@
+import { createHoursEditor } from './hours.js';
+
 const $ = (sel, el = document) => el.querySelector(sel);
 const KEY = 'zircon-admin-password';
 
@@ -11,12 +13,38 @@ const els = {
   note: $('#note'),
   save: $('#save'),
   status: $('#status'),
+  view: $('#view'),
+  tabs: [...document.querySelectorAll('[role="tab"]')],
 };
 const tplCategory = $('#tpl-category');
 const tplItem = $('#tpl-item');
 
 let password = sessionStorage.getItem(KEY) || '';
-let dirty = false;
+
+// Two sections, each with its own data, save state and status line. The bar shows the active one.
+const hoursEditor = createHoursEditor($('#hours'));
+const sections = {
+  prices: {
+    url: '/api/prices',
+    viewHref: '/cennik/',
+    panel: $('#panel-prices'),
+    render: (data) => render(data),
+    collect: () => collect(),
+    validate: () => validate(),
+  },
+  hours: {
+    url: '/api/hours',
+    viewHref: '/#kontakt',
+    panel: $('#panel-hours'),
+    render: (data) => hoursEditor.render(data),
+    collect: () => hoursEditor.collect(),
+    validate: () => hoursEditor.validate(),
+  },
+};
+for (const s of Object.values(sections))
+  Object.assign(s, { dirty: false, saving: false, status: { text: '', cls: '' } });
+let active = 'prices';
+const anyDirty = () => Object.values(sections).some((s) => s.dirty);
 
 // ---------- API ----------
 async function api(path, options = {}) {
@@ -44,7 +72,7 @@ async function tryLogin(pw) {
   sessionStorage.setItem(KEY, pw);
   els.login.hidden = true;
   els.editor.hidden = false;
-  await load();
+  await Promise.all(Object.keys(sections).map(load));
 }
 
 els.loginForm.addEventListener('submit', async (e) => {
@@ -58,23 +86,55 @@ els.loginForm.addEventListener('submit', async (e) => {
 });
 
 $('#logout').addEventListener('click', () => {
-  if (dirty && !confirm('Máte neuložené zmeny. Naozaj sa odhlásiť?')) return;
-  dirty = false;
+  if (anyDirty() && !confirm('Máte neuložené zmeny. Naozaj sa odhlásiť?')) return;
+  for (const s of Object.values(sections)) s.dirty = false;
   sessionStorage.removeItem(KEY);
   location.reload();
 });
 
 // ---------- render ----------
-function setStatus(text, cls = '') {
-  els.status.textContent = text;
-  els.status.className = `status ${cls}`;
+function updateBar() {
+  const s = sections[active];
+  els.status.textContent = s.status.text;
+  els.status.className = `status ${s.status.cls}`;
+  els.save.disabled = !s.dirty || s.saving;
+  els.view.href = s.viewHref;
 }
 
-function markDirty() {
-  dirty = true;
-  els.save.disabled = false;
-  setStatus('Neuložené zmeny', 'dirty');
+function setStatus(name, text, cls = '') {
+  sections[name].status = { text, cls };
+  if (name === active) updateBar();
 }
+
+function markDirty(name) {
+  sections[name].dirty = true;
+  setStatus(name, 'Neuložené zmeny', 'dirty');
+}
+
+// ---------- tabs (ARIA tabs: click or ←/→) ----------
+function showSection(name, focus = false) {
+  active = name;
+  for (const tab of els.tabs) {
+    const on = tab.dataset.section === name;
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    if (on && focus) tab.focus();
+  }
+  for (const [key, s] of Object.entries(sections)) s.panel.hidden = key !== name;
+  history.replaceState(null, '', name === 'prices' ? location.pathname : '#hodiny');
+  updateBar();
+}
+
+els.tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => showSection(tab.dataset.section));
+  tab.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = els.tabs[(i + step + els.tabs.length) % els.tabs.length];
+    showSection(next.dataset.section, true);
+  });
+});
 
 function addItem(rowsEl, item = { name: '', price: '', price2: '', note: '' }, focus = false) {
   const row = tplItem.content.firstElementChild.cloneNode(true);
@@ -146,41 +206,55 @@ function validate() {
       }
     }
   }
-  if (first) {
-    first.focus();
-    setStatus('Vyplňte zvýraznené polia', 'err');
-  }
-  return !first;
+  return first;
 }
 
 // ---------- load / save ----------
-async function load() {
-  setStatus('Načítavam…');
-  const data = await api(`/api/prices?fresh=${Date.now()}`, { headers: { authorization: '' } });
-  render(data);
-  dirty = false;
-  els.save.disabled = true;
-  setStatus(data.updatedAt ? `Uložené ${new Date(data.updatedAt).toLocaleString('sk-SK')}` : '');
+const savedText = (iso, long) => {
+  const d = new Date(iso);
+  return `Uložené ${long ? d.toLocaleString('sk-SK') : d.toLocaleTimeString('sk-SK')}`;
+};
+
+async function load(name) {
+  const s = sections[name];
+  setStatus(name, 'Načítavam…');
+  try {
+    const data = await api(`${s.url}?fresh=${Date.now()}`, { headers: { authorization: '' } });
+    s.render(data);
+    s.dirty = false;
+    setStatus(name, data.updatedAt ? savedText(data.updatedAt, true) : '');
+  } catch (err) {
+    setStatus(name, `Chyba: ${err.message}`, 'err');
+  }
 }
 
 async function save() {
-  if (!validate()) return;
-  els.save.disabled = true;
-  setStatus('Ukladám…');
+  const name = active;
+  const s = sections[name];
+  const invalid = s.validate();
+  if (invalid) {
+    invalid.focus();
+    setStatus(name, 'Opravte zvýraznené polia', 'err');
+    return;
+  }
+  s.saving = true;
+  setStatus(name, 'Ukladám…');
   try {
-    const saved = await api('/api/prices', { method: 'PUT', body: JSON.stringify(collect()) });
-    render(saved);
-    dirty = false;
-    setStatus(`Uložené ${new Date(saved.updatedAt).toLocaleTimeString('sk-SK')}`);
+    const saved = await api(s.url, { method: 'PUT', body: JSON.stringify(s.collect()) });
+    s.render(saved);
+    s.dirty = false;
+    setStatus(name, savedText(saved.updatedAt));
   } catch (err) {
-    els.save.disabled = false;
     if (err.status === 401) {
       alert('Relácia vypršala, prihláste sa znova.');
       sessionStorage.removeItem(KEY);
       location.reload();
       return;
     }
-    setStatus(`Chyba: ${err.message}`, 'err');
+    setStatus(name, `Chyba: ${err.message}`, 'err');
+  } finally {
+    s.saving = false;
+    if (name === active) updateBar();
   }
 }
 
@@ -189,18 +263,20 @@ els.save.addEventListener('click', save);
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === 's' && !els.editor.hidden) {
     e.preventDefault();
-    if (dirty) save();
+    if (sections[active].dirty && !sections[active].saving) save();
   }
 });
-els.editor.addEventListener('input', (e) => {
-  e.target.classList.remove('invalid');
-  markDirty();
-});
+for (const [name, s] of Object.entries(sections)) {
+  s.panel.addEventListener('input', (e) => {
+    if (name === 'prices') e.target.classList.remove('invalid');
+    markDirty(name);
+  });
+}
 
 $('#add-category').addEventListener('click', () => {
   addCategory(undefined, true);
   updateMoveButtons();
-  markDirty();
+  markDirty('prices');
 });
 
 els.categories.addEventListener('click', (e) => {
@@ -225,15 +301,18 @@ els.categories.addEventListener('click', (e) => {
     }
   }
   updateMoveButtons();
-  markDirty();
+  markDirty('prices');
 });
 
 window.addEventListener('beforeunload', (e) => {
-  if (dirty) e.preventDefault();
+  if (anyDirty()) e.preventDefault();
 });
 
 // ---------- start ----------
 lucide.createIcons({ inTemplates: true });
+const sectionFromHash = () => (location.hash === '#hodiny' ? 'hours' : 'prices');
+showSection(sectionFromHash());
+window.addEventListener('hashchange', () => showSection(sectionFromHash()));
 if (password) {
   tryLogin(password).catch(() => {
     sessionStorage.removeItem(KEY);
