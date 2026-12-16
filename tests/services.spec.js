@@ -45,9 +45,37 @@ for (const [url, title] of services) {
   });
 }
 
+// Pages already filled with content: the blocks under the header, every photo loads, the price table
+const filled = [
+  ['/sluzby/panoramaticky-rontgen/', { facts: 3, steps: 4, prices: 1 }],
+  ['/sluzby/dentalna-hygiena/', { facts: 4, steps: 4, prices: 5 }],
+];
+
+for (const [url, counts] of filled) {
+  test(`service content ${url}`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator('.service-part')).toHaveCount(4);
+    await expect(page.locator('.service-facts__item')).toHaveCount(counts.facts);
+    await expect(page.locator('.service-grid > .card')).toHaveCount(4);
+    await expect(page.locator('.service-steps__item')).toHaveCount(counts.steps);
+    await expect(page.locator('.price-table tbody tr')).toHaveCount(counts.prices);
+    await expect(page.locator('.service-part [data-modal-open]')).toBeVisible();
+    // Load the lazy photos and check that none is broken
+    const images = page.locator('main img');
+    for (let i = 0; i < (await images.count()); i++) await images.nth(i).scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        images.evaluateAll((imgs) => imgs.filter((img) => !img.complete || !img.naturalWidth).length),
+      )
+      .toBe(0);
+    for (const alt of await images.evaluateAll((imgs) => imgs.map((img) => img.alt)))
+      expect(alt).not.toBe('');
+  });
+}
+
 test('service page opens the booking popup', async ({ page }) => {
   await page.goto('/sluzby/dentalna-hygiena/');
-  await page.locator('.service__actions [data-modal-open]').click();
+  await page.locator('.service .service__actions [data-modal-open]').click();
   await expect(page.locator('#booking-modal')).toBeVisible();
   await expect(page.locator('#booking-title')).toHaveText('Dohodnúť termín');
 });

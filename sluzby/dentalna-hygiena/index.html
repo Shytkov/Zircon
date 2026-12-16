@@ -73,12 +73,208 @@
               </div>
             </div>
             <img
-              class="service__image"
-              src="/assets/illustrations/service-hygiene.svg"
-              alt=""
-              width="400"
-              height="400"
+              class="service__image service__image--wide"
+              src="/assets/illustrations/hygiena-hero-800.webp"
+              srcset="
+                /assets/illustrations/hygiena-hero-800.webp   800w,
+                /assets/illustrations/hygiena-hero-1200.webp 1200w
+              "
+              sizes="(max-width: 900px) 100vw, 45vw"
+              alt="Ilustrácia: dvaja zubári čistia veľký zub vodou a kefkou"
+              width="1200"
+              height="1000"
             />
+          </div>
+        </div>
+      </section>
+
+      <!-- What it is -->
+      <section class="section service-part">
+        <div class="container section__content">
+          <div class="service-part__split">
+            <div class="service-part__text">
+              <p class="service-part__eyebrow"><i data-lucide="sparkles" aria-hidden="true"></i>O ošetrení</p>
+              <h2 class="service-part__title">Čistota aj tam, kam kefka nedosiahne</h2>
+              <p class="service-part__lead">
+                Profesionálna dentálna hygiena odstráni zubný kameň a povlak z miest, ktoré pri bežnom čistení
+                doma vynechávame – medzi zubami, pri ďasnách a na zadných stranách zubov. Predchádza zápalu
+                ďasien, paradentóze aj zubnému kazu a zuby sú po nej hladké a čisté.
+              </p>
+            </div>
+            <img
+              class="service-part__image"
+              src="/assets/photos/hygiena-osetrenie-800.webp"
+              srcset="
+                /assets/photos/hygiena-osetrenie-800.webp   800w,
+                /assets/photos/hygiena-osetrenie-1200.webp 1200w
+              "
+              sizes="(max-width: 900px) 100vw, 45vw"
+              alt="Dentálna hygienička čistí pacientke zuby v zubnom kresle"
+              width="1200"
+              height="800"
+            />
+          </div>
+          <ul class="service-facts service-facts--four">
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="timer" aria-hidden="true"></i>
+              <span><strong>30 minút</strong> trvá ošetrenie</span>
+            </li>
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="calendar-check" aria-hidden="true"></i>
+              <span><strong>Raz za pol roka</strong> odporúčame prísť</span>
+            </li>
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="waves" aria-hidden="true"></i>
+              <span><strong>Ultrazvuk a pieskovanie</strong> šetrne a dôkladne</span>
+            </li>
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="hand-heart" aria-hidden="true"></i>
+              <span><strong>Bez bolesti</strong> – citlivé miesta vieme znecitlivieť</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- When it is needed -->
+      <section class="section section--gray service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow">
+            <i data-lucide="stethoscope" aria-hidden="true"></i>Kedy ju odporúčame
+          </p>
+          <h2 class="service-part__title">Pre koho je určená</h2>
+          <ul class="service-grid">
+            <li class="card">
+              <h3 class="card__title">Pravidelná prevencia</h3>
+              <p class="card__text">Pre každého dospelého dvakrát do roka, aj keď nič nebolí.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Krvácajúce ďasná</h3>
+              <p class="card__text">Krvácanie pri čistení býva prvým znakom zápalu ďasien.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Kameň a pigmenty</h3>
+              <p class="card__text">Usadeniny a sfarbenie od kávy, čaju, vína či fajčenia.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Pred ďalšou liečbou</h3>
+              <p class="card__text">Čisté zuby sú základ pred bielením, plombou či implantátom.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- How it goes -->
+      <section class="section service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow"><i data-lucide="list-checks" aria-hidden="true"></i>Priebeh</p>
+          <h2 class="service-part__title">Ako ošetrenie prebieha</h2>
+          <ol class="service-steps">
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/hygiena-kontrola-800.webp"
+                alt="Zubárka prezerá pacientke zuby zrkadielkom"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">1</span>
+              <h3 class="card__title">Kontrola</h3>
+              <p class="card__text">Prezrieme zuby a ďasná a ukážeme vám, kde sa usádza povlak a kameň.</p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/hygiena-kamen-800.webp"
+                alt="Odstraňovanie zubného kameňa ultrazvukovým nástrojom"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">2</span>
+              <h3 class="card__title">Zubný kameň</h3>
+              <p class="card__text">Ultrazvukom šetrne odstránime kameň nad ďasnom aj tesne pod ním.</p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/hygiena-lestenie-800.webp"
+                alt="Čistenie zubov prúdom prášku a vody"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">3</span>
+              <h3 class="card__title">Pieskovanie</h3>
+              <p class="card__text">Jemný prášok s vodou odstráni povlak a pigmenty, potom zuby vyleštíme.</p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/hygiena-starostlivost-800.webp"
+                alt="Zubárka ukazuje pacientke čistenie zubov na modeli chrupu"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">4</span>
+              <h3 class="card__title">Domáca starostlivosť</h3>
+              <p class="card__text">Poradíme, ako čistiť zuby, a odporučíme kefku a medzizubné pomôcky.</p>
+            </li>
+          </ol>
+          <p class="service-note">
+            <i data-lucide="info" aria-hidden="true"></i>Ak užívate lieky na riedenie krvi, povedzte nám to
+            pred ošetrením.
+          </p>
+        </div>
+      </section>
+
+      <!-- Price -->
+      <section class="section section--gray service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow"><i data-lucide="badge-euro" aria-hidden="true"></i>Cena</p>
+          <h2 class="service-part__title">Koľko to stojí</h2>
+          <div class="price-table__wrap">
+            <table class="price-table price-table--two">
+              <thead>
+                <tr>
+                  <th class="price-table__name">Výkon</th>
+                  <th class="price-table__price">Poistenec</th>
+                  <th class="price-table__price">Priama platba</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="price-table__name">Dentálna hygiena</td>
+                  <td class="price-table__price">50 €</td>
+                  <td class="price-table__price">50 €</td>
+                </tr>
+                <tr>
+                  <td class="price-table__name">Odstránenie zubného kameňa (1 čeľusť)</td>
+                  <td class="price-table__price">25 €</td>
+                  <td class="price-table__price">25 €</td>
+                </tr>
+                <tr>
+                  <td class="price-table__name">Odstránenie zubného kameňa (1 sextant)</td>
+                  <td class="price-table__price">5 €</td>
+                  <td class="price-table__price">5 €</td>
+                </tr>
+                <tr>
+                  <td class="price-table__name">Pieskovanie</td>
+                  <td class="price-table__price">10 €</td>
+                  <td class="price-table__price">15 €</td>
+                </tr>
+                <tr>
+                  <td class="price-table__name">Hlboká kyretáž (1 zub)</td>
+                  <td class="price-table__price">10 €</td>
+                  <td class="price-table__price">10 €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="service__actions">
+            <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
+            <a href="/cennik/" class="btn btn--blue">Celý cenník</a>
           </div>
         </div>
       </section>

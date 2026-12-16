@@ -880,6 +880,9 @@ a.card--service:hover .card__title {
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
+.service-facts--four {
+  grid-template-columns: repeat(2, 1fr);
+}
 .card--accent.service-facts__item {
   min-height: 0;
   flex-direction: row;
