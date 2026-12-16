@@ -58,6 +58,18 @@
           >
             Otváracie hodiny
           </button>
+          <button
+            class="tab"
+            id="tab-mail"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-mail"
+            data-section="mail"
+            tabindex="-1"
+          >
+            Formulár
+          </button>
         </div>
         <span class="status" id="status" aria-live="polite"></span>
         <a class="btn btn--ghost" id="view" href="/cennik/" target="_blank" rel="noopener"
@@ -88,6 +100,26 @@
           <section class="hours" aria-labelledby="hours-title">
             <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
             <div id="hours"></div>
+          </section>
+        </div>
+        <div class="content" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" hidden>
+          <section class="mail" aria-labelledby="mail-title">
+            <h2 class="mail__title" id="mail-title">Formulár „Dohodnúť termín“</h2>
+            <label class="field"
+              >E-mail, na ktorý posielame správy z formulára
+              <input
+                type="email"
+                id="mail-to"
+                maxlength="254"
+                autocomplete="off"
+                placeholder="napr. recepcia@example.sk"
+                aria-describedby="mail-hint"
+              />
+            </label>
+            <p class="mail__hint" id="mail-hint">
+              Adresa sa na webe nezobrazuje. Ak nie je vyplnená, formulár správy neodošle a návštevník uvidí
+              chybu s telefónnym číslom.
+            </p>
           </section>
         </div>
       </main>

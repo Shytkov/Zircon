@@ -116,18 +116,6 @@ test.describe('form validation', () => {
     await expect(form(page).locator('[aria-invalid]')).toHaveCount(0);
   });
 
-  test('valid form closes the popup and resets it', async ({ page }) => {
-    await openPopup(page);
-    await form(page).locator('[name="name"]').fill('Ján Testovací');
-    await form(page).locator('[name="phone"]').pressSequentially('0912345678');
-    await form(page).locator('[name="consent"]').check();
-    await page.getByRole('button', { name: 'Odoslať správu' }).click();
-
-    await expect(dialog(page)).toBeHidden();
-    await openPopup(page);
-    await expect(form(page).locator('[name="name"]')).toHaveValue('');
-  });
-
   test('has no e-mail field', async ({ page }) => {
     await openPopup(page);
     await expect(form(page).locator('[name="email"]')).toHaveCount(0);

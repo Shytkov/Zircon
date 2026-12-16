@@ -1256,8 +1256,75 @@ ul {
   color: var(--pink-line);
 }
 
-/* Validation errors */
-.field__error {
+/* Sending */
+.modal__submit:disabled {
+  cursor: progress;
+  filter: saturate(0.6) brightness(1.05);
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 3s;
+  }
+}
+
+/* Spam trap: off screen, not display:none (some bots skip hidden fields) */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Thank-you panel: replaces the head, tabs and panels */
+.modal.is-done .modal__head,
+.modal.is-done .tabs,
+.modal.is-done .tabs__panel {
+  display: none;
+}
+.modal__done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  padding: 1em 0 0.5em;
+  text-align: center;
+}
+.modal__done[hidden] {
+  display: none;
+}
+.modal__done-icon {
+  color: var(--blue);
+}
+.modal .modal__done-icon svg {
+  width: 4em;
+  height: 4em;
+}
+.modal__done-icon + .modal__title:focus {
+  outline: none;
+}
+.modal__done p {
+  max-width: 24em;
+  margin: 0;
+  font-size: 1.15em;
+  line-height: 1.4;
+}
+.modal__done .modal__submit {
+  max-width: 16em;
+  background: var(--blue);
+}
+
+/* Validation errors (and the "could not send" block) */
+.field__error,
+.form__error {
   display: flex;
   align-items: flex-start;
   gap: 0.35em;
@@ -1265,7 +1332,8 @@ ul {
   line-height: 1.3;
   color: #c62f3b;
 }
-.field__error::before {
+.field__error::before,
+.form__error::before {
   /* lucide "circle-alert", tinted with the text colour */
   content: '';
   flex: none;
@@ -1298,6 +1366,23 @@ ul {
 .is-invalid.consent input {
   outline: 2px solid #c62f3b;
   outline-offset: 1px;
+}
+
+/* Sending failed: a block above the button, the form keeps what was typed */
+.form__error {
+  margin: 1.25em 0 0;
+  padding: 0.85em 1em;
+  border-left: 4px solid #c62f3b;
+  background: #fdf1f2;
+  font-size: 1em;
+}
+.form__error[hidden] {
+  display: none;
+}
+.form__error a {
+  color: inherit;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 @media (max-width: 600px) {

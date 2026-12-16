@@ -15,6 +15,7 @@ const els = {
   status: $('#status'),
   view: $('#view'),
   tabs: [...document.querySelectorAll('[role="tab"]')],
+  mailTo: $('#mail-to'),
 };
 const tplCategory = $('#tpl-category');
 const tplItem = $('#tpl-item');
@@ -40,7 +41,25 @@ const sections = {
     collect: () => hoursEditor.collect(),
     validate: () => hoursEditor.validate(),
   },
+  mail: {
+    url: '/api/mail-settings',
+    viewHref: '/#kontakt',
+    panel: $('#panel-mail'),
+    adminOnly: true, // the address is not public: read it with the password too
+    render: (data) => {
+      els.mailTo.value = data?.to || '';
+      els.mailTo.classList.remove('invalid');
+    },
+    collect: () => ({ to: els.mailTo.value.trim() }),
+    validate: () => {
+      const bad = Boolean(els.mailTo.value.trim()) && !els.mailTo.checkValidity();
+      els.mailTo.classList.toggle('invalid', bad);
+      return bad ? els.mailTo : null;
+    },
+  },
 };
+// Tab ↔ address hash, so a reload keeps the tab.
+const HASHES = { prices: '', hours: '#hodiny', mail: '#formular' };
 for (const s of Object.values(sections))
   Object.assign(s, { dirty: false, saving: false, status: { text: '', cls: '' } });
 let active = 'prices';
@@ -121,7 +140,7 @@ function showSection(name, focus = false) {
     if (on && focus) tab.focus();
   }
   for (const [key, s] of Object.entries(sections)) s.panel.hidden = key !== name;
-  history.replaceState(null, '', name === 'prices' ? location.pathname : '#hodiny');
+  history.replaceState(null, '', location.pathname + HASHES[name]);
   updateBar();
 }
 
@@ -210,19 +229,24 @@ function validate() {
 }
 
 // ---------- load / save ----------
-const savedText = (iso, long) => {
+// Short, so the bar fits on one line: today only the time, otherwise only the date.
+const savedText = (iso) => {
   const d = new Date(iso);
-  return `Uložené ${long ? d.toLocaleString('sk-SK') : d.toLocaleTimeString('sk-SK')}`;
+  const today = d.toDateString() === new Date().toDateString();
+  return `Uložené ${today ? d.toLocaleTimeString('sk-SK', { hour: 'numeric', minute: '2-digit' }) : d.toLocaleDateString('sk-SK')}`;
 };
 
 async function load(name) {
   const s = sections[name];
   setStatus(name, 'Načítavam…');
   try {
-    const data = await api(`${s.url}?fresh=${Date.now()}`, { headers: { authorization: '' } });
+    const data = await api(
+      `${s.url}?fresh=${Date.now()}`,
+      s.adminOnly ? {} : { headers: { authorization: '' } },
+    );
     s.render(data);
     s.dirty = false;
-    setStatus(name, data.updatedAt ? savedText(data.updatedAt, true) : '');
+    setStatus(name, data.updatedAt ? savedText(data.updatedAt) : '');
   } catch (err) {
     setStatus(name, `Chyba: ${err.message}`, 'err');
   }
@@ -268,7 +292,7 @@ document.addEventListener('keydown', (e) => {
 });
 for (const [name, s] of Object.entries(sections)) {
   s.panel.addEventListener('input', (e) => {
-    if (name === 'prices') e.target.classList.remove('invalid');
+    if (name !== 'hours') e.target.classList.remove('invalid');
     markDirty(name);
   });
 }
@@ -310,7 +334,8 @@ window.addEventListener('beforeunload', (e) => {
 
 // ---------- start ----------
 lucide.createIcons({ inTemplates: true });
-const sectionFromHash = () => (location.hash === '#hodiny' ? 'hours' : 'prices');
+const sectionFromHash = () =>
+  Object.keys(HASHES).find((name) => HASHES[name] && HASHES[name] === location.hash) || 'prices';
 showSection(sectionFromHash());
 window.addEventListener('hashchange', () => showSection(sectionFromHash()));
 if (password) {

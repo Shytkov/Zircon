@@ -12,7 +12,9 @@
     }),
   );
 
-  modal.querySelector('[data-modal-close]').addEventListener('click', () => modal.close());
+  modal
+    .querySelectorAll('[data-modal-close]')
+    .forEach((el) => el.addEventListener('click', () => modal.close()));
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.close(); // the backdrop is the <dialog> itself
   });
@@ -43,6 +45,8 @@
 
   modal.addEventListener('close', () => {
     selectTab(tabs[0]);
+    showDone(false);
+    sendError.hidden = true;
     form.reset();
     form.querySelectorAll('[aria-invalid]').forEach((el) => setError(el, ''));
   });
@@ -136,9 +140,32 @@
     });
   });
 
-  // No mail backend yet: hand the message to the visitor's mail app.
-  form.addEventListener('submit', (e) => {
+  // ---- Sending: POST /api/booking, then the thank-you panel or an error with the phone number ----
+  const sendError = document.getElementById('booking-error');
+  const done = document.getElementById('booking-done');
+  const submit = form.querySelector('[type="submit"]');
+  const submitLabel = submit.innerHTML;
+  let sending = false;
+
+  function showDone(on) {
+    modal.classList.toggle('is-done', on);
+    done.hidden = !on;
+    if (on) document.getElementById('booking-done-title').focus();
+  }
+
+  function setSending(on) {
+    sending = on;
+    [...form.elements].forEach((el) => (el.disabled = on));
+    submit.innerHTML = on
+      ? '<i data-lucide="loader-circle" class="spin" aria-hidden="true"></i>Odosielame…'
+      : submitLabel;
+    if (on && window.lucide) lucide.createIcons();
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
+    sendError.hidden = true;
     const invalid = Object.keys(rules)
       .map((n) => form.elements[n])
       .filter((el) => !check(el));
@@ -147,12 +174,35 @@
       return;
     }
 
-    const d = new FormData(form);
-    const body = [`Meno: ${d.get('name')}`, `Telefón: ${d.get('phone')}`, '', d.get('message') || ''].join(
-      '\n',
-    );
-    const subject = `Dopyt z webu – ${d.get('name')}`;
-    window.location.href = `mailto:mail@zirkon.sk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    modal.close();
+    const d = new FormData(form); // before setSending: disabled fields are left out of FormData
+    const data = {
+      name: d.get('name'),
+      phone: d.get('phone'),
+      message: d.get('message') || '',
+      consent: form.elements.consent.checked,
+      website: d.get('website') || '',
+    };
+    setSending(true);
+    let ok;
+    try {
+      const res = await fetch('/api/booking', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(20000),
+      });
+      ok = res.ok;
+    } catch {
+      ok = false; // offline, timeout
+    }
+    setSending(false);
+    if (!modal.open) return; // closed while sending
+    if (ok) {
+      form.reset();
+      showDone(true);
+    } else {
+      sendError.hidden = false;
+      submit.focus();
+    }
   });
 })();
