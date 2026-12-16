@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img"><title>Zubná chirurgia</title>
+<circle cx="200" cy="195" r="172" fill="#eef2fa"/>
+<ellipse cx="200" cy="345" rx="125" ry="14" fill="#d3ddef"/>
+<path d="M110 322 L252 150" stroke="#0a3d8f" stroke-width="20" stroke-linecap="round"/>
+<path d="M110 322 L252 150" stroke="#e6ebf3" stroke-width="9" stroke-linecap="round"/>
+<circle cx="268" cy="128" r="32" fill="#dbe6f7" stroke="#0a3d8f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="268" cy="128" r="19" fill="#ffffff" opacity=".8"/>
+<path d="M292 322 L150 150 Q138 134 128 140" fill="none" stroke="#0a3d8f" stroke-width="20" stroke-linecap="round"/>
+<path d="M292 322 L150 150 Q138 134 128 140" fill="none" stroke="#e6ebf3" stroke-width="9" stroke-linecap="round"/>
+<g transform="translate(151 165) scale(0.7)"><path d="M30 0 C10 0 0 18 0 45 C0 75 12 95 18 120 C22 145 26 170 40 170 C54 170 52 130 70 130 C88 130 86 170 100 170 C114 170 118 145 122 120 C128 95 140 75 140 45 C140 18 130 0 110 0 C95 0 85 8 70 8 C55 8 45 0 30 0 Z" fill="#ffffff" stroke="#0a3d8f" stroke-width="8.57" stroke-linejoin="round"/><path d="M22 50 C22 32 30 22 44 20" fill="none" stroke="#dbe6f7" stroke-width="14.29" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zircon – správa cenníka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Login -->
+  <main class="login" id="login">
+    <form class="login__card" id="login-form">
+      <img src="../assets/logo.svg" alt="zircon" width="182" height="48">
+      <h1>Správa cenníka</h1>
+      <label>Heslo
+        <input type="password" id="password" autocomplete="current-password" required autofocus>
+      </label>
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="btn btn--blue" type="submit">Prihlásiť sa</button>
+    </form>
+  </main>
+
+  <!-- Editor -->
+  <div class="editor" id="editor" hidden>
+    <header class="bar">
+      <a href="../" class="bar__logo" target="_blank" rel="noopener"><img src="../assets/logo.svg" alt="zircon" width="120" height="32"></a>
+      <span class="bar__title">Cenník</span>
+      <span class="status" id="status" aria-live="polite"></span>
+      <a class="btn btn--ghost" href="../#cennik" target="_blank" rel="noopener">Zobraziť na webe</a>
+      <button class="btn btn--blue" id="save" type="button" disabled>Uložiť</button>
+      <button class="btn btn--ghost" id="logout" type="button">Odhlásiť</button>
+    </header>
+
+    <main class="content">
+      <div id="categories"></div>
+      <button class="btn btn--dashed" id="add-category" type="button">+ Pridať kategóriu</button>
+
+      <label class="field field--note">Poznámka pod cenníkom
+        <textarea id="note" rows="2" maxlength="300" placeholder="Napr. Ceny sú orientačné…"></textarea>
+      </label>
+    </main>
+  </div>
+
+  <template id="tpl-category">
+    <section class="cat">
+      <div class="cat__head">
+        <input class="cat__title" data-field="title" maxlength="300" placeholder="Názov kategórie">
+        <div class="tools">
+          <button type="button" data-act="up" title="Posunúť hore" aria-label="Posunúť hore">↑</button>
+          <button type="button" data-act="down" title="Posunúť dole" aria-label="Posunúť dole">↓</button>
+          <button type="button" data-act="remove" class="danger" title="Odstrániť kategóriu" aria-label="Odstrániť kategóriu">✕</button>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row row--head"><span>Služba</span><span>Cena</span><span>Poznámka</span><span></span></div>
+      </div>
+      <button type="button" class="btn btn--dashed btn--small" data-act="add-item">+ Pridať službu</button>
+    </section>
+  </template>
+
+  <template id="tpl-item">
+    <div class="row">
+      <input data-field="name" maxlength="300" placeholder="Názov služby">
+      <input data-field="price" maxlength="300" placeholder="od 50 €">
+      <input data-field="note" maxlength="300" placeholder="(nepovinné)">
+      <div class="tools">
+        <button type="button" data-act="up" title="Hore" aria-label="Hore">↑</button>
+        <button type="button" data-act="down" title="Dole" aria-label="Dole">↓</button>
+        <button type="button" data-act="remove" class="danger" title="Odstrániť" aria-label="Odstrániť">✕</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="admin.js" type="module"></script>
+</body>
+</html>

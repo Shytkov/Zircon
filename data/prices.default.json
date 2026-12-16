@@ -1,0 +1,35 @@
+{
+  "note": "Ceny sú orientačné. Presnú cenu vám povieme po vyšetrení.",
+  "categories": [
+    {
+      "title": "Vyšetrenie a diagnostika",
+      "items": [
+        { "name": "Vstupné vyšetrenie", "price": "30 €", "note": "" },
+        { "name": "Panoramatický röntgen (OPG)", "price": "25 €", "note": "" },
+        { "name": "Intraorálny röntgen", "price": "10 €", "note": "" }
+      ]
+    },
+    {
+      "title": "Dentálna hygiena",
+      "items": [
+        { "name": "Dentálna hygiena", "price": "od 60 €", "note": "Odstránenie zubného kameňa, Air-Flow, leštenie" },
+        { "name": "Bielenie zubov", "price": "od 250 €", "note": "" }
+      ]
+    },
+    {
+      "title": "Implantáty a chirurgia",
+      "items": [
+        { "name": "Zubný implantát", "price": "od 800 €", "note": "Bez protetickej nadstavby" },
+        { "name": "Extrakcia zuba", "price": "od 40 €", "note": "" },
+        { "name": "Chirurgická extrakcia", "price": "od 90 €", "note": "" }
+      ]
+    },
+    {
+      "title": "Protetika",
+      "items": [
+        { "name": "Zirkónová korunka", "price": "od 350 €", "note": "" },
+        { "name": "Mostík (za člen)", "price": "od 320 €", "note": "" }
+      ]
+    }
+  ]
+}

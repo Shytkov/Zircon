@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img"><title>Korunky a mostíky</title>
+<circle cx="200" cy="195" r="172" fill="#eef2fa"/>
+<ellipse cx="200" cy="345" rx="125" ry="14" fill="#d3ddef"/>
+<g transform="translate(72 118) scale(0.62)"><path d="M30 0 C10 0 0 18 0 45 C0 75 12 95 18 120 C22 145 26 170 40 170 C54 170 52 130 70 130 C88 130 86 170 100 170 C114 170 118 145 122 120 C128 95 140 75 140 45 C140 18 130 0 110 0 C95 0 85 8 70 8 C55 8 45 0 30 0 Z" fill="#ffffff" stroke="#0a3d8f" stroke-width="9.68" stroke-linejoin="round"/><path d="M22 50 C22 32 30 22 44 20" fill="none" stroke="#dbe6f7" stroke-width="16.13" stroke-linecap="round"/></g><g transform="translate(241 118) scale(0.62)"><path d="M30 0 C10 0 0 18 0 45 C0 75 12 95 18 120 C22 145 26 170 40 170 C54 170 52 130 70 130 C88 130 86 170 100 170 C114 170 118 145 122 120 C128 95 140 75 140 45 C140 18 130 0 110 0 C95 0 85 8 70 8 C55 8 45 0 30 0 Z" fill="#ffffff" stroke="#0a3d8f" stroke-width="9.68" stroke-linejoin="round"/><path d="M22 50 C22 32 30 22 44 20" fill="none" stroke="#dbe6f7" stroke-width="16.13" stroke-linecap="round"/></g>
+<path d="M60 250 Q60 210 100 210 H300 Q340 210 340 250 V262 Q340 300 300 300 H100 Q60 300 60 262 Z" fill="#e282a6" stroke="#0a3d8f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 232 Q100 222 116 232 M284 232 Q300 222 316 232" stroke="#bc74a5" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="150" y="140" width="100" height="22" rx="6" fill="#0e54ae" stroke="#0a3d8f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(157 118) scale(0.62)"><path d="M30 0 C10 0 0 18 0 45 C0 62 6 74 16 80 L124 80 C134 74 140 62 140 45 C140 18 130 0 110 0 C95 0 85 8 70 8 C55 8 45 0 30 0 Z" fill="#ffffff" stroke="#0a3d8f" stroke-width="9.68" stroke-linejoin="round"/><path d="M22 50 C22 32 30 22 44 20" fill="none" stroke="#dbe6f7" stroke-width="16.13" stroke-linecap="round"/></g>
+<path d="M66 200 h10 M324 200 h10" stroke="#0a3d8f" stroke-width="0"/>
+</svg>

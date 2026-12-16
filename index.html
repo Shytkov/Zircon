@@ -69,27 +69,33 @@
         <a href="#cennik" class="btn btn--blue">Všetky služby</a>
       </div>
       <div class="services__grid">
-        <article class="card">
+        <article class="card card--service">
+          <img class="card__image" src="assets/illustrations/service-xray.svg" alt="" width="400" height="400" loading="lazy">
           <h3 class="card__title">Panoramatický <br>röntgen</h3>
           <p class="card__text">Hĺbkový pohľad na celý chrup vďaka technológiám novej generácie</p>
         </article>
-        <article class="card">
+        <article class="card card--service">
+          <img class="card__image" src="assets/illustrations/service-hygiene.svg" alt="" width="400" height="400" loading="lazy">
           <h3 class="card__title">Dentálna<br>hygiena</h3>
           <p class="card__text">Zdravý úsmev začína pri dôkladnom čistení</p>
         </article>
-        <article class="card">
+        <article class="card card--service">
+          <img class="card__image" src="assets/illustrations/service-implant.svg" alt="" width="400" height="400" loading="lazy">
           <h3 class="card__title">Zubné <br>implantáty</h3>
           <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
         </article>
-        <article class="card">
+        <article class="card card--service">
+          <img class="card__image" src="assets/illustrations/service-surgery.svg" alt="" width="400" height="400" loading="lazy">
           <h3 class="card__title">Zubná<br>chirurgia</h3>
           <p class="card__text">Overená technológia pre stabilný a dlhodobý výsledok</p>
         </article>
-        <article class="card">
+        <article class="card card--service">
+          <img class="card__image" src="assets/illustrations/service-whitening.svg" alt="" width="400" height="400" loading="lazy">
           <h3 class="card__title">Bielenie <br>zubov</h3>
           <p class="card__text">Bezpečný spôsob, ako rozžiariť váš úsmev</p>
         </article>
-        <article class="card">
+        <article class="card card--service">
+          <img class="card__image" src="assets/illustrations/service-bridge.svg" alt="" width="400" height="400" loading="lazy">
           <h3 class="card__title">Korunky a <br>mostíky</h3>
           <p class="card__text">Estetická náhrada zubu bez kovu – pevná a prirodzená</p>
         </article>
@@ -110,6 +116,17 @@
           <li class="card card--accent">Bezbolestné <br>zákroky</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- Price list (edited in /admin, loaded from /api/prices) -->
+  <section class="section pricing" id="cennik">
+    <div class="container section__content">
+      <h2 class="section-title">Cenník</h2>
+      <div class="pricing__grid" id="pricing-list" aria-live="polite">
+        <p class="pricing__empty">Cenník sa načítava…</p>
+      </div>
+      <p class="pricing__note" id="pricing-note" hidden></p>
     </div>
   </section>
 
@@ -175,7 +192,7 @@
         <img src="assets/icon-globe.svg" alt="" class="icon">
         <h4 class="info__title">Sociálne siete</h4>
         <div class="info__social">
-          <a href="#" aria-label="Facebook"><img src="assets/icon-facebook.svg" alt=""></a>
+          <a href="https://www.facebook.com/zubna.ambulancia.zircon/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.svg" alt=""></a>
           <a href="#" aria-label="Instagram"><img src="assets/icon-instagram.svg" alt=""></a>
         </div>
       </div>
@@ -184,6 +201,8 @@
   </section>
 
   <footer class="footer"></footer>
+
+  <script src="pricing.js" defer></script>
 
 </body>
 </html>

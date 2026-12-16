@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img"><title>Zubné implantáty</title>
+<circle cx="200" cy="195" r="172" fill="#eef2fa"/>
+<ellipse cx="200" cy="345" rx="125" ry="14" fill="#d3ddef"/>
+<rect x="105" y="210" width="190" height="125" rx="42" fill="#e282a6" opacity=".28"/>
+<path d="M105 232 Q105 205 135 205 H265 Q295 205 295 232 Z" fill="#e282a6" stroke="#0a3d8f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="scrw"><path d="M168 214 H232 L219 318 L200 336 L181 318 Z"/></clipPath>
+<path d="M168 214 H232 L219 318 L200 336 L181 318 Z" fill="#0e54ae" stroke="#0a3d8f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g clip-path="url(#scrw)" stroke="#dbe6f7" stroke-width="6" stroke-linecap="round"><path d="M160 228 L240 240"/><path d="M160 246 L240 258"/><path d="M160 264 L240 276"/><path d="M160 282 L240 294"/><path d="M160 300 L240 312"/><path d="M160 318 L240 330"/></g>
+<path d="M168 214 H232 L219 318 L200 336 L181 318 Z" fill="none" stroke="#0a3d8f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="174" y="180" width="52" height="34" rx="6" fill="#e6ebf3" stroke="#0a3d8f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(120 95) scale(1.127)"><path d="M30 0 C10 0 0 18 0 45 C0 62 6 74 16 80 L124 80 C134 74 140 62 140 45 C140 18 130 0 110 0 C95 0 85 8 70 8 C55 8 45 0 30 0 Z" fill="#ffffff" stroke="#0a3d8f" stroke-width="5.32" stroke-linejoin="round"/><path d="M22 50 C22 32 30 22 44 20" fill="none" stroke="#dbe6f7" stroke-width="8.87" stroke-linecap="round"/></g>
+</svg>

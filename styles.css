@@ -222,6 +222,22 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul { margin: 0; padding: 0; }
   gap: 2rem;
 }
 .services__grid .card { min-height: 13.75rem; }
+.card--service {
+  display: grid;
+  grid-template-columns: 1fr 7rem;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  column-gap: 1rem;
+}
+.card--service .card__title { grid-column: 1; align-self: center; }
+.card--service .card__text { grid-column: 1 / -1; }
+.card__image {
+  grid-column: 2;
+  grid-row: 1;
+  width: 7rem;
+  height: auto;
+  align-self: start;
+}
 
 /* ---------- Benefits ---------- */
 .benefits { padding: 0 0 .75rem; }
@@ -252,6 +268,30 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul { margin: 0; padding: 0; }
   line-height: 1.17;
   color: rgba(30, 30, 30, .75);
 }
+
+/* ---------- Pricing (data from /api/prices) ---------- */
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.price-card { border-left: .75rem solid var(--pink-accent); gap: 1.5rem; }
+.price-card__title { color: var(--blue-title); }
+.price-card__list { display: flex; flex-direction: column; gap: 1.25rem; list-style: none; }
+.price-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: .75rem;
+  font-size: 1.625rem;
+  line-height: 1.17;
+  color: var(--card-text);
+}
+.price-row__dots { border-bottom: .125rem dotted rgba(0, 0, 0, .25); transform: translateY(-.3rem); }
+.price-row__price { font-weight: 500; color: var(--blue); white-space: nowrap; }
+.price-row__note { grid-column: 1 / -1; margin-top: .25rem; font-size: 1.25rem; color: rgba(0, 0, 0, .55); }
+.pricing__note, .pricing__empty { font-size: 1.5rem; line-height: 1.17; color: rgba(0, 0, 0, .6); }
 
 /* ---------- About ---------- */
 .about { overflow: hidden; }
@@ -355,6 +395,7 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul { margin: 0; padding: 0; }
 
   .section__content, .benefits .section__content { padding-inline: 0; }
   .services__grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing__grid { grid-template-columns: 1fr; }
 
   .benefits__body { flex-direction: column; align-items: center; }
   .benefits__image { margin: 0; width: min(40rem, 100%); flex: none; }
