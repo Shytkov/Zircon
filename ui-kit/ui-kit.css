@@ -153,6 +153,10 @@
   font-weight: 600;
 }
 
+.kit__w700 {
+  font-weight: 700;
+}
+
 /* Scale */
 .kit__scale {
   display: flex;

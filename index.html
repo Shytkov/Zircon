@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&family=Whisper&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Whisper&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -15,37 +15,36 @@
   <body>
     <!-- Header -->
     <header class="header">
-      <div class="container header__top">
+      <div class="container header__bar">
         <a href="#" class="logo" aria-label="Zircon – domov">
           <img src="assets/logo.svg" alt="zircon" width="182" height="48" />
         </a>
-        <div class="header__contact">
-          <img src="assets/icon-pin.svg" alt="" class="icon" />
-          <div>
-            <div class="header__city">Moldava nad Bodvou</div>
-            <a class="header__phone" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+        <nav class="nav" aria-label="Hlavné menu">
+          <div class="nav__item">
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sluzby">
+              Sluzby<i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <ul class="nav__menu" id="nav-sluzby" hidden>
+              <li><a href="/sluzby/panoramaticky-rontgen/">Panoramatický röntgen</a></li>
+              <li><a href="/sluzby/dentalna-hygiena/">Dentálna hygiena</a></li>
+              <li><a href="/sluzby/zubne-implantaty/">Zubné implantáty</a></li>
+              <li><a href="/sluzby/zubna-chirurgia/">Zubná chirurgia</a></li>
+              <li><a href="/sluzby/bielenie-zubov/">Bielenie zubov</a></li>
+              <li><a href="/sluzby/korunky-a-mostiky/">Korunky a mostíky</a></li>
+              <li class="nav__menu-all"><a href="/sluzby/">Všetky služby</a></li>
+            </ul>
           </div>
+          <a href="/cennik/">Cennik</a>
+          <a href="#o-nas">O Nas</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+        <div class="header__actions">
+          <a class="header__phone" href="tel:+421949112343"
+            ><i data-lucide="phone" aria-hidden="true"></i>+421&nbsp;949&nbsp;112&nbsp;343</a
+          >
+          <a href="#kontakt" class="btn btn--pink btn--sm" data-modal-open>Dohodnúť termín</a>
         </div>
       </div>
-      <nav class="container nav" aria-label="Hlavné menu">
-        <div class="nav__item">
-          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sluzby">
-            Sluzby<i data-lucide="chevron-down" aria-hidden="true"></i>
-          </button>
-          <ul class="nav__menu" id="nav-sluzby" hidden>
-            <li><a href="/sluzby/panoramaticky-rontgen/">Panoramatický röntgen</a></li>
-            <li><a href="/sluzby/dentalna-hygiena/">Dentálna hygiena</a></li>
-            <li><a href="/sluzby/zubne-implantaty/">Zubné implantáty</a></li>
-            <li><a href="/sluzby/zubna-chirurgia/">Zubná chirurgia</a></li>
-            <li><a href="/sluzby/bielenie-zubov/">Bielenie zubov</a></li>
-            <li><a href="/sluzby/korunky-a-mostiky/">Korunky a mostíky</a></li>
-            <li class="nav__menu-all"><a href="/sluzby/">Všetky služby</a></li>
-          </ul>
-        </div>
-        <a href="/cennik/">Cennik</a>
-        <a href="#o-nas">O Nas</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
     </header>
 
     <!-- Hero -->
@@ -55,7 +54,12 @@
           <p class="hero__eyebrow">Staráme sa o váš úsmev</p>
           <h1 class="hero__title">Zaviazaní k <br />dokonalosti</h1>
         </div>
-        <a href="#sluzby" class="btn btn--pink">Zobraziť naše služby</a>
+        <div class="hero__actions">
+          <a href="#kontakt" class="btn btn--pink" data-modal-open
+            ><i data-lucide="calendar-check" aria-hidden="true"></i>Dohodnúť termín</a
+          >
+          <a href="#sluzby" class="btn btn--ghost">Zobraziť naše služby</a>
+        </div>
       </div>
     </section>
 
@@ -82,10 +86,7 @@
     <!-- Services -->
     <section class="section section--gray services" id="sluzby">
       <div class="container section__content">
-        <div class="section__head">
-          <h2 class="section-title">Naše služby</h2>
-          <a href="/cennik/" class="btn btn--blue">Všetky služby</a>
-        </div>
+        <h2 class="section-title">Naše služby</h2>
         <div class="services__grid">
           <a class="card card--service" href="/sluzby/panoramaticky-rontgen/">
             <img
@@ -160,6 +161,32 @@
             <p class="card__text">Estetická náhrada zubu bez kovu – pevná a prirodzená</p>
           </a>
         </div>
+        <a href="/cennik/" class="btn btn--blue services__all">Všetky služby</a>
+      </div>
+    </section>
+
+    <!-- Pricing promo -->
+    <section class="promo">
+      <div class="container">
+        <div class="promo__box">
+          <div class="promo__text">
+            <p class="promo__eyebrow">
+              <i data-lucide="badge-euro" class="promo__eyebrow-icon" aria-hidden="true"></i>Cenník
+            </p>
+            <h2 class="promo__title">Ceny bez prekvapení</h2>
+            <p class="promo__lead">
+              Po vyšetrení vám pripravíme plán liečby s presnou cenou, aby ste vedeli, s čím počítať, ešte
+              predtým, ako začneme. Pri rozsiahlejšej liečbe sa dá dohodnúť aj platba po častiach.
+            </p>
+            <a href="#kontakt" class="btn btn--pink" data-modal-open>Objednať sa na konzultáciu</a>
+          </div>
+          <div class="promo__card">
+            <i data-lucide="square-list" class="promo__icon" aria-hidden="true"></i>
+            <h3 class="promo__card-title">Všetky ceny na jednom mieste</h3>
+            <p class="promo__card-text">Orientačné ceny našich služieb nájdete v online cenníku.</p>
+            <a href="/cennik/" class="btn btn--white promo__card-btn">Otvoriť cenník</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -170,16 +197,31 @@
         <div class="benefits__body">
           <img
             class="benefits__image"
-            src="assets/dental-chair.png"
-            alt="Izometrická ilustrácia zubného kresla"
-            width="640"
-            height="643"
+            src="assets/dental-checkup.png"
+            alt="Ilustrácia zubnej prehliadky: lekár vyšetruje pacientku v zubnom kresle"
+            width="985"
+            height="960"
+            loading="lazy"
           />
           <ul class="benefits__list">
-            <li class="card card--accent">Všetko na <br />jednom mieste</li>
-            <li class="card card--accent">Špičkové <br />technológie</li>
-            <li class="card card--accent">Špičkové <br />technológie</li>
-            <li class="card card--accent">Bezbolestné <br />zákroky</li>
+            <li class="card card--accent">
+              <i data-lucide="layers" aria-hidden="true"></i><span>Všetko na jednom mieste</span>
+            </li>
+            <li class="card card--accent">
+              <i data-lucide="sparkles" aria-hidden="true"></i><span>Špičkové technológie</span>
+            </li>
+            <li class="card card--accent">
+              <i data-lucide="heart-handshake" aria-hidden="true"></i><span>Bezbolestné zákroky</span>
+            </li>
+            <li class="card card--accent">
+              <i data-lucide="badge-check" aria-hidden="true"></i><span>Implantáty bez starostí</span>
+            </li>
+            <li class="card card--accent">
+              <i data-lucide="smile" aria-hidden="true"></i><span>Ošetrujeme aj deti</span>
+            </li>
+            <li class="card card--accent">
+              <i data-lucide="zap" aria-hidden="true"></i><span>Akútna bolesť prednostne</span>
+            </li>
           </ul>
         </div>
       </div>
@@ -236,31 +278,6 @@
             </a>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- Pricing promo -->
-    <section class="promo">
-      <div class="container">
-        <div class="promo__box">
-          <div class="promo__text">
-            <p class="promo__eyebrow">
-              <i data-lucide="badge-euro" class="promo__eyebrow-icon" aria-hidden="true"></i>Cenník
-            </p>
-            <h2 class="promo__title">Ceny bez prekvapení</h2>
-            <p class="promo__lead">
-              Po vyšetrení vám pripravíme plán liečby s presnou cenou, aby ste vedeli, s čím počítať, ešte
-              predtým, ako začneme. Pri rozsiahlejšej liečbe sa dá dohodnúť aj platba po častiach.
-            </p>
-            <a href="#kontakt" class="btn btn--pink" data-modal-open>Objednať sa na konzultáciu</a>
-          </div>
-          <div class="promo__card">
-            <i data-lucide="square-list" class="promo__icon" aria-hidden="true"></i>
-            <h3 class="promo__card-title">Všetky ceny na jednom mieste</h3>
-            <p class="promo__card-text">Orientačné ceny našich služieb nájdete v online cenníku.</p>
-            <a href="/cennik/" class="btn btn--white promo__card-btn">Otvoriť cenník</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -330,22 +347,22 @@
 
         <div class="info-row">
           <div class="info">
-            <img src="assets/icon-phone.svg" alt="" class="icon" />
+            <span class="info__icon"><i data-lucide="phone" aria-hidden="true"></i></span>
             <h4 class="info__title">Telefón</h4>
             <a class="info__text" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
           </div>
           <div class="info">
-            <img src="assets/icon-address.svg" alt="" class="icon" />
+            <span class="info__icon"><i data-lucide="map-pin" aria-hidden="true"></i></span>
             <h4 class="info__title">Adresa</h4>
             <p class="info__text">045 01&nbsp; Moldava nad Bodvou<br />Rožňavská&nbsp; 605</p>
           </div>
           <div class="info">
-            <img src="assets/icon-mail.svg" alt="" class="icon" />
+            <span class="info__icon"><i data-lucide="mail" aria-hidden="true"></i></span>
             <h4 class="info__title">E-mail</h4>
             <a class="info__text" href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
           </div>
           <div class="info">
-            <img src="assets/icon-globe.svg" alt="" class="icon" />
+            <span class="info__icon"><i data-lucide="share-2" aria-hidden="true"></i></span>
             <h4 class="info__title">Sociálne siete</h4>
             <div class="info__social">
               <a
@@ -362,7 +379,26 @@
       </div>
     </section>
 
-    <footer class="footer"></footer>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <img src="/assets/logo.svg" alt="zircon" width="182" height="48" class="footer__logo" />
+          <p>Zubná klinika v&nbsp;Moldave nad Bodvou</p>
+        </div>
+        <nav class="footer__nav" aria-label="Odkazy v pätičke">
+          <a href="/sluzby/">Služby</a>
+          <a href="/cennik/">Cenník</a>
+          <a href="/#o-nas">O nás</a>
+          <a href="/#kontakt">Kontakt</a>
+        </nav>
+        <div class="footer__contact">
+          <a href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          <a href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
+          <span>Rožňavská 605, 045&nbsp;01 Moldava nad Bodvou</span>
+        </div>
+      </div>
+      <div class="container footer__bottom">© 2026 Zircon</div>
+    </footer>
 
     <!-- Booking popup -->
     <dialog class="modal" id="booking-modal" aria-labelledby="booking-title">

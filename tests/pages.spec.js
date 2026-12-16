@@ -80,3 +80,25 @@ test('admin rejects a wrong password', async ({ page }) => {
   await expect(page.locator('#login-error')).toBeVisible();
   await expect(page.locator('#editor')).toBeHidden();
 });
+
+test.describe('header and footer on every page', () => {
+  const pages = ['/', '/cennik/', '/sluzby/', '/sluzby/zubna-chirurgia/'];
+  for (const path of pages) {
+    test(path, async ({ page }) => {
+      await page.goto(path);
+      // Header stays on top while scrolling
+      const header = page.locator('.header');
+      await expect(header).toHaveCSS('position', 'sticky');
+      const cta = header.getByRole('link', { name: 'Dohodnúť termín' });
+      await expect(cta).toBeVisible();
+      await expect(cta).toHaveAttribute('href', /#kontakt$/);
+
+      const footer = page.locator('.footer');
+      await footer.scrollIntoViewIfNeeded();
+      await expect(footer.getByRole('link', { name: 'Cenník' })).toHaveAttribute('href', '/cennik/');
+      await expect(footer.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+421949112343');
+      await expect(footer.locator('a[href^="mailto:"]')).toHaveText('mail@zirkon.sk');
+      await expect(footer).toContainText('Rožňavská 605');
+    });
+  }
+});

@@ -16,8 +16,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('opening and closing', () => {
-  test('opens from both booking buttons', async ({ page }) => {
-    for (const selector of ['.termin [data-modal-open]', '.promo [data-modal-open]']) {
+  test('opens from every booking button', async ({ page }) => {
+    for (const selector of [
+      '.header [data-modal-open]',
+      '.hero [data-modal-open]',
+      '.termin [data-modal-open]',
+      '.promo [data-modal-open]',
+    ]) {
       await page.locator(selector).click();
       await expect(dialog(page)).toBeVisible();
       await expect(page.locator('#booking-title')).toHaveText('Dohodnúť termín');
