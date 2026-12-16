@@ -38,11 +38,19 @@
     <!-- Price list (edited in /admin, loaded from /api/prices) -->
     <section class="section pricing">
       <div class="container section__content">
-        <h1 class="section-title">Cenník</h1>
-        <div class="pricing__grid" id="pricing-list" aria-live="polite">
+        <div class="pricing__intro">
+          <h1 class="section-title">Cenník</h1>
+          <p class="pricing__lead">Prehľad cien stomatologických ošetrení pre poistencov aj pre pacientov s priamou platbou.</p>
+          <p class="pricing__date" id="pricing-date" hidden></p>
+        </div>
+        <nav class="pricing__nav" id="pricing-nav" aria-label="Kategórie cenníka"></nav>
+        <details class="pricing__info" id="pricing-note" hidden>
+          <summary class="pricing__info-toggle"><i data-lucide="info" aria-hidden="true"></i>Ako čítať cenník<i data-lucide="chevron-down" class="pricing__info-chevron" aria-hidden="true"></i></summary>
+          <ul class="pricing__info-list" id="pricing-note-list"></ul>
+        </details>
+        <div class="pricing__list" id="pricing-list" aria-live="polite">
           <p class="pricing__empty">Cenník sa načítava…</p>
         </div>
-        <p class="pricing__note" id="pricing-note" hidden></p>
       </div>
     </section>
 
@@ -54,7 +62,7 @@
           <p class="termin__text">Zavolajte nám alebo nám napíšte – nájdeme vám vhodný termín.</p>
         </div>
         <div class="pricing-cta__actions">
-          <a href="tel:+421949112343" class="btn btn--blue">+421 949 112 343</a>
+          <a href="tel:+421949112343" class="btn btn--blue"><i data-lucide="phone" aria-hidden="true"></i>+421 949 112 343</a>
           <a href="/#kontakt" class="btn btn--pink">Kontakt</a>
         </div>
       </div>
@@ -63,6 +71,8 @@
 
   <footer class="footer"></footer>
 
+  <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
   <script src="/pricing.js" defer></script>
 </body>
 </html>

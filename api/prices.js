@@ -6,9 +6,10 @@ export async function GET(request) {
     const data = await loadPrices();
     const fresh = new URL(request.url).searchParams.has('fresh');
     return json(data, {
-      headers: {
-        'cache-control': fresh ? 'no-store' : 'public, max-age=0, s-maxage=30, stale-while-revalidate=300',
-      },
+      // Browsers always revalidate; Vercel's CDN keeps it for 30 s.
+      headers: fresh
+        ? { 'cache-control': 'no-store' }
+        : { 'cache-control': 'no-cache', 'vercel-cdn-cache-control': 'max-age=30, stale-while-revalidate=300' },
     });
   } catch (err) {
     console.error(err);

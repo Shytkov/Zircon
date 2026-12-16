@@ -31,14 +31,14 @@
       <a href="../" class="bar__logo" target="_blank" rel="noopener"><img src="../assets/logo.svg" alt="zircon" width="120" height="32"></a>
       <span class="bar__title">Cenník</span>
       <span class="status" id="status" aria-live="polite"></span>
-      <a class="btn btn--ghost" href="/cennik/" target="_blank" rel="noopener">Zobraziť na webe</a>
-      <button class="btn btn--blue" id="save" type="button" disabled>Uložiť</button>
-      <button class="btn btn--ghost" id="logout" type="button">Odhlásiť</button>
+      <a class="btn btn--ghost" href="/cennik/" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Zobraziť na webe</a>
+      <button class="btn btn--blue" id="save" type="button" disabled><i data-lucide="save"></i>Uložiť</button>
+      <button class="btn btn--ghost" id="logout" type="button"><i data-lucide="log-out"></i>Odhlásiť</button>
     </header>
 
     <main class="content">
       <div id="categories"></div>
-      <button class="btn btn--dashed" id="add-category" type="button">+ Pridať kategóriu</button>
+      <button class="btn btn--dashed" id="add-category" type="button"><i data-lucide="folder-plus"></i>Pridať kategóriu</button>
 
       <label class="field field--note">Poznámka pod cenníkom
         <textarea id="note" rows="2" maxlength="300" placeholder="Napr. Ceny sú orientačné…"></textarea>
@@ -51,15 +51,15 @@
       <div class="cat__head">
         <input class="cat__title" data-field="title" maxlength="300" placeholder="Názov kategórie">
         <div class="tools">
-          <button type="button" data-act="up" title="Posunúť hore" aria-label="Posunúť hore">↑</button>
-          <button type="button" data-act="down" title="Posunúť dole" aria-label="Posunúť dole">↓</button>
-          <button type="button" data-act="remove" class="danger" title="Odstrániť kategóriu" aria-label="Odstrániť kategóriu">✕</button>
+          <button type="button" data-act="up" title="Posunúť hore" aria-label="Posunúť hore"><i data-lucide="arrow-up"></i></button>
+          <button type="button" data-act="down" title="Posunúť dole" aria-label="Posunúť dole"><i data-lucide="arrow-down"></i></button>
+          <button type="button" data-act="remove" class="danger" title="Odstrániť kategóriu" aria-label="Odstrániť kategóriu"><i data-lucide="trash-2"></i></button>
         </div>
       </div>
       <div class="rows">
-        <div class="row row--head"><span>Služba</span><span>Cena</span><span>Poznámka</span><span></span></div>
+        <div class="row row--head"><span>Služba</span><span>Cena / poistenec</span><span>Priama platba</span><span>Poznámka</span><span></span></div>
       </div>
-      <button type="button" class="btn btn--dashed btn--small" data-act="add-item">+ Pridať službu</button>
+      <button type="button" class="btn btn--dashed btn--small" data-act="add-item"><i data-lucide="plus"></i>Pridať službu</button>
     </section>
   </template>
 
@@ -67,15 +67,17 @@
     <div class="row">
       <input data-field="name" maxlength="300" placeholder="Názov služby">
       <input data-field="price" maxlength="300" placeholder="od 50 €">
+      <input data-field="price2" maxlength="300" placeholder="(nepovinné)" title="Cena pre priamu platbu – vyplňte len ak sa líši">
       <input data-field="note" maxlength="300" placeholder="(nepovinné)">
       <div class="tools">
-        <button type="button" data-act="up" title="Hore" aria-label="Hore">↑</button>
-        <button type="button" data-act="down" title="Dole" aria-label="Dole">↓</button>
-        <button type="button" data-act="remove" class="danger" title="Odstrániť" aria-label="Odstrániť">✕</button>
+        <button type="button" data-act="up" title="Hore" aria-label="Hore"><i data-lucide="arrow-up"></i></button>
+        <button type="button" data-act="down" title="Dole" aria-label="Dole"><i data-lucide="arrow-down"></i></button>
+        <button type="button" data-act="remove" class="danger" title="Odstrániť" aria-label="Odstrániť"><i data-lucide="trash-2"></i></button>
       </div>
     </div>
   </template>
 
+  <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
   <script src="admin.js" type="module"></script>
 </body>
 </html>

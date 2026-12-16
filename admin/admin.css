@@ -93,7 +93,7 @@ input.invalid { border-color: var(--danger); background: #fff5f4; }
 .cat__title { font-size: 22px; font-weight: 500; color: var(--blue-dark); }
 
 .rows { display: flex; flex-direction: column; gap: 8px; }
-.row { display: grid; grid-template-columns: 2fr 1fr 2fr auto; gap: 8px; align-items: center; }
+.row { display: grid; grid-template-columns: 2fr 1fr 1fr 1.6fr auto; gap: 8px; align-items: center; }
 .row--head { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .row--head span { padding-left: 4px; }
 
@@ -107,12 +107,16 @@ input.invalid { border-color: var(--danger); background: #fff5f4; }
 .tools button:hover { color: var(--blue); border-color: var(--blue); }
 .tools button.danger:hover { color: #fff; background: var(--danger); border-color: var(--danger); }
 .tools button:disabled { opacity: .3; pointer-events: none; }
+.tools button { display: grid; place-items: center; padding: 0; }
+.tools svg { width: 16px; height: 16px; }
+.btn svg { width: 18px; height: 18px; flex: none; }
 
 .field { display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
 .field--note textarea { resize: vertical; }
 
 @media (max-width: 720px) {
   .row { grid-template-columns: 1fr 1fr; }
+  .row > .tools { grid-column: 1 / -1; justify-self: end; }
   .row > [data-field="name"], .row > [data-field="note"] { grid-column: 1 / -1; }
   .row--head { display: none; }
   .row:not(.row--head) { padding-bottom: 10px; border-bottom: 1px solid var(--gray-bg); }

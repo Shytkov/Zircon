@@ -1,35 +1,450 @@
 {
-  "note": "Ceny sú orientačné. Presnú cenu vám povieme po vyšetrení.",
+  "note": "Poistenec – pacienti poistení v zdravotnej poisťovni. Priama platba – pacienti bez zdravotného poistenia (samoplatcia).",
   "categories": [
     {
-      "title": "Vyšetrenie a diagnostika",
+      "title": "Diagnostika",
       "items": [
-        { "name": "Vstupné vyšetrenie", "price": "30 €", "note": "" },
-        { "name": "Panoramatický röntgen (OPG)", "price": "25 €", "note": "" },
-        { "name": "Intraorálny röntgen", "price": "10 €", "note": "" }
+        {
+          "name": "Akútne vyšetrenie",
+          "price": "15 €",
+          "price2": "25 €",
+          "note": ""
+        },
+        {
+          "name": "Cielené stomatologické vyšetrenie (fokusy)",
+          "price": "20 €",
+          "price2": "20 €",
+          "note": ""
+        },
+        {
+          "name": "Skúška vitality zuba",
+          "price": "3 €",
+          "price2": "3 €",
+          "note": ""
+        },
+        {
+          "name": "Komplexné vstupné vyšetrenie (dokumentácia, RTG)",
+          "price": "30 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Preventívna prehliadka – dospelý bez ZP",
+          "price": "20 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "CT RTG",
+          "price": "45 €",
+          "price2": "65 €",
+          "note": ""
+        },
+        {
+          "name": "Panoramatický RTG snímok",
+          "price": "20 €",
+          "price2": "35 €",
+          "note": ""
+        },
+        {
+          "name": "Preventívna prehliadka bez ZP / konzultácia",
+          "price": "25 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Preventívna prehliadka – deti bez ZP",
+          "price": "15 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "RTG snímok",
+          "price": "6 €",
+          "price2": "10 €",
+          "note": ""
+        }
       ]
     },
     {
-      "title": "Dentálna hygiena",
+      "title": "Záchovná stomatológia",
       "items": [
-        { "name": "Dentálna hygiena", "price": "od 60 €", "note": "Odstránenie zubného kameňa, Air-Flow, leštenie" },
-        { "name": "Bielenie zubov", "price": "od 250 €", "note": "" }
+        {
+          "name": "Dočasná výplň",
+          "price": "15 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Jednoplôšková výplň (distálny zub)",
+          "price": "50 €",
+          "price2": "65 €",
+          "note": ""
+        },
+        {
+          "name": "Dvojplôšková výplň (distálny zub)",
+          "price": "55 €",
+          "price2": "75 €",
+          "note": ""
+        },
+        {
+          "name": "Trojplôšková výplň (distálny zub)",
+          "price": "60 €",
+          "price2": "80 €",
+          "note": ""
+        },
+        {
+          "name": "Jednoplôšková výplň (front)",
+          "price": "50 €",
+          "price2": "65 €",
+          "note": ""
+        },
+        {
+          "name": "Dvojplôšková výplň (front)",
+          "price": "55 €",
+          "price2": "70 €",
+          "note": ""
+        },
+        {
+          "name": "Trojplôšková výplň (front)",
+          "price": "60 €",
+          "price2": "80 €",
+          "note": ""
+        },
+        {
+          "name": "Výplň Equia Forte (mliečny zub)",
+          "price": "20 €",
+          "price2": "30 €",
+          "note": ""
+        },
+        {
+          "name": "Predprotetická dostavba",
+          "price": "30 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Čapová dostavba",
+          "price": "30 €",
+          "price2": "",
+          "note": ""
+        }
       ]
     },
     {
-      "title": "Implantáty a chirurgia",
+      "title": "Endodoncia",
       "items": [
-        { "name": "Zubný implantát", "price": "od 800 €", "note": "Bez protetickej nadstavby" },
-        { "name": "Extrakcia zuba", "price": "od 40 €", "note": "" },
-        { "name": "Chirurgická extrakcia", "price": "od 90 €", "note": "" }
+        {
+          "name": "Devitalizačná vložka",
+          "price": "25 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Výmena medikamentóznej vložky",
+          "price": "10 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Endodoncia 1-koreňového zuba",
+          "price": "90 €",
+          "price2": "100 €",
+          "note": ""
+        },
+        {
+          "name": "Endodoncia viac-koreňového zuba (2KK)",
+          "price": "100 €",
+          "price2": "140 €",
+          "note": ""
+        },
+        {
+          "name": "Endodoncia viac-koreňového zuba (3KK)",
+          "price": "110 €",
+          "price2": "160 €",
+          "note": ""
+        },
+        {
+          "name": "Odstránenie starej výplne (1 kanálik)",
+          "price": "15 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Provizórne endo ošetrenie",
+          "price": "20 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Extirpácia drene",
+          "price": "10 €",
+          "price2": "15 €",
+          "note": ""
+        },
+        {
+          "name": "Preendodontická dostavba",
+          "price": "20 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Reendodoncia (1kk)",
+          "price": "100 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Dočasné plnenie Calcicur (1kk)",
+          "price": "15 €",
+          "price2": "20 €",
+          "note": ""
+        },
+        {
+          "name": "Trepanácia cez korunku",
+          "price": "20 €",
+          "price2": "30 €",
+          "note": ""
+        },
+        {
+          "name": "Paliatívne endo ošetrenie",
+          "price": "20 €",
+          "price2": "25 €",
+          "note": ""
+        },
+        {
+          "name": "Zavedenie skleneného čapu",
+          "price": "30 €",
+          "price2": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Chirurgia",
+      "items": [
+        {
+          "name": "Extrakcia mliečneho zuba",
+          "price": "20 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Extrakcia trvalého zuba",
+          "price": "70 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Extrakcia viac-koreňového zuba",
+          "price": "80 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Komplikovaná extrakcia",
+          "price": "120 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Kontrola + odstránenie stehov",
+          "price": "10 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Ošetrenie prerezávania zuba múdrosti",
+          "price": "30 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Frenulektómia",
+          "price": "40 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Gingivektómia",
+          "price": "10 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Sinuslift otvorený",
+          "price": "500 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Sinuslift zatvorený",
+          "price": "350 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Zavedenie implantátu",
+          "price": "od 500 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Korunka na implantáte",
+          "price": "380 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Poextrakčná augmentácia",
+          "price": "70 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Sutúra extrakčnej rany",
+          "price": "40–55 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Odstránenie gingívy elektrokauterom",
+          "price": "10 €",
+          "price2": "",
+          "note": ""
+        }
       ]
     },
     {
       "title": "Protetika",
       "items": [
-        { "name": "Zirkónová korunka", "price": "od 350 €", "note": "" },
-        { "name": "Mostík (za člen)", "price": "od 320 €", "note": "" }
+        {
+          "name": "Korunka celokeramická",
+          "price": "350 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Korunka kovokeramická",
+          "price": "275 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Korunka zirkónová",
+          "price": "340 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Korunka živicová (dočasná)",
+          "price": "60 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Digitálne odtlačky",
+          "price": "60 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Dočasná korunka STRUCTUR",
+          "price": "20 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Kompozitná korunka",
+          "price": "70 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Onlay / Inlay / Overlay",
+          "price": "150 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Čiastočná snímateľná náhrada",
+          "price": "od 360 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Celková snímateľná náhrada",
+          "price": "od 420 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Protéza na zásuvných spojoch",
+          "price": "550 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Rebazácia / oprava protézy",
+          "price": "40 €",
+          "price2": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Dentálna hygiena & ostatné",
+      "items": [
+        {
+          "name": "Dentálna hygiena",
+          "price": "50 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Odstránenie zubného kameňa (1 čeľusť)",
+          "price": "25 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Odstránenie zubného kameňa (1 sextant)",
+          "price": "5 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Pieskovanie",
+          "price": "10 €",
+          "price2": "15 €",
+          "note": ""
+        },
+        {
+          "name": "Hlboká kyretáž (1 zub)",
+          "price": "10 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Ambulantné bielenie",
+          "price": "180 €",
+          "price2": "",
+          "note": ""
+        },
+        {
+          "name": "Anestéza",
+          "price": "10 €",
+          "price2": "15 €",
+          "note": ""
+        },
+        {
+          "name": "Založenie karty",
+          "price": "15 €",
+          "price2": "",
+          "note": ""
+        }
       ]
     }
-  ]
+  ],
+  "updatedAt": "2026-12-16T09:00:00.000Z"
 }

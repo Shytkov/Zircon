@@ -66,7 +66,7 @@ function markDirty() {
   setStatus('Neuložené zmeny', 'dirty');
 }
 
-function addItem(rowsEl, item = { name: '', price: '', note: '' }, focus = false) {
+function addItem(rowsEl, item = { name: '', price: '', price2: '', note: '' }, focus = false) {
   const row = tplItem.content.firstElementChild.cloneNode(true);
   for (const input of row.querySelectorAll('[data-field]')) input.value = item[input.dataset.field] || '';
   rowsEl.append(row);
@@ -110,7 +110,7 @@ function collect() {
       title: $('.cat__title', section).value,
       items: [...section.querySelectorAll('.row:not(.row--head)')]
         .map((row) => Object.fromEntries([...row.querySelectorAll('[data-field]')].map((i) => [i.dataset.field, i.value])))
-        .filter((it) => it.name.trim() || it.price.trim() || it.note.trim()),
+        .filter((it) => Object.values(it).some((v) => v.trim())),
     })),
   };
 }
@@ -122,8 +122,8 @@ function validate() {
     const title = $('.cat__title', section);
     if (!title.value.trim()) { title.classList.add('invalid'); first ??= title; }
     for (const row of section.querySelectorAll('.row:not(.row--head)')) {
-      const [name, price, note] = row.querySelectorAll('[data-field]');
-      if (!name.value.trim() && (price.value.trim() || note.value.trim())) { name.classList.add('invalid'); first ??= name; }
+      const [name, ...rest] = row.querySelectorAll('[data-field]');
+      if (!name.value.trim() && rest.some((i) => i.value.trim())) { name.classList.add('invalid'); first ??= name; }
     }
   }
   if (first) { first.focus(); setStatus('Vyplňte zvýraznené polia', 'err'); }
@@ -193,6 +193,7 @@ els.categories.addEventListener('click', (e) => {
 window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 
 // ---------- start ----------
+lucide.createIcons({ inTemplates: true });
 if (password) {
   tryLogin(password).catch(() => { sessionStorage.removeItem(KEY); password = ''; });
 }
