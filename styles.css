@@ -320,6 +320,79 @@ ul {
   color: #fff;
 }
 
+/* Review carousel inside the blue block (reviews.js). Slides share one grid cell, so the block
+   is as tall as the longest review and does not jump when they change. */
+.reviews {
+  gap: 1.5rem;
+}
+.reviews__track {
+  display: grid;
+  width: 100%;
+}
+.reviews__slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s;
+}
+.reviews__slide.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+.reviews__slide blockquote,
+.reviews__slide p {
+  margin: 0;
+}
+.reviews__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.reviews__dots {
+  display: flex;
+  gap: 0.75rem;
+}
+.reviews__dot {
+  position: relative;
+  width: 0.875rem;
+  height: 0.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+.reviews__dot[aria-current='true'] {
+  width: 2.5rem;
+  background: #fff;
+}
+/* The dots are the only buttons: a bigger invisible area makes them easy to tap */
+.reviews__dot::after {
+  content: '';
+  position: absolute;
+  inset: -1rem -0.375rem;
+}
+.reviews__dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews__slide,
+  .reviews__dot {
+    transition: none;
+  }
+}
+
 .termin {
   flex: 1 1 0;
   margin-top: -8rem;

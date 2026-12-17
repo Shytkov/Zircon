@@ -63,15 +63,27 @@
     <!-- Testimonial + booking -->
     <section class="appointment">
       <div class="container appointment__inner">
-        <figure class="feedback feedback--blue">
+        <section
+          class="feedback feedback--blue reviews"
+          id="recenzie"
+          aria-roledescription="karusel"
+          aria-label="Recenzie pacientov"
+        >
           <span class="feedback__line"></span>
-          <blockquote>
-            Moja rodina doktorovi Fischerovi úplne dôveruje, je s nami už roky a pri mnohých príležitostiach
-            nám pomohol.
-          </blockquote>
+          <div class="reviews__track" aria-live="polite">
+            <div class="reviews__slide is-active">
+              <blockquote>
+                Moja rodina doktorovi Fischerovi úplne dôveruje, je s nami už roky a pri mnohých
+                príležitostiach nám pomohol.
+              </blockquote>
+              <p class="signature">Pavel Shytkov</p>
+            </div>
+          </div>
           <span class="feedback__line"></span>
-          <figcaption class="signature">Pavel Shytkov</figcaption>
-        </figure>
+          <div class="reviews__nav" hidden>
+            <div class="reviews__dots"></div>
+          </div>
+        </section>
         <div class="termin">
           <h2 class="termin__title">Dohodnúť termín</h2>
           <p class="termin__text">Zanechajte svoje kontaktné údaje a určite vám zavoláme späť.</p>
@@ -552,5 +564,6 @@
     <script src="modal.js"></script>
     <script src="nav.js"></script>
     <script src="hours.js" defer></script>
+    <script src="reviews.js" defer></script>
   </body>
 </html>

@@ -30,13 +30,13 @@
 
     <!-- Editor -->
     <div class="editor" id="editor" hidden>
-      <header class="bar">
-        <a href="/" class="bar__logo" target="_blank" rel="noopener"
+      <aside class="side">
+        <a href="/" class="side__logo" target="_blank" rel="noopener"
           ><img src="/assets/logo.svg" alt="zircon" width="120" height="32"
         /></a>
-        <div class="tabs" role="tablist" aria-label="Sekcie">
+        <div class="side__tabs" role="tablist" aria-label="Sekcie" aria-orientation="vertical">
           <button
-            class="tab"
+            class="side__tab"
             id="tab-prices"
             role="tab"
             type="button"
@@ -44,10 +44,10 @@
             aria-controls="panel-prices"
             data-section="prices"
           >
-            Cenník
+            <i data-lucide="receipt"></i><span>Cenník</span>
           </button>
           <button
-            class="tab"
+            class="side__tab"
             id="tab-hours"
             role="tab"
             type="button"
@@ -56,10 +56,10 @@
             data-section="hours"
             tabindex="-1"
           >
-            Otváracie hodiny
+            <i data-lucide="clock"></i><span>Otváracie hodiny</span>
           </button>
           <button
-            class="tab"
+            class="side__tab"
             id="tab-mail"
             role="tab"
             type="button"
@@ -68,61 +68,88 @@
             data-section="mail"
             tabindex="-1"
           >
-            Formulár
+            <i data-lucide="mail"></i><span>Formulár</span>
+          </button>
+          <button
+            class="side__tab"
+            id="tab-reviews"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-reviews"
+            data-section="reviews"
+            tabindex="-1"
+          >
+            <i data-lucide="message-square-quote"></i><span>Recenzie</span>
           </button>
         </div>
-        <span class="status" id="status" aria-live="polite"></span>
-        <a class="btn btn--ghost" id="view" href="/cennik/" target="_blank" rel="noopener"
-          ><i data-lucide="external-link"></i>Zobraziť na webe</a
-        >
-        <button class="btn btn--blue" id="save" type="button" disabled>
-          <i data-lucide="save"></i>Uložiť
-        </button>
-        <button class="btn btn--ghost" id="logout" type="button">
+        <button class="btn btn--ghost side__logout" id="logout" type="button">
           <i data-lucide="log-out"></i>Odhlásiť
         </button>
-      </header>
+      </aside>
 
-      <main>
-        <div class="content" id="panel-prices" role="tabpanel" aria-labelledby="tab-prices">
-          <div id="categories"></div>
-          <button class="btn btn--dashed" id="add-category" type="button">
-            <i data-lucide="folder-plus"></i>Pridať kategóriu
+      <div class="main">
+        <header class="bar">
+          <h1 class="bar__title" id="section-title">Cenník</h1>
+          <span class="status" id="status" aria-live="polite"></span>
+          <a class="btn btn--ghost" id="view" href="/cennik/" target="_blank" rel="noopener"
+            ><i data-lucide="external-link"></i>Zobraziť na webe</a
+          >
+          <button class="btn btn--blue" id="save" type="button" disabled>
+            <i data-lucide="save"></i>Uložiť
           </button>
+        </header>
 
-          <label class="field field--note"
-            >Poznámka pod cenníkom
-            <textarea id="note" rows="2" maxlength="300" placeholder="Napr. Ceny sú orientačné…"></textarea>
-          </label>
-        </div>
+        <main>
+          <div class="content" id="panel-prices" role="tabpanel" aria-labelledby="tab-prices">
+            <div id="categories"></div>
+            <button class="btn btn--dashed" id="add-category" type="button">
+              <i data-lucide="folder-plus"></i>Pridať kategóriu
+            </button>
 
-        <div class="content" id="panel-hours" role="tabpanel" aria-labelledby="tab-hours" hidden>
-          <section class="hours" aria-labelledby="hours-title">
-            <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
-            <div id="hours"></div>
-          </section>
-        </div>
-        <div class="content" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" hidden>
-          <section class="mail" aria-labelledby="mail-title">
-            <h2 class="mail__title" id="mail-title">Formulár „Dohodnúť termín“</h2>
-            <label class="field"
-              >E-mail, na ktorý posielame správy z formulára
-              <input
-                type="email"
-                id="mail-to"
-                maxlength="254"
-                autocomplete="off"
-                placeholder="napr. recepcia@example.sk"
-                aria-describedby="mail-hint"
-              />
+            <label class="field field--note"
+              >Poznámka pod cenníkom
+              <textarea id="note" rows="2" maxlength="300" placeholder="Napr. Ceny sú orientačné…"></textarea>
             </label>
-            <p class="mail__hint" id="mail-hint">
-              Adresa sa na webe nezobrazuje. Ak nie je vyplnená, formulár správy neodošle a návštevník uvidí
-              chybu s telefónnym číslom.
+          </div>
+
+          <div class="content" id="panel-hours" role="tabpanel" aria-labelledby="tab-hours" hidden>
+            <section class="hours" aria-labelledby="hours-title">
+              <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
+              <div id="hours"></div>
+            </section>
+          </div>
+          <div class="content" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" hidden>
+            <section class="mail" aria-labelledby="mail-title">
+              <h2 class="mail__title" id="mail-title">Formulár „Dohodnúť termín“</h2>
+              <label class="field"
+                >E-mail, na ktorý posielame správy z formulára
+                <input
+                  type="email"
+                  id="mail-to"
+                  maxlength="254"
+                  autocomplete="off"
+                  placeholder="napr. recepcia@example.sk"
+                  aria-describedby="mail-hint"
+                />
+              </label>
+              <p class="mail__hint" id="mail-hint">
+                Adresa sa na webe nezobrazuje. Ak nie je vyplnená, formulár správy neodošle a návštevník uvidí
+                chybu s telefónnym číslom.
+              </p>
+            </section>
+          </div>
+          <div class="content" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+            <p class="content__hint">
+              Recenzie sa na hlavnej stránke striedajú v modrom bloku vedľa „Dohodnúť termín“, v tomto poradí.
             </p>
-          </section>
-        </div>
-      </main>
+            <div class="reviews-list" id="reviews"></div>
+            <button class="btn btn--dashed" id="add-review" type="button">
+              <i data-lucide="message-square-plus"></i>Pridať recenziu
+            </button>
+          </div>
+        </main>
+      </div>
     </div>
 
     <template id="tpl-category">
@@ -189,6 +216,33 @@
           </button>
         </div>
       </div>
+    </template>
+
+    <template id="tpl-review">
+      <section class="review">
+        <div class="review__head">
+          <h2 class="review__num">Recenzia</h2>
+          <div class="tools">
+            <button
+              type="button"
+              data-act="remove"
+              class="danger"
+              title="Odstrániť recenziu"
+              aria-label="Odstrániť recenziu"
+            >
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+        </div>
+        <label class="field"
+          >Text recenzie
+          <textarea data-field="text" rows="3" maxlength="600"></textarea>
+        </label>
+        <label class="field"
+          >Meno (podpis)
+          <input type="text" data-field="name" maxlength="80" />
+        </label>
+      </section>
     </template>
 
     <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>

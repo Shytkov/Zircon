@@ -16,13 +16,16 @@ const els = {
   view: $('#view'),
   tabs: [...document.querySelectorAll('[role="tab"]')],
   mailTo: $('#mail-to'),
+  sectionTitle: $('#section-title'),
+  reviews: $('#reviews'),
 };
 const tplCategory = $('#tpl-category');
 const tplItem = $('#tpl-item');
+const tplReview = $('#tpl-review');
 
 let password = sessionStorage.getItem(KEY) || '';
 
-// Two sections, each with its own data, save state and status line. The bar shows the active one.
+// Sections, each with its own data, save state and status line. The bar shows the active one.
 const hoursEditor = createHoursEditor($('#hours'));
 const sections = {
   prices: {
@@ -57,9 +60,17 @@ const sections = {
       return bad ? els.mailTo : null;
     },
   },
+  reviews: {
+    url: '/api/reviews',
+    viewHref: '/#recenzie',
+    panel: $('#panel-reviews'),
+    render: (data) => renderReviews(data),
+    collect: () => collectReviews(),
+    validate: () => validateReviews(),
+  },
 };
 // Tab ↔ address hash, so a reload keeps the tab.
-const HASHES = { prices: '', hours: '#hodiny', mail: '#formular' };
+const HASHES = { prices: '', hours: '#hodiny', mail: '#formular', reviews: '#recenzie' };
 for (const s of Object.values(sections))
   Object.assign(s, { dirty: false, saving: false, status: { text: '', cls: '' } });
 let active = 'prices';
@@ -91,6 +102,7 @@ async function tryLogin(pw) {
   sessionStorage.setItem(KEY, pw);
   els.login.hidden = true;
   els.editor.hidden = false;
+  showSection(active); // now that it has a size, scroll the chosen section into view
   await Promise.all(Object.keys(sections).map(load));
 }
 
@@ -118,6 +130,7 @@ function updateBar() {
   els.status.className = `status ${s.status.cls}`;
   els.save.disabled = !s.dirty || s.saving;
   els.view.href = s.viewHref;
+  els.sectionTitle.textContent = els.tabs.find((t) => t.dataset.section === active).textContent.trim();
 }
 
 function setStatus(name, text, cls = '') {
@@ -130,7 +143,7 @@ function markDirty(name) {
   setStatus(name, 'Neuložené zmeny', 'dirty');
 }
 
-// ---------- tabs (ARIA tabs: click or ←/→) ----------
+// ---------- section tabs in the sidebar (ARIA tabs: click, ↑/↓ or ←/→) ----------
 function showSection(name, focus = false) {
   active = name;
   for (const tab of els.tabs) {
@@ -138,6 +151,8 @@ function showSection(name, focus = false) {
     tab.setAttribute('aria-selected', String(on));
     tab.tabIndex = on ? 0 : -1;
     if (on && focus) tab.focus();
+    // On phones the sections are one row that scrolls sideways: keep the chosen one in view.
+    if (on) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - 16;
   }
   for (const [key, s] of Object.entries(sections)) s.panel.hidden = key !== name;
   history.replaceState(null, '', location.pathname + HASHES[name]);
@@ -147,7 +162,7 @@ function showSection(name, focus = false) {
 els.tabs.forEach((tab, i) => {
   tab.addEventListener('click', () => showSection(tab.dataset.section));
   tab.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
     const next = els.tabs[(i + step + els.tabs.length) % els.tabs.length];
@@ -227,6 +242,68 @@ function validate() {
   }
   return first;
 }
+
+// ---------- reviews ----------
+function addReview(review = { text: '', name: '' }, focus = false) {
+  const card = tplReview.content.firstElementChild.cloneNode(true);
+  for (const field of card.querySelectorAll('[data-field]')) field.value = review[field.dataset.field] || '';
+  els.reviews.append(card);
+  if (focus) $('textarea', card).focus();
+  return card;
+}
+
+// Cards are numbered in the order the home page shows them.
+function numberReviews() {
+  [...els.reviews.children].forEach((card, i) => {
+    $('.review__num', card).textContent = `Recenzia ${i + 1}`;
+  });
+}
+
+function renderReviews(data) {
+  els.reviews.replaceChildren();
+  (data?.reviews || []).forEach((r) => addReview(r));
+  numberReviews();
+}
+
+const collectReviews = () => ({
+  reviews: [...els.reviews.children]
+    .map((card) => ({
+      text: $('[data-field="text"]', card).value,
+      name: $('[data-field="name"]', card).value,
+    }))
+    .filter((r) => r.text.trim() || r.name.trim()),
+});
+
+// A card with only the text or only the name is an error; a fully empty card is dropped on save.
+function validateReviews() {
+  let first = null;
+  for (const card of els.reviews.children) {
+    const fields = [...card.querySelectorAll('[data-field]')];
+    const filled = fields.some((f) => f.value.trim());
+    for (const f of fields) {
+      const bad = filled && !f.value.trim();
+      f.classList.toggle('invalid', bad);
+      if (bad) first ??= f;
+    }
+  }
+  return first;
+}
+
+$('#add-review').addEventListener('click', () => {
+  addReview(undefined, true);
+  numberReviews();
+  markDirty('reviews');
+});
+
+els.reviews.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-act="remove"]');
+  if (!btn) return;
+  const card = btn.closest('.review');
+  if (!confirm(`Odstrániť ${$('.review__num', card).textContent.toLowerCase()}?`)) return;
+  card.remove();
+  numberReviews();
+  markDirty('reviews');
+});
 
 // ---------- load / save ----------
 // Short, so the bar fits on one line: today only the time, otherwise only the date.
