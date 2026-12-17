@@ -73,12 +73,204 @@
               </div>
             </div>
             <img
-              class="service__image"
-              src="/assets/illustrations/service-implant.svg"
-              alt=""
-              width="400"
-              height="400"
+              class="service__image service__image--wide service__image--small"
+              src="/assets/illustrations/implantaty-hero-800.webp"
+              srcset="
+                /assets/illustrations/implantaty-hero-800.webp   800w,
+                /assets/illustrations/implantaty-hero-1200.webp 1200w
+              "
+              sizes="(max-width: 900px) 100vw, 45vw"
+              alt="Ilustrácia: implantát v čeľusti, na ktorý sa nasadí nadstavec a korunka"
+              width="1200"
+              height="883"
             />
+          </div>
+        </div>
+      </section>
+
+      <!-- What it is -->
+      <section class="section service-part">
+        <div class="container section__content">
+          <div class="service-part__split">
+            <div class="service-part__text">
+              <p class="service-part__eyebrow"><i data-lucide="sparkles" aria-hidden="true"></i>O ošetrení</p>
+              <h2 class="service-part__title">Nový zub s&nbsp;pevným koreňom</h2>
+              <p class="service-part__lead">
+                Zubný implantát je malá titánová skrutka, ktorá v kosti nahradí koreň chýbajúceho zuba. Po
+                zahojení na ňu upevníme korunku, ktorá vyzerá aj slúži ako prirodzený zub. Susedné zuby pritom
+                netreba brúsiť ako pri mostíku.
+              </p>
+            </div>
+            <img
+              class="service-part__image"
+              src="/assets/photos/implantaty-konzultacia-800.webp"
+              srcset="
+                /assets/photos/implantaty-konzultacia-800.webp   800w,
+                /assets/photos/implantaty-konzultacia-1200.webp 1200w
+              "
+              sizes="(max-width: 900px) 100vw, 45vw"
+              alt="Zubár ukazuje pacientke na modeli zubov, ako vyzerá náhrada"
+              width="1200"
+              height="800"
+            />
+          </div>
+          <ul class="service-facts service-facts--four">
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="syringe" aria-hidden="true"></i>
+              <span><strong>V lokálnej anestézii</strong> – zákrok necítite</span>
+            </li>
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="smile" aria-hidden="true"></i>
+              <span><strong>Korunka na mieru</strong> farbou aj tvarom ako vaše zuby</span>
+            </li>
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              <span><strong>Bez brúsenia</strong> – susedné zuby zostanú nedotknuté</span>
+            </li>
+            <li class="card card--accent service-facts__item">
+              <i data-lucide="scan-line" aria-hidden="true"></i>
+              <span><strong>Plán vopred</strong> – podľa röntgenu viete, čo vás čaká</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- When it is needed -->
+      <section class="section section--gray service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow">
+            <i data-lucide="stethoscope" aria-hidden="true"></i>Kedy ho odporúčame
+          </p>
+          <h2 class="service-part__title">Pre koho je určený</h2>
+          <ul class="service-grid">
+            <li class="card">
+              <h3 class="card__title">Jeden chýbajúci zub</h3>
+              <p class="card__text">Náhrada, pri ktorej netreba brúsiť zdravé susedné zuby.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Viac chýbajúcich zubov</h3>
+              <p class="card__text">Implantáty môžu niesť mostík namiesto snímateľnej náhrady.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Po vytrhnutí zuba</h3>
+              <p class="card__text">Medzeru je lepšie vyriešiť skôr, kým kosť v mieste zuba neubudne.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Málo kosti</h3>
+              <p class="card__text">Chýbajúcu kosť vieme doplniť augmentáciou alebo sinusliftom.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- How it goes -->
+      <section class="section service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow"><i data-lucide="list-checks" aria-hidden="true"></i>Priebeh</p>
+          <h2 class="service-part__title">Ako liečba prebieha</h2>
+          <ol class="service-steps">
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/rtg-vysledok-800.webp"
+                alt="Lekárka ukazuje pacientke panoramatickú snímku"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">1</span>
+              <h3 class="card__title">Konzultácia</h3>
+              <p class="card__text">Prezrieme chrup, urobíme röntgen a navrhneme plán liečby aj s cenou.</p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/implantaty-zakrok-800.webp"
+                alt="Zubár v rúšku ošetruje pacienta v zubnom kresle pod lampou"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">2</span>
+              <h3 class="card__title">Zavedenie implantátu</h3>
+              <p class="card__text">V lokálnej anestézii vložíme implantát do kosti a ranu zašijeme.</p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/implantaty-kontrola-800.webp"
+                alt="Zubárka pri kontrole s usmievajúcou sa pacientkou"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">3</span>
+              <h3 class="card__title">Hojenie</h3>
+              <p class="card__text">
+                Implantát sa niekoľko mesiacov spája s kosťou, medzitým chodíte na kontroly.
+              </p>
+            </li>
+            <li class="service-steps__item">
+              <img
+                class="service-steps__image"
+                src="/assets/photos/implantaty-korunka-800.webp"
+                alt="Model chrupu s implantátom a korunkou medzi vlastnými zubami"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <span class="service-steps__num">4</span>
+              <h3 class="card__title">Korunka</h3>
+              <p class="card__text">Na implantát upevníme korunku vyrobenú na mieru podľa vašich zubov.</p>
+            </li>
+          </ol>
+          <p class="service-note">
+            <i data-lucide="info" aria-hidden="true"></i>Ak fajčíte, máte cukrovku alebo užívate lieky na
+            riedenie krvi, povedzte nám to na konzultácii.
+          </p>
+        </div>
+      </section>
+
+      <!-- Price -->
+      <section class="section section--gray service-part">
+        <div class="container section__content">
+          <p class="service-part__eyebrow"><i data-lucide="badge-euro" aria-hidden="true"></i>Cena</p>
+          <h2 class="service-part__title">Koľko to stojí</h2>
+          <div class="price-table__wrap">
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th class="price-table__name">Výkon</th>
+                  <th class="price-table__price">Cena</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="price-table__name">Zavedenie implantátu</td>
+                  <td class="price-table__price">od 500 €</td>
+                </tr>
+                <tr>
+                  <td class="price-table__name">Korunka na implantáte</td>
+                  <td class="price-table__price">380 €</td>
+                </tr>
+                <tr>
+                  <td class="price-table__name">Sinuslift otvorený</td>
+                  <td class="price-table__price">500 €</td>
+                </tr>
+                <tr>
+                  <td class="price-table__name">Sinuslift zatvorený</td>
+                  <td class="price-table__price">350 €</td>
+                </tr>
+                <tr>
+                  <td class="price-table__name">Poextrakčná augmentácia</td>
+                  <td class="price-table__price">70 €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="service__actions">
+            <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
+            <a href="/cennik/" class="btn btn--blue">Celý cenník</a>
           </div>
         </div>
       </section>

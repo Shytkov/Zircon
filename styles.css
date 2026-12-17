@@ -826,6 +826,11 @@ a.card--service:hover .card__title {
   width: 44rem;
   min-width: 0;
 }
+/* a wide illustration that fills its frame edge to edge: 80 % of the usual size */
+.service__image--wide.service__image--small {
+  flex-basis: 35.2rem;
+  width: 35.2rem;
+}
 
 /* Content blocks under the service hero */
 .service-part__split {
@@ -1375,6 +1380,11 @@ a.card--service:hover .card__title {
   }
   .service__image--wide {
     width: 100%;
+  }
+  .service__image--wide.service__image--small {
+    flex-basis: auto;
+    width: 80%;
+    align-self: center;
   }
   .service-part__split {
     grid-template-columns: 1fr;

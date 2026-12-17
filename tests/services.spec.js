@@ -49,6 +49,7 @@ for (const [url, title] of services) {
 const filled = [
   ['/sluzby/panoramaticky-rontgen/', { facts: 3, steps: 4, prices: 1 }],
   ['/sluzby/dentalna-hygiena/', { facts: 4, steps: 4, prices: 5 }],
+  ['/sluzby/zubne-implantaty/', { facts: 4, steps: 4, prices: 5 }],
 ];
 
 for (const [url, counts] of filled) {
