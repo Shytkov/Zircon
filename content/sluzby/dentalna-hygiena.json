@@ -16,13 +16,6 @@
     },
     "title": "Čistota aj tam, kam kefka nedosiahne",
     "text": "Profesionálna dentálna hygiena odstráni zubný kameň a povlak z miest, ktoré pri bežnom čistení doma vynechávame – medzi zubami, pri ďasnách a na zadných stranách zubov. Predchádza zápalu ďasien, paradentóze aj zubnému kazu a zuby sú po nej hladké a čisté.",
-    "image": {
-      "src": "/assets/photos/hygiena-osetrenie-800.webp",
-      "srcset": "/assets/photos/hygiena-osetrenie-800.webp 800w, /assets/photos/hygiena-osetrenie-1200.webp 1200w",
-      "alt": "Dentálna hygienička čistí pacientke zuby v zubnom kresle",
-      "width": 1200,
-      "height": 800
-    },
     "facts": [
       {
         "icon": "timer",

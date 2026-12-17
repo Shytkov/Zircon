@@ -69,13 +69,10 @@ function about(a) {
   return `<!-- What it is -->
   <section class="section service-part">
     <div class="container section__content">
-      <div class="service-part__split">
-        <div class="service-part__text">
-          <p class="service-part__eyebrow">${icon(a.eyebrow.icon)}${a.eyebrow.text}</p>
-          <h2 class="service-part__title">${a.title}</h2>
-          <p class="service-part__lead">${a.text}</p>
-        </div>
-        ${image('service-part__image', a.image)}
+      <div class="service-part__text">
+        <p class="service-part__eyebrow">${icon(a.eyebrow.icon)}${a.eyebrow.text}</p>
+        <h2 class="service-part__title">${a.title}</h2>
+        <p class="service-part__lead">${a.text}</p>
       </div>
       <ul class="service-facts${four}">
         ${a.facts

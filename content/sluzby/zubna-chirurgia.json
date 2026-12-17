@@ -16,13 +16,6 @@
     },
     "title": "Keď je zákrok nevyhnutný",
     "text": "Zubná chirurgia pomáha tam, kde sa zub už nedá zachrániť alebo treba upraviť ďasno či uzdičku. Vytrhnutie zuba, ošetrenie zuba múdrosti aj drobné zákroky na ďasnách robíme priamo v našej ambulancii – v lokálnej anestézii a šetrne k okolitým tkanivám.",
-    "image": {
-      "src": "/assets/photos/chirurgia-rozhovor-800.webp",
-      "srcset": "/assets/photos/chirurgia-rozhovor-800.webp 800w, /assets/photos/chirurgia-rozhovor-1200.webp 1200w",
-      "alt": "Zubný chirurg ukazuje pacientovi model chrupu",
-      "width": 1200,
-      "height": 800
-    },
     "facts": [
       {
         "icon": "syringe",

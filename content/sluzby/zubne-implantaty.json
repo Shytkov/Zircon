@@ -16,13 +16,6 @@
     },
     "title": "Nový zub s&nbsp;pevným koreňom",
     "text": "Zubný implantát je malá titánová skrutka, ktorá v kosti nahradí koreň chýbajúceho zuba. Po zahojení na ňu upevníme korunku, ktorá vyzerá aj slúži ako prirodzený zub. Susedné zuby pritom netreba brúsiť ako pri mostíku.",
-    "image": {
-      "src": "/assets/photos/implantaty-konzultacia-800.webp",
-      "srcset": "/assets/photos/implantaty-konzultacia-800.webp 800w, /assets/photos/implantaty-konzultacia-1200.webp 1200w",
-      "alt": "Zubár ukazuje pacientke na modeli zubov, ako vyzerá náhrada",
-      "width": 1200,
-      "height": 800
-    },
     "facts": [
       {
         "icon": "syringe",
