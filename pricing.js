@@ -128,7 +128,7 @@
     .then(render)
     .catch(function () {
       list.replaceChildren(
-        el('p', 'pricing__empty', 'Cenník sa nepodarilo načítať. Zavolajte nám prosím na +421 949 112 343.'),
+        el('p', 'pricing__empty', 'Cenník sa nepodarilo načítať. Zavolajte nám prosím na +421 951 486 925.'),
       );
     });
 })();

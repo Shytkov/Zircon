@@ -53,6 +53,51 @@ test.describe('home page', () => {
   });
 });
 
+test.describe('today in the contact block', () => {
+  // Monday 14 December 2026; times are clinic time (Europe/Bratislava, UTC+1 in winter).
+  const cases = [
+    ['before opening', '2026-12-14T07:00:00+01:00', 'Pondelok', 'Dnes ordinujeme od 7:30 do 16:00', false],
+    ['while open', '2026-12-14T10:00:00+01:00', 'Pondelok', 'Dnes ordinujeme do 16:00', false],
+    ['after closing', '2026-12-14T17:00:00+01:00', 'Pondelok', 'Dnes už neordinujeme', true],
+    ['on a closed day', '2026-12-17T10:00:00+01:00', 'Štvrtok', 'Dnes neordinujeme', true],
+  ];
+  for (const [name, time, day, text, closed] of cases) {
+    test(name, async ({ page }) => {
+      await page.clock.setFixedTime(new Date(time));
+      await mockHours(page);
+      await page.goto('/');
+      const badge = page.locator('#hours-today');
+      await expect(badge).toHaveText(text);
+      await expect(badge).toBeVisible();
+      if (closed) await expect(badge).toHaveClass(/is-closed/);
+      else await expect(badge).not.toHaveClass(/is-closed/);
+      const today = page.locator('#opening-hours .is-today');
+      await expect(today).toHaveCount(2);
+      await expect(today.first()).toHaveText(day);
+    });
+  }
+
+  test.describe('visitor in another time zone', () => {
+    test.use({ timezoneId: 'America/New_York' });
+    test('uses the clinic time', async ({ page }) => {
+      // Monday 21:00 in New York is already Tuesday 3:00 in Slovakia.
+      await page.clock.setFixedTime(new Date('2026-12-15T02:00:00Z'));
+      await mockHours(page);
+      await page.goto('/');
+      await expect(page.locator('#hours-today')).toHaveText('Dnes ordinujeme od 8:00 do 15:00');
+      await expect(page.locator('#opening-hours dt.is-today')).toHaveText('Utorok');
+    });
+  });
+
+  test('works with the hours from the HTML when the request fails', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-18T09:00:00+01:00'));
+    await page.route('**/api/hours*', (route) => route.fulfill({ status: 500, json: {} }));
+    await page.goto('/');
+    await expect(page.locator('#hours-today')).toHaveText('Dnes ordinujeme do 13:00');
+    await expect(page.locator('#opening-hours dt.is-today')).toHaveText('Piatok');
+  });
+});
+
 test.describe('API', () => {
   const auth = { authorization: 'Bearer admin' };
 

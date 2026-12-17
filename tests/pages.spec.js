@@ -27,9 +27,38 @@ test('home page', async ({ page, baseURL }) => {
   // Lucide icons were rendered (the <i> placeholders became <svg>)
   await expect(page.locator('.promo__icon')).toHaveJSProperty('tagName', 'svg');
   // Live map points at the clinic's address
-  await expect(page.locator('.map__frame')).toHaveAttribute('src', /Ro%C5%BE%C5%88avsk%C3%A1\+605/);
+  await expect(page.locator('.contact__map iframe')).toHaveAttribute('src', /Ro%C5%BE%C5%88avsk%C3%A1\+605/);
   await page.waitForLoadState('networkidle');
   expect(errors).toEqual([]);
+});
+
+test('contact block links', async ({ page }) => {
+  await page.goto('/');
+  const contact = page.locator('#kontakt');
+  await expect(contact.getByRole('link', { name: '+421 951 486 925' })).toHaveAttribute(
+    'href',
+    'tel:+421951486925',
+  );
+  await expect(contact.getByRole('link', { name: 'Navigovať' })).toHaveAttribute(
+    'href',
+    /google\.com\/maps\/dir\/.*Ro%C5%BE%C5%88avsk%C3%A1\+605/,
+  );
+  await expect(contact.getByRole('link', { name: 'Otvoriť v Mapách Google' })).toHaveAttribute(
+    'href',
+    /google\.com\/maps\/search\//,
+  );
+  await expect(contact.getByRole('link', { name: 'mail@zirkon.sk' })).toHaveAttribute(
+    'href',
+    'mailto:mail@zirkon.sk',
+  );
+  await expect(contact.getByRole('link', { name: 'Facebook' })).toHaveAttribute(
+    'href',
+    /facebook\.com\/zubna\.ambulancia\.zircon/,
+  );
+  await expect(contact.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/zircon_clinic/',
+  );
 });
 
 test('home page shows partner health insurers', async ({ page }) => {
@@ -114,7 +143,7 @@ test.describe('header and footer on every page', () => {
       const footer = page.locator('.footer');
       await footer.scrollIntoViewIfNeeded();
       await expect(footer.getByRole('link', { name: 'Cenník' })).toHaveAttribute('href', '/cennik/');
-      await expect(footer.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+421949112343');
+      await expect(footer.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+421951486925');
       await expect(footer.locator('a[href^="mailto:"]')).toHaveText('mail@zirkon.sk');
       await expect(footer).toContainText('Rožňavská 605');
     });

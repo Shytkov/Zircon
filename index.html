@@ -39,8 +39,8 @@
           <a href="#kontakt">Kontakt</a>
         </nav>
         <div class="header__actions">
-          <a class="header__phone" href="tel:+421949112343"
-            ><i data-lucide="phone" aria-hidden="true"></i>+421&nbsp;949&nbsp;112&nbsp;343</a
+          <a class="header__phone" href="tel:+421951486925"
+            ><i data-lucide="phone" aria-hidden="true"></i>+421&nbsp;951&nbsp;486&nbsp;925</a
           >
           <a href="#kontakt" class="btn btn--pink btn--sm" data-modal-open>Dohodnúť termín</a>
         </div>
@@ -322,68 +322,94 @@
 
     <!-- Contact -->
     <section class="contact" id="kontakt">
-      <div class="container contact__inner">
-        <h2 class="section-title section-title--pink">Kontakt</h2>
-        <div class="contact__row">
-          <div class="map">
+      <div class="container">
+        <h2 class="section-title contact__title">Kontakt</h2>
+        <div class="contact__grid">
+          <div class="contact__card">
+            <div>
+              <span class="contact__phone-label">Zavolajte nám</span>
+              <a class="contact__phone" href="tel:+421951486925">+421&nbsp;951&nbsp;486&nbsp;925</a>
+            </div>
+            <p class="contact__today" id="hours-today" hidden></p>
+            <div class="contact__actions">
+              <a
+                class="btn btn--ghost"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Ro%C5%BE%C5%88avsk%C3%A1+605,+045+01+Moldava+nad+Bodvou"
+                target="_blank"
+                rel="noopener"
+                ><i data-lucide="navigation" aria-hidden="true"></i>Navigovať</a
+              >
+            </div>
+            <ul class="contact__list">
+              <li class="contact__item">
+                <span class="contact__icon"><i data-lucide="map-pin" aria-hidden="true"></i></span>
+                <span>Rožňavská 605<br />045 01 Moldava nad Bodvou</span>
+              </li>
+              <li class="contact__item">
+                <span class="contact__icon"><i data-lucide="mail" aria-hidden="true"></i></span>
+                <a href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
+              </li>
+              <li class="contact__item">
+                <span class="contact__icon"><i data-lucide="share-2" aria-hidden="true"></i></span>
+                <span class="contact__social">
+                  <a
+                    href="https://www.facebook.com/zubna.ambulancia.zircon/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Facebook"
+                    ><img src="assets/icon-facebook.svg" alt=""
+                  /></a>
+                  <a
+                    href="https://www.instagram.com/zircon_clinic/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Instagram"
+                    ><img src="assets/icon-instagram.svg" alt=""
+                  /></a>
+                </span>
+              </li>
+            </ul>
+            <div class="contact__hours">
+              <h3 class="contact__hours-title">Ordinačné hodiny</h3>
+              <dl class="contact__hours-grid" id="opening-hours">
+                <dt>Pondelok</dt>
+                <dd>8:00-15:00</dd>
+                <dt>Utorok</dt>
+                <dd>8:00-15:00</dd>
+                <dt>Streda</dt>
+                <dd>8:00-15:00</dd>
+                <dt>Štvrtok</dt>
+                <dd>8:00-15:00</dd>
+                <dt>Piatok</dt>
+                <dd>8:00-13:00</dd>
+                <dt>Sobota</dt>
+                <dd>neordinuje</dd>
+                <dt>Nedeľa</dt>
+                <dd>neordinuje</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="contact__map">
             <iframe
-              class="map__frame"
               title="Mapa – Rožňavská 605, 045 01 Moldava nad Bodvou"
-              src="https://maps.google.com/maps?q=Ro%C5%BE%C5%88avsk%C3%A1+605,+045+01+Moldava+nad+Bodvou&amp;hl=sk&amp;z=16&amp;output=embed"
+              src="https://maps.google.com/maps?q=Ro%C5%BE%C5%88avsk%C3%A1+605,+045+01+Moldava+nad+Bodvou&amp;hl=sk&amp;z=15&amp;output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
             ></iframe>
-          </div>
-          <div class="timetable">
-            <h3 class="timetable__title">Otvorené</h3>
-            <dl class="timetable__grid" id="opening-hours">
-              <dt>Pondelok</dt>
-              <dd>8:00-15:00</dd>
-              <dt>Utorok</dt>
-              <dd>8:00-15:00</dd>
-              <dt>Streda</dt>
-              <dd>8:00-15:00</dd>
-              <dt>Štvrtok</dt>
-              <dd>8:00-15:00</dd>
-              <dt>Piatok</dt>
-              <dd>8:00-13:00</dd>
-              <dt>Sobota</dt>
-              <dd>neordinuje</dd>
-              <dt>Nedeľa</dt>
-              <dd>neordinuje</dd>
-            </dl>
-          </div>
-        </div>
-
-        <div class="info-row">
-          <div class="info">
-            <span class="info__icon"><i data-lucide="phone" aria-hidden="true"></i></span>
-            <h4 class="info__title">Telefón</h4>
-            <a class="info__text" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
-          </div>
-          <div class="info">
-            <span class="info__icon"><i data-lucide="map-pin" aria-hidden="true"></i></span>
-            <h4 class="info__title">Adresa</h4>
-            <p class="info__text">045 01&nbsp; Moldava nad Bodvou<br />Rožňavská&nbsp; 605</p>
-          </div>
-          <div class="info">
-            <span class="info__icon"><i data-lucide="mail" aria-hidden="true"></i></span>
-            <h4 class="info__title">E-mail</h4>
-            <a class="info__text" href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
-          </div>
-          <div class="info">
-            <span class="info__icon"><i data-lucide="share-2" aria-hidden="true"></i></span>
-            <h4 class="info__title">Sociálne siete</h4>
-            <div class="info__social">
+            <div class="contact__place">
+              <span class="contact__place-pin"><i data-lucide="map-pin" aria-hidden="true"></i></span>
+              <span class="contact__place-text"
+                ><strong>Zircon</strong>Rožňavská 605, Moldava nad Bodvou</span
+              >
               <a
-                href="https://www.facebook.com/zubna.ambulancia.zircon/"
+                class="contact__place-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Ro%C5%BE%C5%88avsk%C3%A1+605,+045+01+Moldava+nad+Bodvou"
                 target="_blank"
                 rel="noopener"
-                aria-label="Facebook"
-                ><img src="assets/icon-facebook.svg" alt=""
-              /></a>
-              <a href="#" aria-label="Instagram"><img src="assets/icon-instagram.svg" alt="" /></a>
+                aria-label="Otvoriť v Mapách Google"
+                ><i data-lucide="arrow-up-right" aria-hidden="true"></i
+              ></a>
             </div>
           </div>
         </div>
@@ -403,7 +429,7 @@
           <a href="/#kontakt">Kontakt</a>
         </nav>
         <div class="footer__contact">
-          <a href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          <a href="tel:+421951486925">+421&nbsp;951&nbsp;486&nbsp;925</a>
           <a href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
           <span>Rožňavská 605, 045&nbsp;01 Moldava nad Bodvou</span>
         </div>
@@ -509,7 +535,7 @@
             <p class="form__error" id="booking-error" role="alert" hidden>
               <span
                 >Správu sa nepodarilo odoslať. Skúste to znova alebo nám zavolajte na
-                <a href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>.</span
+                <a href="tel:+421951486925">+421&nbsp;951&nbsp;486&nbsp;925</a>.</span
               >
             </p>
 
@@ -523,9 +549,9 @@
           <p class="tabs__text">
             Zavolajte nám v ordinačných hodinách. Pri akútnej bolesti sa vám budeme venovať prednostne.
           </p>
-          <a class="tabs__phone" href="tel:+421949112343">+421&nbsp;949&nbsp;112&nbsp;343</a>
+          <a class="tabs__phone" href="tel:+421951486925">+421&nbsp;951&nbsp;486&nbsp;925</a>
           <p class="tabs__hours">Po – Št 8:00 – 15:00 · Pi 8:00 – 13:00</p>
-          <a class="modal__submit" href="tel:+421949112343"
+          <a class="modal__submit" href="tel:+421951486925"
             ><i data-lucide="phone" aria-hidden="true"></i>Zavolať</a
           >
         </div>
@@ -534,12 +560,12 @@
           <p class="tabs__text">
             Napíšte nám na WhatsApp. Odpovieme vám čo najskôr, zvyčajne ešte v ten istý pracovný deň.
           </p>
-          <a class="tabs__phone" href="https://wa.me/421949112343" target="_blank" rel="noopener"
-            >+421&nbsp;949&nbsp;112&nbsp;343</a
+          <a class="tabs__phone" href="https://wa.me/421951486925" target="_blank" rel="noopener"
+            >+421&nbsp;951&nbsp;486&nbsp;925</a
           >
           <a
             class="modal__submit modal__submit--whatsapp"
-            href="https://wa.me/421949112343"
+            href="https://wa.me/421951486925"
             target="_blank"
             rel="noopener"
             ><i data-lucide="message-circle" aria-hidden="true"></i>Napísať na WhatsApp</a

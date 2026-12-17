@@ -78,7 +78,7 @@ test.describe('popup', () => {
       const error = page.locator('#booking-error');
       await expect(error).toBeVisible();
       await expect(error).toHaveText(
-        'Správu sa nepodarilo odoslať. Skúste to znova alebo nám zavolajte na +421 949 112 343.',
+        'Správu sa nepodarilo odoslať. Skúste to znova alebo nám zavolajte na +421 951 486 925.',
       );
       await expect(error.getByRole('link')).toHaveAttribute('href', /^tel:\+421\d{9}$/);
       await expect(form(page).locator('[name="name"]')).toHaveValue('Ján Testovací');

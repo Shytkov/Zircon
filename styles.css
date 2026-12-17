@@ -1210,9 +1210,11 @@ a.card--service:hover .card__title {
 /* ---------- About ---------- */
 .about {
   overflow: hidden;
+  margin-top: 5rem;
+  background: var(--blue-50);
 }
 .about__inner {
-  padding-top: 2rem;
+  padding-top: 4rem;
   position: relative;
   z-index: 0;
 }
@@ -1253,127 +1255,224 @@ a.card--service:hover .card__title {
   width: 100%;
 }
 
-/* ---------- Contact ---------- */
+/* ---------- Contact: card with the details on the left, map on the right ---------- */
 .contact {
-  padding: 4rem 0;
+  padding: 5rem 0;
 }
-.contact__inner {
+.contact__title {
+  margin-bottom: 3rem;
+}
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
+  gap: 2.5rem;
+}
+.contact__card {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-}
-.contact__row {
-  display: flex;
-  align-items: flex-start;
-  padding-bottom: 3.8125rem;
-}
-.map {
-  flex: 0 1 69.4375rem;
-  min-width: 0;
-  position: relative;
+  padding: 3rem;
   border-radius: var(--radius-lg);
+  background: #fff;
   box-shadow: var(--shadow-soft);
 }
-.map__image {
-  width: 100%;
-  aspect-ratio: 1111 / 975;
-  border-radius: var(--radius-lg);
-  object-fit: cover;
+.contact__phone-label {
+  font-size: var(--fs-body);
+  color: var(--muted);
 }
-.map__frame {
+.contact__phone {
   display: block;
-  width: 100%;
-  aspect-ratio: 1111 / 975;
-  border: 0;
-  border-radius: var(--radius-lg);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: var(--blue);
+  white-space: nowrap;
 }
-.map__pin {
-  position: absolute;
-  left: 43.02%;
-  top: 33.03%;
-  width: 9.09%;
+/* "Dnes ordinujeme do 15:00": filled by hours.js */
+.contact__today {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-size: var(--fs-body);
+  font-weight: 600;
 }
-
-.timetable {
-  flex: 0 0 26.5rem;
-  margin: 15.5rem 0 0 -10.6875rem;
-  position: relative;
-  padding: 2.75rem;
+.contact__today[hidden] {
+  display: none;
+}
+.contact__today::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.contact__today.is-closed {
+  background: var(--pink-50);
+  color: var(--pink-line);
+}
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.contact__list {
   display: flex;
   flex-direction: column;
-  gap: 1.3125rem;
-  border-radius: var(--radius);
-  background: #fff;
-  color: var(--ink);
-  box-shadow: var(--shadow-soft);
+  gap: 1.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--blue-100);
 }
-.timetable__title {
+.contact__item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  color: var(--text);
+}
+.contact__item a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.contact__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.25rem;
+  background: var(--blue-50);
+  color: var(--blue);
+}
+.contact__icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.contact__social {
+  display: flex;
+  gap: 0.75rem;
+}
+.contact__social img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.contact__hours {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--blue-100);
+}
+.contact__hours-title {
   font-size: var(--fs-h3);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: var(--blue);
+  color: var(--ink);
 }
-.timetable__grid {
+.contact__hours-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.9rem 1rem;
+  grid-template-columns: 1fr auto;
+  gap: 0.7rem 1rem;
   font-size: var(--fs-body);
   line-height: 1.17;
 }
-.timetable__grid dd {
+.contact__hours-grid dd {
   text-align: right;
   font-weight: 600;
 }
-
-.info-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+.contact__hours-grid .is-today {
+  color: var(--blue);
+  font-weight: 700;
 }
-.info {
+
+/* Google map tinted blue; Google's place card at the top is cropped, its logo and terms stay */
+.contact__map {
+  position: relative;
+  min-height: 40rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--blue-50);
+  box-shadow: var(--shadow-soft);
+}
+.contact__map iframe {
+  position: absolute;
+  left: 0;
+  top: -130px; /* Google's UI is sized in px */
+  width: 100%;
+  height: calc(100% + 130px);
+  border: 0;
+  filter: grayscale(1) contrast(1.05) brightness(1.08);
+}
+.contact__map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  mix-blend-mode: color;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.contact__place {
+  position: absolute;
+  z-index: 1;
+  left: 1.25rem;
+  right: 5.5rem;
+  bottom: 2.75rem;
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 1rem;
-  padding: 2.5rem 1.5rem;
+  max-width: 34rem;
+  padding: 1.1rem 1.25rem;
   border-radius: var(--radius);
-  background: var(--blue-50);
-  text-align: center;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
 }
-.info__icon {
+.contact__place-pin {
   display: grid;
   place-items: center;
   flex: none;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--blue);
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.25rem;
+  background: var(--pink-50);
+  color: var(--pink-line);
 }
-.info__icon svg {
-  width: 2rem;
-  height: 2rem;
+.contact__place-pin svg {
+  width: 1.6rem;
+  height: 1.6rem;
 }
-.info__title {
+.contact__place-text {
+  flex: 1;
+  min-width: 0;
   font-size: var(--fs-body);
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--ink);
-}
-.info__text {
-  font-size: var(--fs-body);
-  line-height: 1.4;
+  line-height: 1.3;
   color: var(--muted);
 }
-.info__social {
-  display: flex;
-  gap: 0.6875rem;
-  align-items: center;
+.contact__place-text strong {
+  display: block;
+  color: var(--ink);
 }
-.info__social img {
+.contact__place-link {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+}
+.contact__place-link svg {
+  width: 1.5rem;
   height: 1.5rem;
-  width: auto;
 }
 
 /* ---------- Footer ---------- */
@@ -1541,21 +1640,15 @@ a.card--service:hover .card__title {
     min-height: 0;
   }
 
-  .contact__row {
-    flex-direction: column;
-    align-items: stretch;
-    padding-bottom: 0;
+  .contact__grid {
+    grid-template-columns: 1fr;
   }
-  .map {
-    flex: none;
+  .contact__card {
+    padding: 2rem;
   }
-  .timetable {
-    flex: none;
-    margin: -6rem 1.5rem 0;
-  }
-
-  .info-row {
-    grid-template-columns: repeat(2, 1fr);
+  .contact__map {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
   .footer__inner {
     grid-template-columns: 1fr;
@@ -1597,25 +1690,6 @@ a.card--service:hover .card__title {
   .service-grid,
   .service-steps {
     grid-template-columns: 1fr;
-  }
-  .info-row {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-  /* Contact cards: icon on the left, text on the right */
-  .info {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.4rem 1.6rem;
-    align-items: center;
-    padding: 1.8rem 2rem;
-    text-align: left;
-  }
-  .info__icon {
-    grid-row: span 2;
-  }
-  .info__social {
-    grid-column: 2;
   }
 }
 
