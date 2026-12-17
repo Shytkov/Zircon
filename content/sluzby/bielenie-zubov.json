@@ -4,8 +4,107 @@
   "lead": "Bezpečný spôsob, ako rozžiariť váš úsmev",
   "hero": {
     "src": "/assets/illustrations/service-whitening.svg",
-    "alt": "",
+    "alt": "Ilustrácia: žiariaci biely zub",
     "width": 400,
     "height": 400
+  },
+  "about": {
+    "eyebrow": {
+      "icon": "sparkles",
+      "text": "O ošetrení"
+    },
+    "title": "Žiarivejší úsmev priamo v&nbsp;kresle",
+    "text": "Pri ambulantnom bielení nanesieme na zuby bieliaci gél a aktivujeme ho špeciálnou lampou. Ďasná predtým prekryjeme ochrannou vrstvou, aby sa gél dotkol len zubov. Bielenie odstráni zafarbenie od kávy, čaju či fajčenia; výsledný odtieň závisí od prirodzenej farby vašich zubov.",
+    "facts": [
+      {
+        "icon": "armchair",
+        "text": "<strong>Priamo v kresle</strong> – výsledok vidíte hneď po ošetrení"
+      },
+      {
+        "icon": "shield-check",
+        "text": "<strong>Ochrana ďasien</strong> – gél sa dotkne len zubov"
+      },
+      {
+        "icon": "palette",
+        "text": "<strong>Odtieň podľa vzorkovníka</strong> – porovnáme pred aj po bielení"
+      },
+      {
+        "icon": "sparkles",
+        "text": "<strong>Najprv hygiena</strong> – bielime čisté zuby bez kameňa"
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Kedy ho odporúčame",
+    "title": "Pre koho je určené",
+    "cards": [
+      {
+        "title": "Zafarbenie od kávy a čaju",
+        "text": "Tmavšie zuby od kávy, čaju, vína či fajčenia."
+      },
+      {
+        "title": "Prirodzene tmavšie zuby",
+        "text": "Keď chcete svetlejší odtieň, než máte od prírody."
+      },
+      {
+        "title": "Pred dôležitou udalosťou",
+        "text": "Svadba, fotenie či pohovor – keď chcete žiariť."
+      },
+      {
+        "title": "Plomby a korunky",
+        "text": "Výplne a korunky sa nebielia, preto to preberieme vopred."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Ako bielenie prebieha",
+    "items": [
+      {
+        "title": "Konzultácia",
+        "text": "Prezrieme zuby a ďasná a podľa vzorkovníka určíme ich súčasný odtieň.",
+        "image": {
+          "src": "/assets/photos/bielenie-odtien-800.webp",
+          "alt": "Ruky v rukaviciach držia vzorkovník odtieňov zubov"
+        }
+      },
+      {
+        "title": "Príprava",
+        "text": "Zuby očistíme od povlaku a ďasná prekryjeme ochrannou vrstvou.",
+        "image": {
+          "src": "/assets/photos/bielenie-priprava-800.webp",
+          "alt": "Zubárka v rukaviciach prezerá pacientke zuby"
+        }
+      },
+      {
+        "title": "Bielenie",
+        "text": "Na zuby nanesieme bieliaci gél a aktivujeme ho lampou.",
+        "image": {
+          "src": "/assets/photos/bielenie-lampa-800.webp",
+          "alt": "Modré svetlo lampy svieti na zuby pacienta počas bielenia"
+        }
+      },
+      {
+        "title": "Výsledok",
+        "text": "Porovnáme odtieň so vzorkovníkom a poradíme, ako si farbu udržať.",
+        "image": {
+          "src": "/assets/photos/bielenie-vysledok-800.webp",
+          "alt": "Úsmev s bielymi zubami zblízka"
+        }
+      }
+    ],
+    "note": "Ak máte citlivé zuby alebo kazy, povedzte nám to na konzultácii – najprv ich ošetríme."
+  },
+  "price": {
+    "rows": [
+      {
+        "name": "Ambulantné bielenie",
+        "price": "180 €"
+      },
+      {
+        "name": "Dentálna hygiena",
+        "price": "50 €"
+      }
+    ],
+    "note": "Pred bielením odporúčame dentálnu hygienu, ak ste ju v poslednom čase neabsolvovali."
   }
 }

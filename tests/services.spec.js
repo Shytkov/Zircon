@@ -51,6 +51,7 @@ const filled = [
   ['/sluzby/dentalna-hygiena/', { facts: 4, steps: 4, prices: 5 }],
   ['/sluzby/zubne-implantaty/', { facts: 4, steps: 4, prices: 5 }],
   ['/sluzby/zubna-chirurgia/', { facts: 4, steps: 4, prices: 15 }],
+  ['/sluzby/bielenie-zubov/', { facts: 4, steps: 4, prices: 2 }],
 ];
 
 for (const [url, counts] of filled) {
