@@ -18,6 +18,7 @@ const els = {
   mailTo: $('#mail-to'),
   sectionTitle: $('#section-title'),
   reviews: $('#reviews'),
+  contacts: $('#panel-contacts'),
 };
 const tplCategory = $('#tpl-category');
 const tplItem = $('#tpl-item');
@@ -43,6 +44,14 @@ const sections = {
     render: (data) => hoursEditor.render(data),
     collect: () => hoursEditor.collect(),
     validate: () => hoursEditor.validate(),
+  },
+  contacts: {
+    url: '/api/contacts',
+    viewHref: '/#kontakt',
+    panel: $('#panel-contacts'),
+    render: (data) => renderContacts(data),
+    collect: () => collectContacts(),
+    validate: () => validateContacts(),
   },
   mail: {
     url: '/api/mail-settings',
@@ -70,7 +79,13 @@ const sections = {
   },
 };
 // Tab ↔ address hash, so a reload keeps the tab.
-const HASHES = { prices: '', hours: '#hodiny', mail: '#formular', reviews: '#recenzie' };
+const HASHES = {
+  prices: '',
+  hours: '#hodiny',
+  contacts: '#kontakty',
+  mail: '#formular',
+  reviews: '#recenzie',
+};
 for (const s of Object.values(sections))
   Object.assign(s, { dirty: false, saving: false, status: { text: '', cls: '' } });
 let active = 'prices';
@@ -130,7 +145,10 @@ function updateBar() {
   els.status.className = `status ${s.status.cls}`;
   els.save.disabled = !s.dirty || s.saving;
   els.view.href = s.viewHref;
-  els.sectionTitle.textContent = els.tabs.find((t) => t.dataset.section === active).textContent.trim();
+  els.sectionTitle.textContent = $(
+    'span',
+    els.tabs.find((t) => t.dataset.section === active),
+  ).textContent;
 }
 
 function setStatus(name, text, cls = '') {
@@ -151,8 +169,6 @@ function showSection(name, focus = false) {
     tab.setAttribute('aria-selected', String(on));
     tab.tabIndex = on ? 0 : -1;
     if (on && focus) tab.focus();
-    // On phones the sections are one row that scrolls sideways: keep the chosen one in view.
-    if (on) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - 16;
   }
   for (const [key, s] of Object.entries(sections)) s.panel.hidden = key !== name;
   history.replaceState(null, '', location.pathname + HASHES[name]);
@@ -304,6 +320,40 @@ els.reviews.addEventListener('click', (e) => {
   numberReviews();
   markDirty('reviews');
 });
+
+// ---------- contacts ----------
+const contactFields = () => [...els.contacts.querySelectorAll('[data-field]')];
+
+function renderContacts(data) {
+  for (const input of contactFields()) {
+    input.value = data?.[input.dataset.field] || '';
+    input.classList.remove('invalid');
+  }
+}
+
+const collectContacts = () =>
+  Object.fromEntries(contactFields().map((input) => [input.dataset.field, input.value.trim()]));
+
+// The same rules as lib/contacts.js, so mistakes are marked before the server refuses them.
+const CONTACT_RULES = {
+  phone: (v) => /^(\+421|00421|0)?\d{9}$/.test(v.replace(/[\s/-]/g, '')),
+  email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  street: (v) => Boolean(v),
+  zip: (v) => /^\d{5}$/.test(v.replace(/\s/g, '')),
+  city: (v) => Boolean(v),
+  facebook: (v) => !v || /^https:\/\/\S+$/.test(v),
+  instagram: (v) => !v || /^https:\/\/\S+$/.test(v),
+};
+
+function validateContacts() {
+  let first = null;
+  for (const input of contactFields()) {
+    const bad = !CONTACT_RULES[input.dataset.field](input.value.trim());
+    input.classList.toggle('invalid', bad);
+    if (bad) first ??= input;
+  }
+  return first;
+}
 
 // ---------- load / save ----------
 // Short, so the bar fits on one line: today only the time, otherwise only the date.

@@ -2,7 +2,8 @@
 
 Статический лендинг клиники в Moldava nad Bodvou (Словакия) на Vercel. Без фреймворков и сборки: HTML + один общий `styles.css` + небольшие JS-файлы.
 
-- `index.html` — главная; `cennik/` — цены; `admin/` — редактор цен, часов работы и адреса для формы.
+- `index.html` — главная; `cennik/` — цены; `admin/` — редактор цен, часов работы, контактов, адреса для формы и отзывов.
+- Контакты клиники на сайте берутся из админки (`api/contacts.js`, `lib/contacts.js`, на страницах — `contacts.js`); в HTML они остаются как запасной вариант, правь их там же при смене данных по умолчанию (`data/contacts.default.json`).
 - `sluzby/<slug>/index.html` — страницы услуг, **генерируются**: правь `content/sluzby/<slug>.json` (тексты, фото, цены) или общий `content/sluzby/_layout.html`, потом `npm run build:sluzby`. Руками сгенерированный HTML не трогаем.
 - `api/*.js` — функции Vercel (цены, часы работы, вход в админку); `lib/json-store.js` — хранилище JSON-документов (Vercel Blob, локально `data/<имя>.local.json`); `lib/prices.js`, `lib/hours.js` — проверка цен и часов работы.
 - `modal.js` — попап «Dohodnúť termín» (вкладки, проверка формы, маска телефона, отправка).

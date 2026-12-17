@@ -127,8 +127,11 @@
     })
     .then(render)
     .catch(function () {
+      // The clinic's phone as the page shows it (from /admin via contacts.js), fallback written here.
+      var tel = document.querySelector('a[href^="tel:"]');
+      var phone = tel ? tel.textContent.replace(/\u00a0/g, ' ').trim() : '+421 951 486 925';
       list.replaceChildren(
-        el('p', 'pricing__empty', 'Cenník sa nepodarilo načítať. Zavolajte nám prosím na +421 951 486 925.'),
+        el('p', 'pricing__empty', 'Cenník sa nepodarilo načítať. Zavolajte nám prosím na ' + phone + '.'),
       );
     });
 })();

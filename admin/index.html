@@ -54,9 +54,23 @@
             aria-selected="false"
             aria-controls="panel-hours"
             data-section="hours"
+            data-short="Hodiny"
+            aria-label="Otváracie hodiny"
             tabindex="-1"
           >
             <i data-lucide="clock"></i><span>Otváracie hodiny</span>
+          </button>
+          <button
+            class="side__tab"
+            id="tab-contacts"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-contacts"
+            data-section="contacts"
+            tabindex="-1"
+          >
+            <i data-lucide="contact"></i><span>Kontakty</span>
           </button>
           <button
             class="side__tab"
@@ -117,6 +131,79 @@
             <section class="hours" aria-labelledby="hours-title">
               <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
               <div id="hours"></div>
+            </section>
+          </div>
+          <div class="content" id="panel-contacts" role="tabpanel" aria-labelledby="tab-contacts" hidden>
+            <p class="content__hint">
+              Kontakty sa zobrazujú v hlavičke, v bloku „Kontakt“ na hlavnej stránke, v pätičke a vo formulári
+              „Dohodnúť termín“ na všetkých stránkach.
+            </p>
+            <section class="mail" aria-labelledby="contacts-phone-title">
+              <h2 class="mail__title" id="contacts-phone-title">Telefón a e-mail</h2>
+              <label class="field"
+                >Telefón
+                <input
+                  type="tel"
+                  data-field="phone"
+                  maxlength="30"
+                  autocomplete="off"
+                  placeholder="+421 xxx xxx xxx"
+                  aria-describedby="contacts-phone-hint"
+                />
+              </label>
+              <p class="mail__hint" id="contacts-phone-hint">
+                Rovnaké číslo sa používa aj pre WhatsApp vo formulári.
+              </p>
+              <label class="field"
+                >E-mail
+                <input
+                  type="email"
+                  data-field="email"
+                  maxlength="120"
+                  autocomplete="off"
+                  placeholder="napr. recepcia@example.sk"
+                />
+              </label>
+            </section>
+            <section class="mail" aria-labelledby="contacts-address-title">
+              <h2 class="mail__title" id="contacts-address-title">Adresa</h2>
+              <label class="field"
+                >Ulica a číslo <input type="text" data-field="street" maxlength="120" autocomplete="off"
+              /></label>
+              <div class="mail__row">
+                <label class="field"
+                  >PSČ
+                  <input type="text" data-field="zip" maxlength="6" inputmode="numeric" autocomplete="off"
+                /></label>
+                <label class="field"
+                  >Obec <input type="text" data-field="city" maxlength="120" autocomplete="off"
+                /></label>
+              </div>
+              <p class="mail__hint">Mapa a tlačidlo „Navigovať“ sa nastavia podľa adresy automaticky.</p>
+            </section>
+            <section class="mail" aria-labelledby="contacts-social-title">
+              <h2 class="mail__title" id="contacts-social-title">Sociálne siete</h2>
+              <label class="field"
+                >Facebook
+                <input
+                  type="url"
+                  data-field="facebook"
+                  maxlength="300"
+                  autocomplete="off"
+                  placeholder="https://www.facebook.com/…"
+                />
+              </label>
+              <label class="field"
+                >Instagram
+                <input
+                  type="url"
+                  data-field="instagram"
+                  maxlength="300"
+                  autocomplete="off"
+                  placeholder="https://www.instagram.com/…"
+                />
+              </label>
+              <p class="mail__hint">Ak odkaz nevyplníte, ikona sa na webe nezobrazí.</p>
             </section>
           </div>
           <div class="content" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" hidden>

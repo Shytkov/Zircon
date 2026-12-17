@@ -35,7 +35,6 @@
             </ul>
           </div>
           <a href="/cennik/">Cennik</a>
-          <a href="#o-nas">O Nas</a>
           <a href="#kontakt">Kontakt</a>
         </nav>
         <div class="header__actions">
@@ -343,7 +342,11 @@
             <ul class="contact__list">
               <li class="contact__item">
                 <span class="contact__icon"><i data-lucide="map-pin" aria-hidden="true"></i></span>
-                <span>Rožňavská 605<br />045 01 Moldava nad Bodvou</span>
+                <span
+                  ><span data-contact="street">Rožňavská 605</span><br /><span data-contact="city"
+                    >045 01 Moldava nad Bodvou</span
+                  ></span
+                >
               </li>
               <li class="contact__item">
                 <span class="contact__icon"><i data-lucide="mail" aria-hidden="true"></i></span>
@@ -400,7 +403,8 @@
             <div class="contact__place">
               <span class="contact__place-pin"><i data-lucide="map-pin" aria-hidden="true"></i></span>
               <span class="contact__place-text"
-                ><strong>Zircon</strong>Rožňavská 605, Moldava nad Bodvou</span
+                ><strong>Zircon</strong
+                ><span data-contact="street-city">Rožňavská 605, Moldava nad Bodvou</span></span
               >
               <a
                 class="contact__place-link"
@@ -431,7 +435,7 @@
         <div class="footer__contact">
           <a href="tel:+421951486925">+421&nbsp;951&nbsp;486&nbsp;925</a>
           <a href="mailto:mail@zirkon.sk">mail@zirkon.sk</a>
-          <span>Rožňavská 605, 045&nbsp;01 Moldava nad Bodvou</span>
+          <span data-contact="address">Rožňavská 605, 045&nbsp;01 Moldava nad Bodvou</span>
         </div>
       </div>
       <div class="container footer__bottom">© 2026 Zircon</div>
@@ -591,5 +595,6 @@
     <script src="nav.js"></script>
     <script src="hours.js" defer></script>
     <script src="reviews.js" defer></script>
+    <script src="contacts.js" defer></script>
   </body>
 </html>
