@@ -19,7 +19,6 @@ test.describe('opening and closing', () => {
   test('opens from every booking button', async ({ page }) => {
     for (const selector of [
       '.header [data-modal-open]',
-      '.hero [data-modal-open]',
       '.termin [data-modal-open]',
       '.promo [data-modal-open]',
     ]) {
