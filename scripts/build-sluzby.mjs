@@ -30,6 +30,7 @@ const attr = (value) =>
     .replace(/&(?![a-z#0-9]+;)/gi, '&amp;')
     .replace(/"/g, '&quot;');
 const SIZES = '(max-width: 900px) 100vw, 45vw';
+const lf = (text) => text.replace(/\r\n/g, '\n');
 
 function image(cls, img, { lazy = false, width = img.width, height = img.height } = {}) {
   return `<img
@@ -195,7 +196,8 @@ export function renderPage(layout, s, all) {
 }
 
 export async function buildAll() {
-  const layout = await readFile(join(content, '_layout.html'), 'utf8');
+  // Git on Windows may check files out with CRLF: work in LF, git converts on commit
+  const layout = lf(await readFile(join(content, '_layout.html'), 'utf8'));
   const all = await Promise.all(
     SERVICES.map(async (slug) => JSON.parse(await readFile(join(content, `${slug}.json`), 'utf8'))),
   );
@@ -203,7 +205,7 @@ export async function buildAll() {
   return Promise.all(
     all.map(async (s) => ({
       file: join(root, 'sluzby', s.slug, 'index.html'),
-      html: await prettier.format(renderPage(layout, s, all), options),
+      html: lf(await prettier.format(renderPage(layout, s, all), { ...options, endOfLine: 'lf' })),
     })),
   );
 }
@@ -213,7 +215,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const stale = [];
   for (const { file, html } of await buildAll()) {
     const current = await readFile(file, 'utf8').catch(() => '');
-    if (current.replace(/\r\n/g, '\n') === html) continue;
+    if (lf(current) === html) continue;
     if (check) stale.push(file);
     else await writeFile(file, html);
   }
