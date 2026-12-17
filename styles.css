@@ -1277,12 +1277,8 @@ a.card--service:hover .card__title {
   background: #fff;
   box-shadow: var(--shadow-soft);
 }
-.contact__phone-label {
-  font-size: var(--fs-body);
-  color: var(--muted);
-}
-.contact__phone {
-  display: block;
+/* Phone: same row as the address and e-mail below, but larger and blue */
+.contact__item .contact__phone {
   font-size: var(--fs-h3);
   font-weight: 700;
   line-height: 1.3;

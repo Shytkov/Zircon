@@ -35,8 +35,11 @@ test.describe('pages', () => {
       'href',
       'mailto:test@example.sk',
     );
-    await expect(contact.locator('.contact__item').first()).toContainText('Hlavná 1');
-    await expect(contact.locator('.contact__item').first()).toContainText('040 01 Košice');
+    const address = contact
+      .locator('.contact__item')
+      .filter({ has: page.locator('[data-contact="street"]') });
+    await expect(address).toContainText('Hlavná 1');
+    await expect(address).toContainText('040 01 Košice');
     await expect(contact.getByRole('link', { name: 'Navigovať' })).toHaveAttribute(
       'href',
       'https://www.google.com/maps/dir/?api=1&destination=Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
