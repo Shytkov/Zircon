@@ -50,6 +50,7 @@ const filled = [
   ['/sluzby/panoramaticky-rontgen/', { facts: 3, steps: 4, prices: 1 }],
   ['/sluzby/dentalna-hygiena/', { facts: 4, steps: 4, prices: 5 }],
   ['/sluzby/zubne-implantaty/', { facts: 4, steps: 4, prices: 5 }],
+  ['/sluzby/zubna-chirurgia/', { facts: 4, steps: 4, prices: 15 }],
 ];
 
 for (const [url, counts] of filled) {
@@ -73,6 +74,16 @@ for (const [url, counts] of filled) {
       expect(alt).not.toBe('');
   });
 }
+
+test('header illustration has the same frame on every service page', async ({ page }) => {
+  const sizes = [];
+  for (const [url] of services) {
+    await page.goto(url);
+    const box = await page.locator('.service__image').boundingBox();
+    sizes.push(`${Math.round(box.width)}x${Math.round(box.height)}`);
+  }
+  expect(new Set(sizes).size, sizes.join(', ')).toBe(1);
+});
 
 test('service page opens the booking popup', async ({ page }) => {
   await page.goto('/sluzby/dentalna-hygiena/');

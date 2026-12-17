@@ -4,12 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "build:sluzby": "node scripts/build-sluzby.mjs",
     "format": "prettier --write .",
     "lint:format": "prettier --check .",
     "lint:html": "html-validate index.html cennik/index.html admin/index.html \"sluzby/**/*.html\"",
     "lint:css": "stylelint \"**/*.css\"",
     "lint:js": "eslint .",
-    "check": "npm run lint:format && npm run lint:html && npm run lint:css && npm run lint:js",
+    "check": "npm run lint:format && node scripts/build-sluzby.mjs --check && npm run lint:html && npm run lint:css && npm run lint:js",
     "test": "playwright test",
     "verify": "npm run check && npm run test"
   },

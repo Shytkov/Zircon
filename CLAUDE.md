@@ -3,6 +3,7 @@
 Статический лендинг клиники в Moldava nad Bodvou (Словакия) на Vercel. Без фреймворков и сборки: HTML + один общий `styles.css` + небольшие JS-файлы.
 
 - `index.html` — главная; `cennik/` — цены; `admin/` — редактор цен, часов работы и адреса для формы.
+- `sluzby/<slug>/index.html` — страницы услуг, **генерируются**: правь `content/sluzby/<slug>.json` (тексты, фото, цены) или общий `content/sluzby/_layout.html`, потом `npm run build:sluzby`. Руками сгенерированный HTML не трогаем.
 - `api/*.js` — функции Vercel (цены, часы работы, вход в админку); `lib/json-store.js` — хранилище JSON-документов (Vercel Blob, локально `data/<имя>.local.json`); `lib/prices.js`, `lib/hours.js` — проверка цен и часов работы.
 - `modal.js` — попап «Dohodnúť termín» (вкладки, проверка формы, маска телефона, отправка).
 - Отправка формы: `api/booking.js` → письмо через Resend (`lib/mailer.js`, проверка — `lib/booking.js`). Адрес получателя задаётся в админке на вкладке «Formulár» (`api/mail-settings.js`, читать и менять можно только с паролем). Переменные Vercel: `RESEND_API_KEY` и `MAIL_FROM` (отправитель с домена, подтверждённого в Resend). Локально без ключа письмо не уходит, а печатается в консоль dev-сервера.

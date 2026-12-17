@@ -816,20 +816,13 @@ a.card--service:hover .card__title {
   flex-wrap: wrap;
   gap: 1.5rem;
 }
+/* the same frame on every service page: the illustration is fitted inside, the text never squeezes it */
 .service__image {
-  flex: 0 0 26rem;
-  width: 26rem;
-  height: auto;
-}
-.service__image--wide {
-  flex: 0 1 44rem;
-  width: 44rem;
-  min-width: 0;
-}
-/* a wide illustration that fills its frame edge to edge: 80 % of the usual size */
-.service__image--wide.service__image--small {
-  flex-basis: 35.2rem;
+  flex: none;
   width: 35.2rem;
+  height: auto;
+  aspect-ratio: 1200 / 883;
+  object-fit: contain;
 }
 
 /* Content blocks under the service hero */
@@ -1375,14 +1368,6 @@ a.card--service:hover .card__title {
     align-items: flex-start;
   }
   .service__image {
-    flex: none;
-    width: 16rem;
-  }
-  .service__image--wide {
-    width: 100%;
-  }
-  .service__image--wide.service__image--small {
-    flex-basis: auto;
     width: 80%;
     align-self: center;
   }

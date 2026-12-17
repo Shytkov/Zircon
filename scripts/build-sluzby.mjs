@@ -1,0 +1,225 @@
+// Builds the service pages sluzby/<slug>/index.html from one layout and the texts of each service.
+//
+//   npm run build:sluzby          → writes the pages
+//   npm run build:sluzby -- --check → only checks that the committed pages match the data (part of npm run check)
+//
+// Layout (header, footer, booking popup): content/sluzby/_layout.html
+// Texts, photos and prices of a service: content/sluzby/<slug>.json (strings may contain HTML such as <strong>, &nbsp;)
+// The order of SERVICES is the order of the "Sluzby" submenu.
+
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import * as prettier from 'prettier';
+
+export const SERVICES = [
+  'panoramaticky-rontgen',
+  'dentalna-hygiena',
+  'zubne-implantaty',
+  'zubna-chirurgia',
+  'bielenie-zubov',
+  'korunky-a-mostiky',
+];
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const content = join(root, 'content', 'sluzby');
+
+const icon = (name) => `<i data-lucide="${name}" aria-hidden="true"></i>`;
+const attr = (value) =>
+  String(value)
+    .replace(/&(?![a-z#0-9]+;)/gi, '&amp;')
+    .replace(/"/g, '&quot;');
+const SIZES = '(max-width: 900px) 100vw, 45vw';
+
+function image(cls, img, { lazy = false, width = img.width, height = img.height } = {}) {
+  return `<img
+    class="${cls}"
+    src="${attr(img.src)}"
+    ${img.srcset ? `srcset="${attr(img.srcset)}" sizes="${SIZES}"` : ''}
+    alt="${attr(img.alt)}"
+    width="${width}"
+    height="${height}"
+    ${lazy ? 'loading="lazy"' : ''}
+  />`;
+}
+
+function hero(s) {
+  return `<section class="section service">
+    <div class="container section__content">
+      <div class="service__body">
+        <div class="service__text">
+          <a class="service__back" href="/sluzby/">${icon('chevron-left')}Naše služby</a>
+          <h1 class="section-title">${s.title}</h1>
+          <span class="service__line"></span>
+          <p class="service__lead">${s.lead}</p>
+          <div class="service__actions">
+            <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
+            <a href="/cennik/" class="btn btn--blue">Cenník</a>
+          </div>
+        </div>
+        ${image('service__image', s.hero)}
+      </div>
+    </div>
+  </section>`;
+}
+
+function about(a) {
+  const four = a.facts.length === 4 ? ' service-facts--four' : '';
+  return `<!-- What it is -->
+  <section class="section service-part">
+    <div class="container section__content">
+      <div class="service-part__split">
+        <div class="service-part__text">
+          <p class="service-part__eyebrow">${icon(a.eyebrow.icon)}${a.eyebrow.text}</p>
+          <h2 class="service-part__title">${a.title}</h2>
+          <p class="service-part__lead">${a.text}</p>
+        </div>
+        ${image('service-part__image', a.image)}
+      </div>
+      <ul class="service-facts${four}">
+        ${a.facts
+          .map(
+            (f) => `<li class="card card--accent service-facts__item">
+              ${icon(f.icon)}
+              <span>${f.text}</span>
+            </li>`,
+          )
+          .join('\n')}
+      </ul>
+    </div>
+  </section>`;
+}
+
+function audience(w) {
+  return `<!-- When it is needed -->
+  <section class="section section--gray service-part">
+    <div class="container section__content">
+      <p class="service-part__eyebrow">${icon('stethoscope')}${w.eyebrow}</p>
+      <h2 class="service-part__title">${w.title}</h2>
+      <ul class="service-grid">
+        ${w.cards
+          .map(
+            (c) => `<li class="card">
+              <h3 class="card__title">${c.title}</h3>
+              <p class="card__text">${c.text}</p>
+            </li>`,
+          )
+          .join('\n')}
+      </ul>
+    </div>
+  </section>`;
+}
+
+const note = (text) => (text ? `<p class="service-note">${icon('info')}${text}</p>` : '');
+
+function steps(st) {
+  return `<!-- How it goes -->
+  <section class="section service-part">
+    <div class="container section__content">
+      <p class="service-part__eyebrow">${icon('list-checks')}Priebeh</p>
+      <h2 class="service-part__title">${st.title}</h2>
+      <ol class="service-steps">
+        ${st.items
+          .map(
+            (it, i) => `<li class="service-steps__item">
+              ${image('service-steps__image', it.image, { lazy: true, width: 800, height: 533 })}
+              <span class="service-steps__num">${i + 1}</span>
+              <h3 class="card__title">${it.title}</h3>
+              <p class="card__text">${it.text}</p>
+            </li>`,
+          )
+          .join('\n')}
+      </ol>${note(st.note)}
+    </div>
+  </section>`;
+}
+
+function price(p) {
+  const two = p.rows.some((r) => r.price2);
+  const head = two
+    ? '<th class="price-table__price">Poistenec</th><th class="price-table__price">Priama platba</th>'
+    : '<th class="price-table__price">Cena</th>';
+  const rows = p.rows
+    .map(
+      (r) => `<tr>
+        <td class="price-table__name">${r.name}</td>
+        <td class="price-table__price">${r.price}</td>
+        ${two ? `<td class="price-table__price">${r.price2 || r.price}</td>` : ''}
+      </tr>`,
+    )
+    .join('\n');
+  return `<!-- Price -->
+  <section class="section section--gray service-part">
+    <div class="container section__content">
+      <p class="service-part__eyebrow">${icon('badge-euro')}Cena</p>
+      <h2 class="service-part__title">Koľko to stojí</h2>
+      <div class="price-table__wrap">
+        <table class="price-table${two ? ' price-table--two' : ''}">
+          <thead>
+            <tr>
+              <th class="price-table__name">Výkon</th>
+              ${head}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+          </tbody>
+        </table>
+      </div>${note(p.note)}
+      <div class="service__actions">
+        <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
+        <a href="/cennik/" class="btn btn--blue">Celý cenník</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+/** The whole page of one service; pages without "about" are placeholders with the header block only. */
+export function renderPage(layout, s, all) {
+  const parts = [hero(s)];
+  if (s.about) parts.push(about(s.about), audience(s.audience), steps(s.steps), price(s.price));
+  const menu = all
+    .map(
+      (o) =>
+        `<li><a href="/sluzby/${o.slug}/"${o.slug === s.slug ? ' aria-current="page"' : ''}>${o.title}</a></li>`,
+    )
+    .join('\n');
+  const description = `${s.title} v zubnej klinike Zircon v Moldave nad Bodvou. ${s.lead}.`;
+  const generated = `<!-- Generated from content/sluzby/${s.slug}.json by npm run build:sluzby – do not edit by hand -->`;
+  return layout
+    .replace('<!doctype html>', `<!doctype html>\n${generated}`)
+    .replace('{{title}}', s.title)
+    .replace('{{description}}', attr(description))
+    .replace('{{menu}}', menu)
+    .replace('{{main}}', `<main>\n${parts.join('\n\n')}\n</main>`);
+}
+
+export async function buildAll() {
+  const layout = await readFile(join(content, '_layout.html'), 'utf8');
+  const all = await Promise.all(
+    SERVICES.map(async (slug) => JSON.parse(await readFile(join(content, `${slug}.json`), 'utf8'))),
+  );
+  const options = { ...(await prettier.resolveConfig(join(root, 'index.html'))), parser: 'html' };
+  return Promise.all(
+    all.map(async (s) => ({
+      file: join(root, 'sluzby', s.slug, 'index.html'),
+      html: await prettier.format(renderPage(layout, s, all), options),
+    })),
+  );
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const check = process.argv.includes('--check');
+  const stale = [];
+  for (const { file, html } of await buildAll()) {
+    const current = await readFile(file, 'utf8').catch(() => '');
+    if (current.replace(/\r\n/g, '\n') === html) continue;
+    if (check) stale.push(file);
+    else await writeFile(file, html);
+  }
+  if (stale.length) {
+    console.error(`Out of date, run npm run build:sluzby:\n  ${stale.join('\n  ')}`);
+    process.exit(1);
+  }
+  console.log(check ? 'Service pages match content/sluzby.' : 'Service pages built.');
+}

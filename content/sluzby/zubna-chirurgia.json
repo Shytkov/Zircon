@@ -1,0 +1,170 @@
+{
+  "slug": "zubna-chirurgia",
+  "title": "Zubná chirurgia",
+  "lead": "Šetrne a pokojne aj pri náročnejších zákrokoch",
+  "hero": {
+    "src": "/assets/illustrations/chirurgia-hero-800.webp",
+    "srcset": "/assets/illustrations/chirurgia-hero-800.webp 800w, /assets/illustrations/chirurgia-hero-1200.webp 1200w",
+    "alt": "Ilustrácia: zubár veľkou striekačkou znecitlivuje ďasno pri zube",
+    "width": 1200,
+    "height": 883
+  },
+  "about": {
+    "eyebrow": {
+      "icon": "sparkles",
+      "text": "O ošetrení"
+    },
+    "title": "Keď je zákrok nevyhnutný",
+    "text": "Zubná chirurgia pomáha tam, kde sa zub už nedá zachrániť alebo treba upraviť ďasno či uzdičku. Vytrhnutie zuba, ošetrenie zuba múdrosti aj drobné zákroky na ďasnách robíme priamo v našej ambulancii – v lokálnej anestézii a šetrne k okolitým tkanivám.",
+    "image": {
+      "src": "/assets/photos/chirurgia-rozhovor-800.webp",
+      "srcset": "/assets/photos/chirurgia-rozhovor-800.webp 800w, /assets/photos/chirurgia-rozhovor-1200.webp 1200w",
+      "alt": "Zubný chirurg ukazuje pacientovi model chrupu",
+      "width": 1200,
+      "height": 800
+    },
+    "facts": [
+      {
+        "icon": "syringe",
+        "text": "<strong>V lokálnej anestézii</strong> – zákrok necítite"
+      },
+      {
+        "icon": "scan-line",
+        "text": "<strong>Röntgen vopred</strong> – vieme, čo nás čaká"
+      },
+      {
+        "icon": "map-pin",
+        "text": "<strong>Priamo u nás</strong> – netreba chodiť na iné pracovisko"
+      },
+      {
+        "icon": "clipboard-list",
+        "text": "<strong>Pokyny domov</strong> – poradíme, ako sa o ranu starať"
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Kedy ju odporúčame",
+    "title": "S čím vám pomôžeme",
+    "cards": [
+      {
+        "title": "Zničený zub",
+        "text": "Zub, ktorý sa už nedá zachrániť výplňou ani korunkou."
+      },
+      {
+        "title": "Zub múdrosti",
+        "text": "Bolesť alebo zápal pri prerezávaní zuba múdrosti."
+      },
+      {
+        "title": "Uzdička a ďasno",
+        "text": "Krátka uzdička alebo prerastené ďasno, ktoré prekáža."
+      },
+      {
+        "title": "Príprava na implantát",
+        "text": "Doplnenie kosti po vytrhnutí zuba alebo sinuslift."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Ako zákrok prebieha",
+    "items": [
+      {
+        "title": "Vyšetrenie",
+        "text": "Prezrieme zub, urobíme röntgen a vysvetlíme, aký zákrok navrhujeme.",
+        "image": {
+          "src": "/assets/photos/chirurgia-vysetrenie-800.webp",
+          "alt": "Lekárka ukazuje na röntgenovej snímke v počítači"
+        }
+      },
+      {
+        "title": "Anestézia",
+        "text": "Miesto zákroku dôkladne znecitlivíme, aby ste nič necítili.",
+        "image": {
+          "src": "/assets/photos/chirurgia-anestezia-800.webp",
+          "alt": "Ruka v rukavici drží striekačku s anestetikom pod zubnou lampou"
+        }
+      },
+      {
+        "title": "Zákrok",
+        "text": "Zub alebo tkanivo šetrne ošetríme a ranu podľa potreby zašijeme.",
+        "image": {
+          "src": "/assets/photos/chirurgia-zakrok-800.webp",
+          "alt": "Zubárka drží kliešte na extrakciu zuba"
+        }
+      },
+      {
+        "title": "Hojenie a kontrola",
+        "text": "Poradíme, ako sa o ranu starať, a na kontrole odstránime stehy.",
+        "image": {
+          "src": "/assets/photos/chirurgia-kontrola-800.webp",
+          "alt": "Usmievavá pacientka si v zrkadle prezerá zuby po ošetrení"
+        }
+      }
+    ],
+    "note": "Ak užívate lieky na riedenie krvi alebo máte cukrovku, povedzte nám to pred zákrokom."
+  },
+  "price": {
+    "rows": [
+      {
+        "name": "Extrakcia mliečneho zuba",
+        "price": "20 €"
+      },
+      {
+        "name": "Extrakcia trvalého zuba",
+        "price": "70 €"
+      },
+      {
+        "name": "Extrakcia viac-koreňového zuba",
+        "price": "80 €"
+      },
+      {
+        "name": "Komplikovaná extrakcia",
+        "price": "120 €"
+      },
+      {
+        "name": "Kontrola + odstránenie stehov",
+        "price": "10 €"
+      },
+      {
+        "name": "Ošetrenie prerezávania zuba múdrosti",
+        "price": "30 €"
+      },
+      {
+        "name": "Frenulektómia",
+        "price": "40 €"
+      },
+      {
+        "name": "Gingivektómia",
+        "price": "10 €"
+      },
+      {
+        "name": "Sinuslift otvorený",
+        "price": "500 €"
+      },
+      {
+        "name": "Sinuslift zatvorený",
+        "price": "350 €"
+      },
+      {
+        "name": "Zavedenie implantátu",
+        "price": "od 500 €"
+      },
+      {
+        "name": "Korunka na implantáte",
+        "price": "380 €"
+      },
+      {
+        "name": "Poextrakčná augmentácia",
+        "price": "70 €"
+      },
+      {
+        "name": "Sutúra extrakčnej rany",
+        "price": "40–55 €"
+      },
+      {
+        "name": "Odstránenie gingívy elektrokauterom",
+        "price": "10 €"
+      }
+    ],
+    "note": "Výsledná cena závisí od náročnosti zákroku – presnú sumu vám povieme po vyšetrení."
+  }
+}

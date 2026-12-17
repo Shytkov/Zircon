@@ -1,0 +1,110 @@
+{
+  "slug": "panoramaticky-rontgen",
+  "title": "Panoramatický röntgen",
+  "lead": "Hĺbkový pohľad na celý chrup vďaka technológiám novej generácie",
+  "hero": {
+    "src": "/assets/illustrations/xray-hero-800.jpg",
+    "srcset": "/assets/illustrations/xray-hero-800.jpg 800w, /assets/illustrations/xray-hero-1200.jpg 1200w",
+    "alt": "Ilustrácia: pacient v prístroji na panoramatický röntgen a lekár pri ovládacom paneli",
+    "width": 1200,
+    "height": 800
+  },
+  "about": {
+    "eyebrow": {
+      "icon": "scan-line",
+      "text": "O vyšetrení"
+    },
+    "title": "Celý chrup na jednej snímke",
+    "text": "Panoramatický röntgen (OPG) zachytí na jednej snímke oba zubné oblúky, čeľustné kosti, čeľustné kĺby aj prinosové dutiny. Lekár na ňom uvidí aj to, čo pri bežnej prehliadke nie je vidieť – skrytý kaz, zápal pod koreňom zuba alebo zub, ktorý sa ešte neprerezal.",
+    "image": {
+      "src": "/assets/photos/rtg-pacient-800.webp",
+      "srcset": "/assets/photos/rtg-pacient-800.webp 800w, /assets/photos/rtg-pacient-1600.webp 1600w",
+      "alt": "Pacient počas panoramatického röntgenu v prístroji",
+      "width": 1600,
+      "height": 1067
+    },
+    "facts": [
+      {
+        "icon": "timer",
+        "text": "<strong>Pár sekúnd</strong> trvá samotné snímanie"
+      },
+      {
+        "icon": "shield-check",
+        "text": "<strong>Nízka dávka</strong> žiarenia vďaka digitálnej technike"
+      },
+      {
+        "icon": "hand-heart",
+        "text": "<strong>Bez bolesti</strong> a bez akejkoľvek prípravy"
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Kedy ho odporúčame",
+    "title": "Keď potrebujeme vidieť viac",
+    "cards": [
+      {
+        "title": "Vstupné vyšetrenie",
+        "text": "Prvý pohľad na stav celého chrupu pred plánovaním liečby."
+      },
+      {
+        "title": "Zuby múdrosti",
+        "text": "Poloha a smer rastu zubov, ktoré ešte nie sú prerezané."
+      },
+      {
+        "title": "Implantáty a chirurgia",
+        "text": "Množstvo kosti a priebeh nervov pred zákrokom."
+      },
+      {
+        "title": "Bolesť bez zjavnej príčiny",
+        "text": "Zápaly, cysty a skryté kazy, ktoré nie sú vidieť voľným okom."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Ako vyšetrenie prebieha",
+    "items": [
+      {
+        "title": "Príprava",
+        "text": "Odložíte si okuliare, náušnice, retiazku a iné kovové predmety.",
+        "image": {
+          "src": "/assets/photos/rtg-priprava-800.webp",
+          "alt": "Pacient s ochrannou zásterou pred prístrojom"
+        }
+      },
+      {
+        "title": "Nastavenie",
+        "text": "Postavíte sa do prístroja a zľahka zahryznete do plastového držiaka.",
+        "image": {
+          "src": "/assets/photos/rtg-nastavenie-800.webp",
+          "alt": "Asistent nastavuje pacienta v prístroji"
+        }
+      },
+      {
+        "title": "Snímanie",
+        "text": "Rameno prístroja prejde okolo hlavy. Stačí chvíľu stáť bez pohnutia.",
+        "image": {
+          "src": "/assets/photos/rtg-snimanie-800.webp",
+          "alt": "Pacient v prístroji počas snímania"
+        }
+      },
+      {
+        "title": "Výsledok",
+        "text": "Snímka je hneď v počítači a lekár ju s vami prejde.",
+        "image": {
+          "src": "/assets/photos/rtg-vysledok-800.webp",
+          "alt": "Lekárka ukazuje pacientke panoramatickú snímku"
+        }
+      }
+    ],
+    "note": "Ak ste tehotná alebo môžete byť, povedzte nám to pred vyšetrením."
+  },
+  "price": {
+    "rows": [
+      {
+        "name": "Panoramatický RTG snímok",
+        "price": "20 €",
+        "price2": "35 €"
+      }
+    ]
+  }
+}

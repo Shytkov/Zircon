@@ -1,0 +1,134 @@
+{
+  "slug": "dentalna-hygiena",
+  "title": "Dentálna hygiena",
+  "lead": "Zdravý úsmev začína pri dôkladnom čistení",
+  "hero": {
+    "src": "/assets/illustrations/hygiena-hero-800.webp",
+    "srcset": "/assets/illustrations/hygiena-hero-800.webp 800w, /assets/illustrations/hygiena-hero-1200.webp 1200w",
+    "alt": "Ilustrácia: dvaja zubári čistia veľký zub vodou a kefkou",
+    "width": 1200,
+    "height": 1000
+  },
+  "about": {
+    "eyebrow": {
+      "icon": "sparkles",
+      "text": "O ošetrení"
+    },
+    "title": "Čistota aj tam, kam kefka nedosiahne",
+    "text": "Profesionálna dentálna hygiena odstráni zubný kameň a povlak z miest, ktoré pri bežnom čistení doma vynechávame – medzi zubami, pri ďasnách a na zadných stranách zubov. Predchádza zápalu ďasien, paradentóze aj zubnému kazu a zuby sú po nej hladké a čisté.",
+    "image": {
+      "src": "/assets/photos/hygiena-osetrenie-800.webp",
+      "srcset": "/assets/photos/hygiena-osetrenie-800.webp 800w, /assets/photos/hygiena-osetrenie-1200.webp 1200w",
+      "alt": "Dentálna hygienička čistí pacientke zuby v zubnom kresle",
+      "width": 1200,
+      "height": 800
+    },
+    "facts": [
+      {
+        "icon": "timer",
+        "text": "<strong>30 minút</strong> trvá ošetrenie"
+      },
+      {
+        "icon": "calendar-check",
+        "text": "<strong>Raz za pol roka</strong> odporúčame prísť"
+      },
+      {
+        "icon": "waves",
+        "text": "<strong>Ultrazvuk a pieskovanie</strong> šetrne a dôkladne"
+      },
+      {
+        "icon": "hand-heart",
+        "text": "<strong>Bez bolesti</strong> – citlivé miesta vieme znecitlivieť"
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Kedy ju odporúčame",
+    "title": "Pre koho je určená",
+    "cards": [
+      {
+        "title": "Pravidelná prevencia",
+        "text": "Pre každého dospelého dvakrát do roka, aj keď nič nebolí."
+      },
+      {
+        "title": "Krvácajúce ďasná",
+        "text": "Krvácanie pri čistení býva prvým znakom zápalu ďasien."
+      },
+      {
+        "title": "Kameň a pigmenty",
+        "text": "Usadeniny a sfarbenie od kávy, čaju, vína či fajčenia."
+      },
+      {
+        "title": "Pred ďalšou liečbou",
+        "text": "Čisté zuby sú základ pred bielením, plombou či implantátom."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Ako ošetrenie prebieha",
+    "items": [
+      {
+        "title": "Kontrola",
+        "text": "Prezrieme zuby a ďasná a ukážeme vám, kde sa usádza povlak a kameň.",
+        "image": {
+          "src": "/assets/photos/hygiena-kontrola-800.webp",
+          "alt": "Zubárka prezerá pacientke zuby zrkadielkom"
+        }
+      },
+      {
+        "title": "Zubný kameň",
+        "text": "Ultrazvukom šetrne odstránime kameň nad ďasnom aj tesne pod ním.",
+        "image": {
+          "src": "/assets/photos/hygiena-kamen-800.webp",
+          "alt": "Odstraňovanie zubného kameňa ultrazvukovým nástrojom"
+        }
+      },
+      {
+        "title": "Pieskovanie",
+        "text": "Jemný prášok s vodou odstráni povlak a pigmenty, potom zuby vyleštíme.",
+        "image": {
+          "src": "/assets/photos/hygiena-lestenie-800.webp",
+          "alt": "Čistenie zubov prúdom prášku a vody"
+        }
+      },
+      {
+        "title": "Domáca starostlivosť",
+        "text": "Poradíme, ako čistiť zuby, a odporučíme kefku a medzizubné pomôcky.",
+        "image": {
+          "src": "/assets/photos/hygiena-starostlivost-800.webp",
+          "alt": "Zubárka ukazuje pacientke čistenie zubov na modeli chrupu"
+        }
+      }
+    ],
+    "note": "Ak užívate lieky na riedenie krvi, povedzte nám to pred ošetrením."
+  },
+  "price": {
+    "rows": [
+      {
+        "name": "Dentálna hygiena",
+        "price": "50 €",
+        "price2": "50 €"
+      },
+      {
+        "name": "Odstránenie zubného kameňa (1 čeľusť)",
+        "price": "25 €",
+        "price2": "25 €"
+      },
+      {
+        "name": "Odstránenie zubného kameňa (1 sextant)",
+        "price": "5 €",
+        "price2": "5 €"
+      },
+      {
+        "name": "Pieskovanie",
+        "price": "10 €",
+        "price2": "15 €"
+      },
+      {
+        "name": "Hlboká kyretáž (1 zub)",
+        "price": "10 €",
+        "price2": "10 €"
+      }
+    ]
+  }
+}

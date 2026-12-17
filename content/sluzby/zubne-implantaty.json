@@ -1,0 +1,130 @@
+{
+  "slug": "zubne-implantaty",
+  "title": "Zubné implantáty",
+  "lead": "Overená technológia pre stabilný a dlhodobý výsledok",
+  "hero": {
+    "src": "/assets/illustrations/implantaty-hero-800.webp",
+    "srcset": "/assets/illustrations/implantaty-hero-800.webp 800w, /assets/illustrations/implantaty-hero-1200.webp 1200w",
+    "alt": "Ilustrácia: implantát v čeľusti, na ktorý sa nasadí nadstavec a korunka",
+    "width": 1200,
+    "height": 883
+  },
+  "about": {
+    "eyebrow": {
+      "icon": "sparkles",
+      "text": "O ošetrení"
+    },
+    "title": "Nový zub s&nbsp;pevným koreňom",
+    "text": "Zubný implantát je malá titánová skrutka, ktorá v kosti nahradí koreň chýbajúceho zuba. Po zahojení na ňu upevníme korunku, ktorá vyzerá aj slúži ako prirodzený zub. Susedné zuby pritom netreba brúsiť ako pri mostíku.",
+    "image": {
+      "src": "/assets/photos/implantaty-konzultacia-800.webp",
+      "srcset": "/assets/photos/implantaty-konzultacia-800.webp 800w, /assets/photos/implantaty-konzultacia-1200.webp 1200w",
+      "alt": "Zubár ukazuje pacientke na modeli zubov, ako vyzerá náhrada",
+      "width": 1200,
+      "height": 800
+    },
+    "facts": [
+      {
+        "icon": "syringe",
+        "text": "<strong>V lokálnej anestézii</strong> – zákrok necítite"
+      },
+      {
+        "icon": "smile",
+        "text": "<strong>Korunka na mieru</strong> farbou aj tvarom ako vaše zuby"
+      },
+      {
+        "icon": "shield-check",
+        "text": "<strong>Bez brúsenia</strong> – susedné zuby zostanú nedotknuté"
+      },
+      {
+        "icon": "scan-line",
+        "text": "<strong>Plán vopred</strong> – podľa röntgenu viete, čo vás čaká"
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Kedy ho odporúčame",
+    "title": "Pre koho je určený",
+    "cards": [
+      {
+        "title": "Jeden chýbajúci zub",
+        "text": "Náhrada, pri ktorej netreba brúsiť zdravé susedné zuby."
+      },
+      {
+        "title": "Viac chýbajúcich zubov",
+        "text": "Implantáty môžu niesť mostík namiesto snímateľnej náhrady."
+      },
+      {
+        "title": "Po vytrhnutí zuba",
+        "text": "Medzeru je lepšie vyriešiť skôr, kým kosť v mieste zuba neubudne."
+      },
+      {
+        "title": "Málo kosti",
+        "text": "Chýbajúcu kosť vieme doplniť augmentáciou alebo sinusliftom."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Ako liečba prebieha",
+    "items": [
+      {
+        "title": "Konzultácia",
+        "text": "Prezrieme chrup, urobíme röntgen a navrhneme plán liečby aj s cenou.",
+        "image": {
+          "src": "/assets/photos/rtg-vysledok-800.webp",
+          "alt": "Lekárka ukazuje pacientke panoramatickú snímku"
+        }
+      },
+      {
+        "title": "Zavedenie implantátu",
+        "text": "V lokálnej anestézii vložíme implantát do kosti a ranu zašijeme.",
+        "image": {
+          "src": "/assets/photos/implantaty-zakrok-800.webp",
+          "alt": "Zubár v rúšku ošetruje pacienta v zubnom kresle pod lampou"
+        }
+      },
+      {
+        "title": "Hojenie",
+        "text": "Implantát sa niekoľko mesiacov spája s kosťou, medzitým chodíte na kontroly.",
+        "image": {
+          "src": "/assets/photos/implantaty-kontrola-800.webp",
+          "alt": "Zubárka pri kontrole s usmievajúcou sa pacientkou"
+        }
+      },
+      {
+        "title": "Korunka",
+        "text": "Na implantát upevníme korunku vyrobenú na mieru podľa vašich zubov.",
+        "image": {
+          "src": "/assets/photos/implantaty-korunka-800.webp",
+          "alt": "Model chrupu s implantátom a korunkou medzi vlastnými zubami"
+        }
+      }
+    ],
+    "note": "Ak fajčíte, máte cukrovku alebo užívate lieky na riedenie krvi, povedzte nám to na konzultácii."
+  },
+  "price": {
+    "rows": [
+      {
+        "name": "Zavedenie implantátu",
+        "price": "od 500 €"
+      },
+      {
+        "name": "Korunka na implantáte",
+        "price": "380 €"
+      },
+      {
+        "name": "Sinuslift otvorený",
+        "price": "500 €"
+      },
+      {
+        "name": "Sinuslift zatvorený",
+        "price": "350 €"
+      },
+      {
+        "name": "Poextrakčná augmentácia",
+        "price": "70 €"
+      }
+    ],
+    "note": "Uvádzame možné úkony pri implantácii. Výsledná cena veľmi závisí od konkrétnej situácie – presnú sumu vám povieme po konzultácii."
+  }
+}
