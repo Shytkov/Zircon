@@ -42,11 +42,19 @@ test.describe('pages', () => {
     await expect(address).toContainText('040 01 Košice');
     await expect(contact.getByRole('link', { name: 'Navigovať' })).toHaveAttribute(
       'href',
-      'https://www.google.com/maps/dir/?api=1&destination=Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
+      'https://www.google.com/maps/dir/?api=1&destination=Zubna+ambulanci%C3%A1+ZIRCON,+Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
     );
-    await expect(contact.locator('iframe')).toHaveAttribute('src', /q=Hlavn%C3%A1\+1,\+040\+01\+Ko%C5%A1ice/);
-    await expect(contact.locator('iframe')).toHaveAttribute('title', 'Mapa – Hlavná 1, 040 01 Košice');
+    // The map stays on the clinic's Google listing, only its title follows the address
+    await expect(contact.locator('iframe')).toHaveAttribute('src', /cid=5264130212068405727/);
+    await expect(contact.locator('iframe')).toHaveAttribute(
+      'title',
+      'Mapa – Zircon, Hlavná 1, 040 01 Košice',
+    );
     await expect(contact.locator('.contact__place')).toContainText('Hlavná 1, Košice');
+    await expect(contact.getByRole('link', { name: 'Otvoriť v Mapách Google' })).toHaveAttribute(
+      'href',
+      'https://www.google.com/maps?cid=5264130212068405727',
+    );
     // Empty Facebook hides its icon, Instagram points at the new link
     await expect(contact.getByRole('link', { name: 'Facebook' })).toBeHidden();
     await expect(contact.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
@@ -76,11 +84,14 @@ test.describe('pages', () => {
     );
   });
 
-  test('without both social links the row is hidden', async ({ page }) => {
+  test('without both social links the row keeps only Google Maps', async ({ page }) => {
     await mockContacts(page, { ...CONTACTS, instagram: '' });
     await page.goto('/');
     await expect(page.locator('.header__phone')).toHaveText('+421 912 345 678');
-    await expect(page.locator('.contact__social').locator('xpath=ancestor::li')).toBeHidden();
+    const social = page.locator('.contact__social');
+    await expect(social.getByRole('link', { name: 'Instagram' })).toBeHidden();
+    await expect(social.getByRole('link', { name: 'Google Mapy' })).toBeVisible();
+    await expect(social.locator('xpath=ancestor::li')).toBeVisible();
   });
 
   for (const path of ['/cennik/', '/sluzby/', '/sluzby/zubna-chirurgia/']) {
@@ -100,7 +111,7 @@ test.describe('pages', () => {
     await page.goto('/');
     await failed;
     await expect(page.locator('.header__phone')).toHaveText('+421 951 486 925');
-    await expect(page.locator('.footer__contact')).toContainText('Rožňavská 605');
+    await expect(page.locator('.footer__contact')).toContainText('Rožňavská 605/15');
     await expect(page.locator('#kontakt').getByRole('link', { name: 'Facebook' })).toBeVisible();
   });
 

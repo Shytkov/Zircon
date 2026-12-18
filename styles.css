@@ -1423,8 +1423,8 @@ a.card--service:hover .card__more svg {
   align-self: flex-start;
   padding: 0.45rem 1rem;
   border-radius: 999px;
-  background: var(--blue-50);
-  color: var(--blue);
+  background: var(--blue);
+  color: #fff;
   font-size: var(--fs-body);
   font-weight: 600;
 }
@@ -1439,8 +1439,7 @@ a.card--service:hover .card__more svg {
   background: currentColor;
 }
 .contact__today.is-closed {
-  background: var(--pink-50);
-  color: var(--pink-line);
+  background: var(--pink-line);
 }
 .contact__actions {
   display: flex;
@@ -1518,7 +1517,8 @@ a.card--service:hover .card__more svg {
   font-weight: 700;
 }
 
-/* Google map tinted blue; Google's place card at the top is cropped, its logo and terms stay */
+/* Google map of the clinic's listing, tinted blue; Google's place card at the top is cropped
+   (on narrow maps Google drops it anyway), our own .contact__place card shows the name instead */
 .contact__map {
   position: relative;
   min-height: 40rem;

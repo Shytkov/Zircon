@@ -6,6 +6,8 @@
 (function () {
   var NBSP = '\u00a0';
   var PHONE_TEXT = /^\+?[\d\s\u00a0]{9,}$/;
+  // The clinic's name exactly as its Google Maps listing spells it (used to route to the listing).
+  var MAPS_NAME = 'Zubna ambulanci\u00e1 ZIRCON';
 
   function all(selector) {
     return Array.prototype.slice.call(document.querySelectorAll(selector));
@@ -26,7 +28,10 @@
     var phoneText = c.phone.replace(/ /g, NBSP);
     var cityLine = c.zip + ' ' + c.city;
     var address = c.street + ', ' + cityLine;
-    var query = encodeURIComponent(address).replace(/%20/g, '+').replace(/%2C/g, ',');
+    var query = encodeURIComponent(MAPS_NAME + ', ' + address)
+      .replace(/%20/g, '+')
+      .replace(/%2C/g, ',')
+      .replace(/%2F/g, '/');
 
     all('a[href^="tel:"]').forEach(function (a) {
       a.href = 'tel:+' + digits;
@@ -52,18 +57,13 @@
       if (text) el.textContent = text;
     });
 
+    // The map itself shows the clinic's Google listing (by its id in the HTML), so only the route
+    // follows the address: listing name + address, which Google resolves to the listing.
     all('a[href*="google.com/maps/dir/"]').forEach(function (a) {
       a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + query;
     });
-    all('a[href*="google.com/maps/search/"]').forEach(function (a) {
-      a.href = 'https://www.google.com/maps/search/?api=1&query=' + query;
-    });
     all('iframe[src*="maps.google.com/maps"]').forEach(function (frame) {
-      var zoom = /[?&]z=(\d+)/.exec(frame.src);
-      var src =
-        'https://maps.google.com/maps?q=' + query + '&hl=sk&z=' + (zoom ? zoom[1] : '15') + '&output=embed';
-      if (frame.src !== src) frame.src = src;
-      frame.title = 'Mapa – ' + address;
+      frame.title = 'Mapa – Zircon, ' + address;
     });
 
     // An empty link hides its icon; with both empty the whole "social" row goes.

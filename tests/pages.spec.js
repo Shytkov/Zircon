@@ -26,8 +26,8 @@ test('home page', async ({ page, baseURL }) => {
   await expect(page.locator('.hero__title')).toBeVisible();
   // Lucide icons were rendered (the <i> placeholders became <svg>)
   await expect(page.locator('.promo__icon')).toHaveJSProperty('tagName', 'svg');
-  // Live map points at the clinic's address
-  await expect(page.locator('.contact__map iframe')).toHaveAttribute('src', /Ro%C5%BE%C5%88avsk%C3%A1\+605/);
+  // Live map shows the clinic's Google Maps listing
+  await expect(page.locator('.contact__map iframe')).toHaveAttribute('src', /cid=5264130212068405727/);
   await page.waitForLoadState('networkidle');
   expect(errors).toEqual([]);
 });
@@ -41,19 +41,23 @@ test('contact block links', async ({ page }) => {
   );
   await expect(contact.getByRole('link', { name: 'Navigovať' })).toHaveAttribute(
     'href',
-    /google\.com\/maps\/dir\/.*Ro%C5%BE%C5%88avsk%C3%A1\+605/,
+    'https://www.google.com/maps/dir/?api=1&destination=Zubna+ambulanci%C3%A1+ZIRCON,+Ro%C5%BE%C5%88avsk%C3%A1+605/15,+045+01+Moldava+nad+Bodvou',
   );
   await expect(contact.getByRole('link', { name: 'Otvoriť v Mapách Google' })).toHaveAttribute(
     'href',
-    /google\.com\/maps\/search\//,
+    'https://www.google.com/maps?cid=5264130212068405727',
   );
-  await expect(contact.getByRole('link', { name: 'mail@zirkon.sk' })).toHaveAttribute(
+  await expect(contact.getByRole('link', { name: 'dentalcliniczirkon@gmail.com' })).toHaveAttribute(
     'href',
-    'mailto:mail@zirkon.sk',
+    'mailto:dentalcliniczirkon@gmail.com',
   );
   await expect(contact.getByRole('link', { name: 'Facebook' })).toHaveAttribute(
     'href',
     /facebook\.com\/zubna\.ambulancia\.zircon/,
+  );
+  await expect(contact.getByRole('link', { name: 'Google Mapy' })).toHaveAttribute(
+    'href',
+    'https://www.google.com/maps?cid=5264130212068405727',
   );
   await expect(contact.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
     'href',
@@ -144,8 +148,8 @@ test.describe('header and footer on every page', () => {
       await footer.scrollIntoViewIfNeeded();
       await expect(footer.getByRole('link', { name: 'Cenník' })).toHaveAttribute('href', '/cennik/');
       await expect(footer.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+421951486925');
-      await expect(footer.locator('a[href^="mailto:"]')).toHaveText('mail@zirkon.sk');
-      await expect(footer).toContainText('Rožňavská 605');
+      await expect(footer.locator('a[href^="mailto:"]')).toHaveText('dentalcliniczirkon@gmail.com');
+      await expect(footer).toContainText('Rožňavská 605/15');
     });
   }
 });
