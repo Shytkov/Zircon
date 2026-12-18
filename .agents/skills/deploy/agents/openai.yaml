@@ -1,0 +1,6 @@
+interface:
+  display_name: 'Deploy Zircon'
+  short_description: 'Проверить и опубликовать Zircon на Vercel'
+  default_prompt: '$deploy'
+policy:
+  allow_implicit_invocation: false

@@ -11,3 +11,6 @@ test-results
 playwright-report
 ui-kit
 content
+AGENTS.md
+CLAUDE.md
+.agents
