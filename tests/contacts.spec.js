@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { formatPhone, normalizeContacts } from '../lib/contacts.js';
+import { formatPhone, normalizeContacts, normalizeContactsWithMaps } from '../lib/contacts.js';
+import { isMapsLink, parseMapsUrl, resolveMapsLink } from '../lib/maps.js';
 
 // The clinic's contacts: edited in the admin ("Kontakty"), served by /api/contacts and put into
 // every page by contacts.js. Pages and saving are intercepted in the browser, so tests never
@@ -13,6 +14,9 @@ const CONTACTS = {
   city: 'Košice',
   facebook: '',
   instagram: 'https://www.instagram.com/test/',
+  maps: 'https://maps.app.goo.gl/test',
+  mapsCid: '123456789',
+  mapsName: 'Test Klinika',
 };
 
 const mockContacts = (page, data = CONTACTS) =>
@@ -42,19 +46,21 @@ test.describe('pages', () => {
     await expect(address).toContainText('040 01 Košice');
     await expect(contact.getByRole('link', { name: 'Navigovať' })).toHaveAttribute(
       'href',
-      'https://www.google.com/maps/dir/?api=1&destination=Zubna+ambulanci%C3%A1+ZIRCON,+Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
+      'https://www.google.com/maps/dir/?api=1&destination=Test+Klinika,+Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
     );
-    // The map stays on the clinic's Google listing, only its title follows the address
-    await expect(contact.locator('iframe')).toHaveAttribute('src', /cid=5264130212068405727/);
+    // The map shows the Google Maps listing from the admin
+    await expect(contact.locator('iframe')).toHaveAttribute('src', /cid=123456789&hl=sk&z=15/);
     await expect(contact.locator('iframe')).toHaveAttribute(
       'title',
       'Mapa – Zircon, Hlavná 1, 040 01 Košice',
     );
     await expect(contact.locator('.contact__place')).toContainText('Hlavná 1, Košice');
-    await expect(contact.getByRole('link', { name: 'Otvoriť v Mapách Google' })).toHaveAttribute(
-      'href',
-      'https://www.google.com/maps?cid=5264130212068405727',
-    );
+    for (const name of ['Otvoriť v Mapách Google', 'Google Mapy']) {
+      await expect(contact.getByRole('link', { name })).toHaveAttribute(
+        'href',
+        'https://www.google.com/maps?cid=123456789',
+      );
+    }
     // Empty Facebook hides its icon, Instagram points at the new link
     await expect(contact.getByRole('link', { name: 'Facebook' })).toBeHidden();
     await expect(contact.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
@@ -92,6 +98,38 @@ test.describe('pages', () => {
     await expect(social.getByRole('link', { name: 'Instagram' })).toBeHidden();
     await expect(social.getByRole('link', { name: 'Google Mapy' })).toBeVisible();
     await expect(social.locator('xpath=ancestor::li')).toBeVisible();
+  });
+
+  test('without a Google Maps link the map follows the address and the icon hides', async ({ page }) => {
+    await mockContacts(page, { ...CONTACTS, maps: '', mapsCid: '', mapsName: '' });
+    await page.goto('/');
+    const contact = page.locator('#kontakt');
+    await expect(contact.locator('iframe')).toHaveAttribute(
+      'src',
+      'https://maps.google.com/maps?q=Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice&hl=sk&z=15&output=embed',
+    );
+    await expect(contact.getByRole('link', { name: 'Navigovať' })).toHaveAttribute(
+      'href',
+      'https://www.google.com/maps/dir/?api=1&destination=Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
+    );
+    await expect(contact.getByRole('link', { name: 'Otvoriť v Mapách Google' })).toHaveAttribute(
+      'href',
+      'https://www.google.com/maps/search/?api=1&query=Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
+    );
+    await expect(contact.getByRole('link', { name: 'Google Mapy' })).toBeHidden();
+  });
+
+  test('contacts saved before the Google Maps link keep the map from the HTML', async ({ page }) => {
+    const old = { ...CONTACTS };
+    delete old.maps;
+    delete old.mapsCid;
+    delete old.mapsName;
+    await mockContacts(page, old);
+    await page.goto('/');
+    const contact = page.locator('#kontakt');
+    await expect(contact.locator('.contact__phone')).toHaveText('+421 912 345 678');
+    await expect(contact.locator('iframe')).toHaveAttribute('src', /cid=5264130212068405727/);
+    await expect(contact.getByRole('link', { name: 'Google Mapy' })).toBeVisible();
   });
 
   for (const path of ['/cennik/', '/sluzby/', '/sluzby/zubna-chirurgia/']) {
@@ -161,7 +199,11 @@ test.describe('admin "Kontakty" tab', () => {
     await page.route('**/api/contacts', (route) => {
       if (route.request().method() !== 'PUT') return route.fallback();
       saved = route.request().postDataJSON();
-      return route.fulfill({ json: { ...normalizeContacts(saved) } });
+      // The server would look the link up in Google Maps; here the listing is made up.
+      const data = normalizeContacts(saved);
+      return route.fulfill({
+        json: { ...data, mapsCid: data.maps ? '987' : '', mapsName: data.maps ? 'Nová klinika' : '' },
+      });
     });
     await page.goto('/admin/');
     await page.locator('#password').fill('admin');
@@ -201,6 +243,28 @@ test.describe('admin "Kontakty" tab', () => {
     expect(saved).toMatchObject({ phone: '0912 000 111', facebook: 'https://www.facebook.com/zircon/' });
     // The server's tidy form comes back into the field
     await expect(field(page, 'Telefón')).toHaveValue('+421 912 000 111');
+  });
+
+  test('Google Maps link: shows the place found and refuses other links', async ({ page }) => {
+    const maps = field(page, 'Mapy Google');
+    await expect(maps).toHaveValue('https://maps.app.goo.gl/test');
+    await expect(page.locator('#contacts-maps-place')).toHaveText('Miesto v Mapách Google: Test Klinika');
+
+    await maps.fill('maps.app.goo.gl/x');
+    await page.locator('#save').click();
+    await expect(maps).toHaveClass(/invalid/);
+    expect(saved).toBeNull();
+
+    await maps.fill('https://maps.app.goo.gl/nove');
+    await page.locator('#save').click();
+    await expect(page.locator('#status')).toHaveText(/^Uložené /);
+    expect(saved).toMatchObject({ maps: 'https://maps.app.goo.gl/nove' });
+    await expect(page.locator('#contacts-maps-place')).toHaveText('Miesto v Mapách Google: Nová klinika');
+
+    await maps.fill('');
+    await page.locator('#save').click();
+    await expect(page.locator('#status')).toHaveText(/^Uložené /);
+    await expect(page.locator('#contacts-maps-place')).toHaveText('');
   });
 
   test('on a phone all sections are in the bottom bar without scrolling', async ({ page, isMobile }) => {
@@ -250,5 +314,69 @@ test.describe('server code', () => {
     expect(() => normalizeContacts({ ...CONTACTS, instagram: 'http://instagram.com/x' })).toThrow(
       'Instagram: zadajte celý odkaz začínajúci https://',
     );
+  });
+
+  test('normalizeContacts checks the Google Maps link', () => {
+    expect(normalizeContacts({ ...CONTACTS, maps: ' ' }).maps).toBe('');
+    for (const maps of [
+      'https://example.com/maps',
+      'http://maps.app.goo.gl/x',
+      'https://www.google.sk/search?q=x',
+    ]) {
+      expect(() => normalizeContacts({ ...CONTACTS, maps })).toThrow('Odkaz na Mapy Google');
+    }
+  });
+
+  test('Google Maps links: which are accepted and what is read from them', () => {
+    expect(isMapsLink('https://maps.app.goo.gl/NKhRHhkTHLSgE3sv5')).toBe(true);
+    expect(isMapsLink('https://www.google.sk/maps/place/Zircon/@48.6,20.9,17z')).toBe(true);
+    expect(isMapsLink('https://www.google.com/maps?cid=123')).toBe(true);
+    expect(isMapsLink('https://maps.app.goo.gl/')).toBe(false);
+    expect(isMapsLink('https://google.evil.com/maps')).toBe(false);
+
+    expect(
+      parseMapsUrl(
+        'https://www.google.com.ua/maps/place/Zubna+ambulanci%C3%A1+ZIRCON/@48.6096224,20.9970649,20.5z/data=!4m6!3m5!1s0x473f1b910ecc3249:0x490df2898dbd31df!8m2',
+      ),
+    ).toEqual({ cid: '5264130212068405727', name: 'Zubna ambulanciá ZIRCON' });
+    expect(parseMapsUrl('https://www.google.com/maps?cid=5264130212068405727')).toEqual({
+      cid: '5264130212068405727',
+      name: '',
+    });
+    expect(parseMapsUrl('https://www.google.com/maps/search/Zircon')).toBeNull();
+  });
+
+  test('a short Google Maps link is followed to the listing', async () => {
+    const full =
+      'https://www.google.com/maps/place/Test+Klinika/@48.6,20.9,17z/data=!3m1!1s0x473f1b910ecc3249:0x1f!8m2';
+    const calls = [];
+    const fakeFetch = async (url, init) => {
+      calls.push([url, init.redirect]);
+      return { headers: new Headers({ location: full }) };
+    };
+    expect(await resolveMapsLink('https://maps.app.goo.gl/abc', fakeFetch)).toEqual({
+      cid: '31',
+      name: 'Test Klinika',
+    });
+    expect(calls).toEqual([['https://maps.app.goo.gl/abc', 'manual']]);
+
+    const nowhere = async () => ({ headers: new Headers({ location: 'https://www.google.com/maps' }) });
+    await expect(resolveMapsLink('https://maps.app.goo.gl/abc', nowhere)).rejects.toThrow(
+      'Odkaz na Mapy Google',
+    );
+    const offline = async () => {
+      throw new Error('offline');
+    };
+    await expect(resolveMapsLink('https://maps.app.goo.gl/abc', offline)).rejects.toThrow(
+      'Mapy Google teraz neodpovedajú',
+    );
+
+    const saved = await normalizeContactsWithMaps(
+      { ...CONTACTS, maps: 'https://maps.app.goo.gl/abc' },
+      fakeFetch,
+    );
+    expect(saved).toMatchObject({ mapsCid: '31', mapsName: 'Test Klinika' });
+    const empty = await normalizeContactsWithMaps({ ...CONTACTS, maps: '' }, fakeFetch);
+    expect(empty).toMatchObject({ maps: '', mapsCid: '', mapsName: '' });
   });
 });

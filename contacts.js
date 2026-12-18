@@ -1,13 +1,14 @@
 // Puts the clinic's contacts from /api/contacts (edited in /admin, "Kontakty") into the page:
 // phone links (header, contact block, footer, popup, error messages), WhatsApp, e-mail, address,
-// map and navigation links, Facebook / Instagram. Links are found by their href, so any new
-// tel:/mailto:/wa.me link is updated too; plain address texts carry data-contact.
+// map and navigation links, Facebook / Instagram / Google Maps. Links are found by their href (map
+// links by data-maps), so any new tel:/mailto:/wa.me link is updated too; plain address texts
+// carry data-contact. The map shows the Google Maps listing from the admin (mapsCid, mapsName);
+// with the link emptied there it falls back to the address and the Google Maps icon hides.
+// Contacts saved before the link existed (no "maps" key) leave the map from the HTML alone.
 // The contacts written in the HTML stay as the fallback while loading or if the request fails.
 (function () {
   var NBSP = '\u00a0';
   var PHONE_TEXT = /^\+?[\d\s\u00a0]{9,}$/;
-  // The clinic's name exactly as its Google Maps listing spells it (used to route to the listing).
-  var MAPS_NAME = 'Zubna ambulanci\u00e1 ZIRCON';
 
   function all(selector) {
     return Array.prototype.slice.call(document.querySelectorAll(selector));
@@ -28,10 +29,6 @@
     var phoneText = c.phone.replace(/ /g, NBSP);
     var cityLine = c.zip + ' ' + c.city;
     var address = c.street + ', ' + cityLine;
-    var query = encodeURIComponent(MAPS_NAME + ', ' + address)
-      .replace(/%20/g, '+')
-      .replace(/%2C/g, ',')
-      .replace(/%2F/g, '/');
 
     all('a[href^="tel:"]').forEach(function (a) {
       a.href = 'tel:+' + digits;
@@ -57,14 +54,7 @@
       if (text) el.textContent = text;
     });
 
-    // The map itself shows the clinic's Google listing (by its id in the HTML), so only the route
-    // follows the address: listing name + address, which Google resolves to the listing.
-    all('a[href*="google.com/maps/dir/"]').forEach(function (a) {
-      a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + query;
-    });
-    all('iframe[src*="maps.google.com/maps"]').forEach(function (frame) {
-      frame.title = 'Mapa – Zircon, ' + address;
-    });
+    if ('maps' in c) applyMap(c, address);
 
     // An empty link hides its icon; with both empty the whole "social" row goes.
     ['facebook', 'instagram'].forEach(function (name) {
@@ -76,6 +66,38 @@
     all('.contact__social').forEach(function (box) {
       var item = box.closest('.contact__item');
       if (item) item.hidden = !box.querySelector('a:not([hidden])');
+    });
+  }
+
+  function mapsQuery(text) {
+    return encodeURIComponent(text).replace(/%20/g, '+').replace(/%2C/g, ',').replace(/%2F/g, '/');
+  }
+
+  // The listing (by its id) when the admin has a Google Maps link, otherwise the bare address.
+  // The route goes to "listing name, address", which Google resolves to the listing.
+  function applyMap(c, address) {
+    var cid = /^\d+$/.test(c.mapsCid || '') ? c.mapsCid : '';
+    var query = mapsQuery(address);
+    var route = mapsQuery(cid && c.mapsName ? c.mapsName + ', ' + address : address);
+    all('a[href*="google.com/maps/dir/"]').forEach(function (a) {
+      a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + route;
+    });
+    all('a[data-maps]').forEach(function (a) {
+      a.href = cid
+        ? 'https://www.google.com/maps?cid=' + cid
+        : 'https://www.google.com/maps/search/?api=1&query=' + query;
+      if (a.getAttribute('data-maps') === 'social') a.hidden = !cid;
+    });
+    all('iframe[src*="maps.google.com/maps"]').forEach(function (frame) {
+      var zoom = /[?&]z=(\d+)/.exec(frame.src);
+      var src =
+        'https://maps.google.com/maps?' +
+        (cid ? 'cid=' + cid : 'q=' + query) +
+        '&hl=sk&z=' +
+        (zoom ? zoom[1] : '15') +
+        '&output=embed';
+      if (frame.src !== src) frame.src = src;
+      frame.title = 'Mapa – Zircon, ' + address;
     });
   }
 

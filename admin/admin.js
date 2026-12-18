@@ -446,6 +446,10 @@ function renderContacts(data) {
     input.value = data?.[input.dataset.field] || '';
     input.classList.remove('invalid');
   }
+  // What the server found behind the Google Maps link, so the owner sees it is the right place.
+  $('#contacts-maps-place').textContent = data?.mapsCid
+    ? `Miesto v Mapách Google: ${data.mapsName || 'nájdené'}`
+    : '';
 }
 
 const collectContacts = () =>
@@ -460,6 +464,7 @@ const CONTACT_RULES = {
   city: (v) => Boolean(v),
   facebook: (v) => !v || /^https:\/\/\S+$/.test(v),
   instagram: (v) => !v || /^https:\/\/\S+$/.test(v),
+  maps: (v) => !v || /^https:\/\/\S+$/.test(v),
 };
 
 function validateContacts() {

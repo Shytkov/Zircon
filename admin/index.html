@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/admin/admin.css" />
@@ -201,7 +201,10 @@
                   >Obec <input type="text" data-field="city" maxlength="120" autocomplete="off"
                 /></label>
               </div>
-              <p class="mail__hint">Mapa a tlačidlo „Navigovať“ sa nastavia podľa adresy automaticky.</p>
+              <p class="mail__hint">
+                Mapa a tlačidlo „Navigovať“ sa nastavia podľa odkazu na Mapy Google v sociálnych sieťach, bez
+                neho podľa adresy.
+              </p>
             </section>
             <section class="hours" id="hours-card" aria-labelledby="hours-title">
               <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
@@ -229,7 +232,21 @@
                   placeholder="https://www.instagram.com/…"
                 />
               </label>
-              <p class="mail__hint">Ak odkaz nevyplníte, ikona sa na webe nezobrazí.</p>
+              <label class="field"
+                >Mapy Google
+                <input
+                  type="url"
+                  data-field="maps"
+                  maxlength="300"
+                  autocomplete="off"
+                  placeholder="https://maps.app.goo.gl/…"
+                  aria-describedby="contacts-maps-hint contacts-maps-place"
+                />
+              </label>
+              <p class="mail__hint" id="contacts-maps-place" aria-live="polite"></p>
+              <p class="mail__hint" id="contacts-maps-hint">
+                V Mapách Google otvorte kliniku, kliknite na „Zdieľať“ → „Kopírovať odkaz“ a vložte ho sem.
+              </p>
             </section>
           </div>
           <div class="content" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" hidden>

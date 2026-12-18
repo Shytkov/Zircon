@@ -7,7 +7,7 @@
   --text: #2a2a2a;
   --muted: #6b6f76;
   --danger: #c0392b;
-  --font: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif; /* the site's font (styles.css) */
 }
 * {
   box-sizing: border-box;
@@ -114,7 +114,7 @@ textarea.invalid {
 }
 .login__card h1 {
   font-size: 26px;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--blue-dark);
 }
 .login__card label {
@@ -216,7 +216,7 @@ textarea.invalid {
 .bar__title {
   margin-right: auto;
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--blue-dark);
 }
 
@@ -324,7 +324,7 @@ textarea.invalid {
 }
 .cat__title {
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--blue-dark);
 }
 
@@ -416,7 +416,7 @@ textarea.invalid {
 .mail__title {
   margin: 0 0 8px;
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--blue-dark);
 }
 .day {
