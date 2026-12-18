@@ -52,6 +52,7 @@ const filled = [
   ['/sluzby/zubne-implantaty/', { facts: 4, steps: 4, prices: 5 }],
   ['/sluzby/zubna-chirurgia/', { facts: 4, steps: 4, prices: 15 }],
   ['/sluzby/bielenie-zubov/', { facts: 4, steps: 4, prices: 2 }],
+  ['/sluzby/korunky-a-mostiky/', { facts: 4, steps: 4, prices: 12 }],
 ];
 
 for (const [url, counts] of filled) {
@@ -84,6 +85,22 @@ test('header illustration has the same frame on every service page', async ({ pa
     sizes.push(`${Math.round(box.width)}x${Math.round(box.height)}`);
   }
   expect(new Set(sizes).size, sizes.join(', ')).toBe(1);
+});
+
+test('header illustration starts at the "Naše služby" link, on a phone right under it', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/sluzby/bielenie-zubov/');
+  const back = await page.locator('.service__back').boundingBox();
+  const image = await page.locator('.service__image').boundingBox();
+  const title = await page.locator('.service h1').boundingBox();
+  if (isMobile) {
+    expect(back.y + back.height).toBeLessThanOrEqual(image.y);
+    expect(image.y + image.height).toBeLessThanOrEqual(title.y);
+  } else {
+    expect(Math.abs(image.y - back.y)).toBeLessThanOrEqual(2);
+  }
 });
 
 test('service page opens the booking popup', async ({ page }) => {

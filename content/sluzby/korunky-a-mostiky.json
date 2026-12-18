@@ -1,11 +1,115 @@
 {
   "slug": "korunky-a-mostiky",
   "title": "Korunky a mostíky",
-  "lead": "Estetická náhrada zubu bez kovu – pevná a prirodzená",
+  "lead": "Pevná a prirodzená náhrada poškodeného alebo chýbajúceho zuba",
   "hero": {
-    "src": "/assets/illustrations/service-bridge.svg",
-    "alt": "",
-    "width": 400,
-    "height": 400
+    "src": "/assets/illustrations/korunky-hero-800.webp",
+    "srcset": "/assets/illustrations/korunky-hero-800.webp 800w, /assets/illustrations/korunky-hero-1200.webp 1200w",
+    "alt": "Ilustrácia: zubár drží korunku, nad obrúsenými zubami sa nasadzuje mostík",
+    "width": 1200,
+    "height": 883
+  },
+  "about": {
+    "eyebrow": {
+      "icon": "sparkles",
+      "text": "O ošetrení"
+    },
+    "title": "Nový vzhľad aj funkcia zuba",
+    "text": "Korunka prekryje poškodený zub ako čiapočka a vráti mu tvar, pevnosť aj farbu. Mostík nahradí chýbajúci zub – opiera sa o korunky na susedných zuboch. Materiál vyberieme spolu podľa toho, kde zub je a čo od náhrady očakávate: celokeramiku, zirkón alebo kovokeramiku.",
+    "facts": [
+      {
+        "icon": "gem",
+        "text": "<strong>Výber materiálu</strong> keramika, zirkón aj kovokeramika"
+      },
+      {
+        "icon": "palette",
+        "text": "<strong>Farba podľa vašich zubov</strong> korunka nebude vytŕčať"
+      },
+      {
+        "icon": "shield-check",
+        "text": "<strong>Dočasná korunka</strong> chráni zub, kým je hotová tá trvalá"
+      },
+      {
+        "icon": "scan-line",
+        "text": "<strong>Digitálne odtlačky</strong> presne a bez odtlačkovej hmoty"
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Kedy ich odporúčame",
+    "title": "Pre koho sú určené",
+    "cards": [
+      {
+        "title": "Zničený alebo zlomený zub",
+        "text": "Keď by veľká plomba zub už neudržala."
+      },
+      {
+        "title": "Zub po ošetrení koreňa",
+        "text": "Korunka ochráni oslabený zub pred zlomením."
+      },
+      {
+        "title": "Chýbajúci zub",
+        "text": "Mostík vyplní medzeru pevne, bez snímateľnej náhrady."
+      },
+      {
+        "title": "Viac chýbajúcich zubov",
+        "text": "Ak mostík nestačí, navrhneme snímateľnú náhradu."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Ako liečba prebieha",
+    "items": [
+      {
+        "title": "Vyšetrenie a plán",
+        "text": "Prezrieme zub, podľa potreby urobíme röntgen a vyberieme materiál aj cenu.",
+        "image": {
+          "src": "/assets/photos/korunky-model-800.webp",
+          "alt": "Ruky v rukaviciach ukazujú model čeľuste so zubami"
+        }
+      },
+      {
+        "title": "Príprava zuba",
+        "text": "V lokálnej anestézii zub obrúsime a nasadíme dočasnú korunku.",
+        "image": {
+          "src": "/assets/photos/korunky-priprava-800.webp",
+          "alt": "Zubárka ošetruje pacientke zub vŕtačkou"
+        }
+      },
+      {
+        "title": "Odtlačok a výroba",
+        "text": "Vezmeme odtlačok a korunku či mostík vyrobíme na mieru.",
+        "image": {
+          "src": "/assets/photos/korunky-navrh-800.webp",
+          "alt": "Technik navrhuje na počítači model zubov"
+        }
+      },
+      {
+        "title": "Nasadenie",
+        "text": "Skontrolujeme tvar, zhryz aj farbu a náhradu pevne prilepíme.",
+        "image": {
+          "src": "/assets/photos/korunky-nasadenie-800.webp",
+          "alt": "Zubár pri pacientovi v kresle porovnáva farbu zubov"
+        }
+      }
+    ],
+    "note": "Ak nosíte snímateľnú náhradu, ktorá tlačí alebo praskla, prineste ju – vieme ju opraviť alebo podložiť."
+  },
+  "price": {
+    "rows": [
+      { "name": "Korunka celokeramická", "price": "350 €" },
+      { "name": "Korunka kovokeramická", "price": "275 €" },
+      { "name": "Korunka zirkónová", "price": "340 €" },
+      { "name": "Korunka živicová (dočasná)", "price": "60 €" },
+      { "name": "Digitálne odtlačky", "price": "60 €" },
+      { "name": "Dočasná korunka STRUCTUR", "price": "20 €" },
+      { "name": "Kompozitná korunka", "price": "70 €" },
+      { "name": "Onlay / Inlay / Overlay", "price": "150 €" },
+      { "name": "Čiastočná snímateľná náhrada", "price": "od 360 €" },
+      { "name": "Celková snímateľná náhrada", "price": "od 420 €" },
+      { "name": "Protéza na zásuvných spojoch", "price": "550 €" },
+      { "name": "Rebazácia / oprava protézy", "price": "40 €" }
+    ],
+    "note": "Cena mostíka závisí od počtu zubov a materiálu – presnú sumu vám povieme po vyšetrení."
   }
 }
