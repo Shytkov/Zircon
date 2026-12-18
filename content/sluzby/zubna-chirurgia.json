@@ -64,32 +64,32 @@
         "title": "Vyšetrenie",
         "text": "Prezrieme zub, urobíme röntgen a vysvetlíme, aký zákrok navrhujeme.",
         "image": {
-          "src": "/assets/photos/chirurgia-vysetrenie-800.webp",
-          "alt": "Lekárka ukazuje na röntgenovej snímke v počítači"
+          "src": "/assets/illustrations/chirurgia-krok-vysetrenie-800.webp",
+          "alt": "Zubárka ukazuje zub múdrosti na panoramatickej snímke"
         }
       },
       {
         "title": "Anestézia",
         "text": "Miesto zákroku dôkladne znecitlivíme, aby ste nič necítili.",
         "image": {
-          "src": "/assets/photos/chirurgia-anestezia-800.webp",
-          "alt": "Ruka v rukavici drží striekačku s anestetikom pod zubnou lampou"
+          "src": "/assets/illustrations/chirurgia-krok-anestezia-800.webp",
+          "alt": "Ruka v rukavici drží striekačku nad modelom chrupu"
         }
       },
       {
         "title": "Zákrok",
         "text": "Zub alebo tkanivo šetrne ošetríme a ranu podľa potreby zašijeme.",
         "image": {
-          "src": "/assets/photos/chirurgia-zakrok-800.webp",
-          "alt": "Zubárka drží kliešte na extrakciu zuba"
+          "src": "/assets/illustrations/chirurgia-krok-zakrok-800.webp",
+          "alt": "Extrakčné kliešte držia zub nad modelom chrupu"
         }
       },
       {
         "title": "Hojenie a kontrola",
         "text": "Poradíme, ako sa o ranu starať, a na kontrole odstránime stehy.",
         "image": {
-          "src": "/assets/photos/chirurgia-kontrola-800.webp",
-          "alt": "Usmievavá pacientka si v zrkadle prezerá zuby po ošetrení"
+          "src": "/assets/illustrations/chirurgia-krok-kontrola-800.webp",
+          "alt": "Model chrupu so zubným zrkadielkom a kalendárom"
         }
       }
     ],
