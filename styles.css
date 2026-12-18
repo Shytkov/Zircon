@@ -544,8 +544,13 @@ a.card--service {
   position: relative;
   transition: box-shadow 0.2s;
 }
-a.card--service:hover {
-  box-shadow: var(--shadow-soft);
+/* glow in the ring's colours: blue to the top left, pink to the bottom right */
+a.card--service:hover,
+a.card--service:focus-visible {
+  box-shadow:
+    var(--shadow-soft),
+    -0.6rem -0.6rem 2.5rem rgba(14, 84, 174, 0.22),
+    0.6rem 0.6rem 2.5rem rgba(226, 130, 166, 0.42);
 }
 a.card--service:hover .card__title {
   color: var(--blue);
