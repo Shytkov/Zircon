@@ -507,13 +507,12 @@ ul {
 .card--service .card__text {
   grid-column: 1 / -1;
 }
+/* Hover: the tile stays in place, a running gradient ring appears (see below) */
 a.card--service {
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  position: relative;
+  transition: box-shadow 0.2s;
 }
 a.card--service:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow-soft);
 }
 a.card--service:hover .card__title {
@@ -539,7 +538,6 @@ a.card--service:hover .card__title {
 .services__grid--page .card--service {
   grid-template-columns: minmax(min-content, 1fr) minmax(0, 10rem);
   grid-template-rows: auto 1fr auto;
-  position: relative; /* for the hover ring below */
 }
 .services__grid--page .card__image {
   width: 100%;
@@ -554,17 +552,14 @@ a.card--service:hover .card__title {
   background: var(--blue-100);
   transform: scale(1.05);
 }
-/* Hover / keyboard focus: a blue-to-pink gradient ring runs around the tile.
-   The tile itself stays in place (no lift). */
+/* Service tiles (home and /sluzby/), hover / keyboard focus:
+   a blue-to-pink gradient ring runs around the tile. */
 @property --tile-angle {
   syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
 }
-.services__grid--page a.card--service:hover {
-  transform: none;
-}
-.services__grid--page .card--service::after {
+.card--service::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -579,12 +574,12 @@ a.card--service:hover .card__title {
   transition: opacity 0.25s;
   pointer-events: none;
 }
-.services__grid--page .card--service:hover::after,
-.services__grid--page .card--service:focus-visible::after {
+.card--service:hover::after,
+.card--service:focus-visible::after {
   opacity: 1;
   animation: tile-ring 2.5s linear infinite;
 }
-.services__grid--page .card--service:focus-visible {
+.card--service:focus-visible {
   outline: none;
 }
 @keyframes tile-ring {
@@ -615,12 +610,12 @@ a.card--service:hover .card__more svg {
 }
 @media (prefers-reduced-motion: reduce) {
   .services__grid--page .card__image,
-  .services__grid--page .card--service::after,
+  .card--service::after,
   .card__more svg {
     transition: none;
   }
-  .services__grid--page .card--service:hover::after,
-  .services__grid--page .card--service:focus-visible::after {
+  .card--service:hover::after,
+  .card--service:focus-visible::after {
     animation: none;
   }
 }

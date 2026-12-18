@@ -149,20 +149,23 @@ test('services overview tiles are all the same size and nothing sticks out', asy
   }
 });
 
-test('services overview tile shows the gradient ring on hover and stays in place', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, 'no hover on a phone');
-  await page.goto('/sluzby/');
-  const card = page.locator('.services__grid a.card--service').first();
-  const ring = () =>
-    card.evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el, '::after').opacity);
-  expect(await ring()).toBe('0');
-  await card.hover();
-  await expect.poll(ring).toBe('1');
-  await expect(card).toHaveCSS('transform', 'none');
-});
+for (const path of ['/sluzby/', '/']) {
+  test(`service tile on ${path} shows the gradient ring on hover and stays in place`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'no hover on a phone');
+    await page.goto(path);
+    const card = page.locator('.services__grid a.card--service').first();
+    await card.scrollIntoViewIfNeeded();
+    const ring = () =>
+      card.evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el, '::after').opacity);
+    expect(await ring()).toBe('0');
+    await card.hover();
+    await expect.poll(ring).toBe('1');
+    await expect(card).toHaveCSS('transform', 'none');
+  });
+}
 
 test('home service cards link to their pages', async ({ page }) => {
   await page.goto('/');
