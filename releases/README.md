@@ -1,11 +1,11 @@
-# História zmien
+# Історія змін
 
-Jeden súbor na vydanie: `vMAJOR.MINOR.PATCH.md`. Prvý riadok obsahuje verziu a dátum, potom nasledujú nadpisy a odrážky. Na začiatku odrážky môžete zvýrazniť krátky názov pomocou dvojice hviezdičiek.
+Один файл на випуск: `vMAJOR.MINOR.PATCH.md`, українською мовою. Перший рядок містить версію та дату, далі йдуть заголовки й пункти списку. На початку пункту можна виділити коротку назву за допомогою пари зірочок.
 
 ```md
 # v1.0.0 — 18. 12. 2026
 
-## Kontakty
+## Контакти
 
-- **Google Maps.** Odkaz na mapu môžete upraviť v sekcii Kontakty.
+- **Google Maps.** Посилання на карту можна змінити в розділі «Kontakty».
 ```
