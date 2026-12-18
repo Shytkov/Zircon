@@ -2,7 +2,6 @@
   background: white;
   border-radius: 12px;
   padding: 22px;
-  max-width: 620px;
   overflow-wrap: anywhere;
 }
 #panel-releases summary {
@@ -650,11 +649,6 @@ textarea.invalid {
   }
 }
 
-/* Booking form settings (and the other cards of that width: Kontakty, Úvod) */
-.mail,
-#hours-card {
-  max-width: 620px;
-}
 .mail {
   gap: 12px;
 }
