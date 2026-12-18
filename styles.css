@@ -1408,6 +1408,7 @@ a.card--service:hover .card__title {
   height: calc(100% + 130px);
   border: 0;
   filter: grayscale(1) contrast(1.05) brightness(1.08);
+  transition: filter 0.4s ease;
 }
 .contact__map::after {
   content: '';
@@ -1417,6 +1418,22 @@ a.card--service:hover .card__title {
   mix-blend-mode: color;
   opacity: 0.55;
   pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+/* Full colour under the cursor or while the map has focus */
+.contact__map:hover iframe,
+.contact__map:focus-within iframe {
+  filter: none;
+}
+.contact__map:hover::after,
+.contact__map:focus-within::after {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact__map iframe,
+  .contact__map::after {
+    transition: none;
+  }
 }
 .contact__place {
   position: absolute;
