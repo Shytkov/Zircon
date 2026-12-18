@@ -1,3 +1,4 @@
+import { renderHistory } from './history.js';
 import { createHoursEditor } from './hours.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -35,7 +36,12 @@ let password = sessionStorage.getItem(KEY) || '';
 // a tab may hold several sections (Kontakty = contacts + opening hours), saved together.
 const hoursEditor = createHoursEditor($('#hours'));
 const sections = {
-  releases: { panel: $('#panel-releases'), url: '/api/releases', adminOnly: true, render: renderReleases },
+  releases: {
+    panel: $('#panel-releases'),
+    url: '/api/releases',
+    adminOnly: true,
+    render: (notes) => renderHistory($('#panel-releases'), notes),
+  },
   hero: {
     url: '/api/hero',
     viewHref: '/',
@@ -161,38 +167,6 @@ $('#logout').addEventListener('click', () => {
 
 // ---------- render ----------
 // With several sections on a tab: an error wins, then unsaved changes, then the latest status.
-// The release format supports headings and lists only. Keep all content as plain text.
-function renderReleases(notes) {
-  const panel = sections.releases.panel;
-  panel.replaceChildren();
-  if (!notes.length) panel.textContent = 'Zatiaľ nebola vydaná žiadna verzia.';
-  function add(parent, tag, text) {
-    const el = document.createElement(tag);
-    if (text) el.textContent = text;
-    parent.append(el);
-    return el;
-  }
-  notes.forEach((markdown, i) => {
-    const [header, ...lines] = markdown.split('\n');
-    const [version, date] = header.slice(2).split(' — ');
-    const card = add(panel, 'details');
-    card.open = i === 0;
-    const title = add(card, 'summary', version);
-    if (!i) add(title, 'small', 'Aktuálna verzia');
-    add(card, 'p', date);
-    let list;
-    for (const line of lines) {
-      if (line.startsWith('## ')) {
-        add(card, 'h2', line.slice(3));
-        list = add(card, 'ul');
-      } else if (line.startsWith('- ') && list) add(list, 'li', line.slice(2));
-    }
-    const link = add(card, 'a', 'Stiahnuť Markdown (.md)');
-    link.download = version + '.md';
-    link.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(markdown);
-  });
-}
-
 function updateBar() {
   const group = tabSections(active).map((name) => sections[name]);
   const shown =
@@ -582,6 +556,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 for (const [name, s] of Object.entries(sections)) {
+  if (name === 'releases') continue;
   s.panel.addEventListener('input', (e) => {
     // The hours card sits inside the Kontakty panel: its changes are the hours' own.
     if (name === 'contacts' && els.hoursCard.contains(e.target)) return;

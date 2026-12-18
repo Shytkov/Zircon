@@ -15,7 +15,7 @@ export default [
       'contacts.js',
       'reveal.js',
       'hero-title.js',
-      'ui-kit/**/*.js',
+      'ui-kit/ui-kit.js',
     ],
     languageOptions: {
       sourceType: 'script',
@@ -24,7 +24,7 @@ export default [
   },
   {
     // Admin page scripts: ES modules (<script type="module">)
-    files: ['admin/**/*.js'],
+    files: ['admin/**/*.js', 'ui-kit/admin.js'],
     languageOptions: {
       sourceType: 'module',
       globals: { ...globals.browser, lucide: 'readonly' },

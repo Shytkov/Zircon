@@ -1,46 +1,3 @@
-:where(#panel-releases) details {
-  background: white;
-  border-radius: 12px;
-  padding: 22px;
-  overflow-wrap: anywhere;
-}
-#panel-releases summary {
-  cursor: pointer;
-  color: var(--blue);
-  font-size: 20px;
-  font-weight: 700;
-}
-#panel-releases small {
-  display: inline-block;
-  font-size: 12px;
-  background: #edf5ff;
-  border-radius: 20px;
-  padding: 5px 10px;
-  margin-left: 10px;
-}
-#panel-releases h2 {
-  font-size: 16px;
-  margin: 22px 0 6px;
-}
-#panel-releases ul {
-  margin: 0;
-  padding-left: 20px;
-  line-height: 1.55;
-}
-#panel-releases li + li {
-  margin-top: 8px;
-}
-#panel-releases li::marker {
-  color: var(--blue);
-}
-#panel-releases a {
-  display: inline-block;
-  margin-top: 24px;
-  color: var(--blue);
-}
-#panel-releases p {
-  color: var(--muted);
-}
 :root {
   --blue: #0e54ae;
   --blue-dark: #0a4b9f;
@@ -518,7 +475,7 @@ textarea.invalid {
     center / contain no-repeat;
 }
 
-/* Time picker (admin/time-picker.js): button + our own list, styled like the fields */
+/* Shared combobox (admin/combobox.js): button + our own list, styled like the fields */
 .tp {
   position: relative;
   display: inline-block;
@@ -746,5 +703,61 @@ textarea.invalid {
   .phrase > .tools {
     grid-column: 2;
     justify-self: end;
+  }
+}
+
+.history-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.history-tools .tp__btn {
+  width: 160px;
+}
+.history-tools .btn {
+  margin-left: auto;
+}
+.history-note {
+  overflow-wrap: anywhere;
+}
+.history-note .mail__title {
+  margin: 0;
+}
+.history-note .mail__hint {
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--pink);
+}
+.history-note h3 {
+  margin: 8px 0 0;
+  padding-left: 10px;
+  border-left: 4px solid var(--pink);
+  color: var(--blue-dark);
+  font-size: 18px;
+}
+.history-note ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.55;
+}
+.history-note li + li {
+  margin-top: 8px;
+}
+.history-note strong {
+  color: var(--blue);
+}
+@media (max-width: 700px) {
+  .history-tools {
+    gap: 8px;
+  }
+  .history-tools .tp {
+    flex: 1;
+    min-width: 106px;
+  }
+  .history-tools .tp__btn {
+    width: 100%;
+  }
+  .history-tools .btn {
+    padding-inline: 12px;
   }
 }

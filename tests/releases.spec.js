@@ -41,18 +41,47 @@ for (const empty of [true, false]) {
     await expect(page.locator('#view')).toBeHidden();
     if (empty) await expect(panel).toContainText('Zatiaľ');
     else {
-      await expect(panel.locator('details[open]')).toHaveCount(1);
-      await expect(panel.locator('details[open]')).toContainText('v1.1.0');
+      const picker = panel.getByRole('combobox', { name: 'Verzia' });
+      const article = panel.getByRole('article');
+      await expect(picker).toHaveText('v1.1.0');
+      await expect(article).toContainText('v1.1.0');
+      await picker.click();
+      await picker.press('ArrowDown');
+      await picker.press('Escape');
+      await expect(picker).toHaveText('v1.1.0');
+      await picker.press('Enter');
+      await picker.press('End');
+      await picker.press('Enter');
+      await expect(article).toContainText('v1.0.0');
+      await expect(page.locator('#status')).toBeEmpty();
+      await expect(page.locator('#save')).toBeDisabled();
       await page.screenshot({ path: info.outputPath('history.png') });
+      await expect(panel.getByRole('link')).toHaveClass(/btn--ghost/);
       const download = page.waitForEvent('download');
-      await panel.getByRole('link').click();
+      await panel.getByRole('link', { name: 'Stiahnuť' }).click();
       const file = await download;
-      expect(file.suggestedFilename()).toBe('v1.1.0.md');
-      expect(readFileSync(await file.path(), 'utf8')).toBe(note);
-      await panel.locator('summary').last().click();
-      await expect(panel.locator('details[open]')).toHaveCount(2);
+      expect(file.suggestedFilename()).toBe('v1.0.0.md');
+      expect(readFileSync(await file.path(), 'utf8')).toBe(note.replace('1.1.0', '1.0.0'));
     }
     await page.locator('#tab-hero').click();
     await expect(page.locator('#save')).toBeVisible();
   });
 }
+
+test('admin kit uses real controls without requesting private data', async ({ page }) => {
+  const calls = [];
+  page.on('request', (req) => {
+    if (new URL(req.url()).pathname.startsWith('/api/')) calls.push(req.url());
+  });
+  await page.goto('/ui-kit/admin.html');
+  const picker = page.getByRole('combobox', { name: 'Verzia' });
+  await picker.click();
+  await page.getByRole('option', { name: 'v0.1.0' }).click();
+  await expect(page.locator('.history-note strong')).toHaveText('Staršia verzia.');
+  await expect(page.getByRole('combobox', { name: 'Pondelok od' })).toHaveText('8:00');
+  await expect(page.getByRole('combobox', { name: 'Sobota od' })).toBeDisabled();
+  expect(
+    await page.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth),
+  ).toBe(true);
+  expect(calls).toEqual([]);
+});

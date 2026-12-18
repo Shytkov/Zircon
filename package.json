@@ -7,7 +7,7 @@
     "build:sluzby": "node scripts/build-sluzby.mjs",
     "format": "prettier --write .",
     "lint:format": "prettier --check .",
-    "lint:html": "html-validate index.html cennik/index.html admin/index.html \"sluzby/**/*.html\"",
+    "lint:html": "html-validate ui-kit/admin.html index.html cennik/index.html admin/index.html \"sluzby/**/*.html\"",
     "lint:css": "stylelint \"**/*.css\"",
     "lint:js": "eslint .",
     "release": "node scripts/release.mjs",

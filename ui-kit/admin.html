@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Zircon · Компоненты админки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <link rel="stylesheet" href="/ui-kit/admin.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <h1 class="bar__title">Админка</h1>
+      <a class="btn btn--ghost" href="/ui-kit/">UI Kit</a>
+    </header>
+    <main class="content">
+      <p class="mail__hint">
+        Образцы используют admin.css и компоненты админки. Данные демонстрационные, изменения не сохраняются.
+      </p>
+      <section class="mail">
+        <h2 class="mail__title">Палитра и шрифт</h2>
+        <div id="palette"></div>
+        <p id="metrics" class="mail__hint"></p>
+      </section>
+      <section class="mail">
+        <h2 class="mail__title">Действия и состояния</h2>
+        <div class="samples" lang="sk">
+          <button class="btn btn--blue" id="sample-save" type="button">
+            <i data-lucide="save"></i>Uložiť
+          </button>
+          <a class="btn btn--ghost" href="/admin/#zmeny"><i data-lucide="external-link"></i>História zmien</a>
+          <button class="btn btn--blue" type="button" disabled><i data-lucide="save"></i>Uložiť</button>
+        </div>
+        <p class="status" id="sample-status" aria-live="polite"></p>
+      </section>
+      <section class="mail">
+        <h2 class="mail__title">Поля и выбор времени</h2>
+        <label class="field">Обычное поле<input type="text" id="demo-input" value="Zircon" /></label>
+        <label class="field"
+          >Ошибка<input
+            type="text"
+            class="invalid"
+            aria-invalid="true"
+            aria-describedby="hint"
+            value="zircon@"
+        /></label>
+        <span id="hint" class="status err" lang="sk">Neplatná e-mailová adresa.</span>
+        <details open>
+          <summary>Часы работы</summary>
+          <div id="times" lang="sk"></div>
+        </details>
+      </section>
+      <section class="mail">
+        <h2 class="mail__title">История изменений</h2>
+        <p class="mail__hint">
+          Попробуйте выбрать другую версию стрелками, подтвердить выбор клавишей Enter и скачать пример.
+        </p>
+      </section>
+      <div id="demo-history" lang="sk"></div>
+    </main>
+    <script src="https://unpkg.com/lucide@1.93.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="/ui-kit/admin.js"></script>
+  </body>
+</html>

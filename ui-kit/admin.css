@@ -1,0 +1,27 @@
+#palette,
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+#palette span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+#palette i {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+#demo-history {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+#times {
+  padding-bottom: 8px;
+}
