@@ -19,16 +19,30 @@ const els = {
   sectionTitle: $('#section-title'),
   reviews: $('#reviews'),
   contacts: $('#panel-contacts'),
+  hoursCard: $('#hours-card'),
+  heroEyebrow: $('#hero-eyebrow'),
+  heroPhrases: $('#hero-phrases'),
+  addPhrase: $('#add-phrase'),
 };
 const tplCategory = $('#tpl-category');
 const tplItem = $('#tpl-item');
 const tplReview = $('#tpl-review');
+const tplPhrase = $('#tpl-phrase');
 
 let password = sessionStorage.getItem(KEY) || '';
 
-// Sections, each with its own data, save state and status line. The bar shows the active one.
+// Sections, each with its own data, save state and status line. The bar shows the active tab;
+// a tab may hold several sections (Kontakty = contacts + opening hours), saved together.
 const hoursEditor = createHoursEditor($('#hours'));
 const sections = {
+  hero: {
+    url: '/api/hero',
+    viewHref: '/',
+    panel: $('#panel-hero'),
+    render: (data) => renderHero(data),
+    collect: () => collectHero(),
+    validate: () => validateHero(),
+  },
   prices: {
     url: '/api/prices',
     viewHref: '/cennik/',
@@ -40,7 +54,8 @@ const sections = {
   hours: {
     url: '/api/hours',
     viewHref: '/#kontakt',
-    panel: $('#panel-hours'),
+    tab: 'contacts', // a card inside the Kontakty panel
+    panel: els.hoursCard,
     render: (data) => hoursEditor.render(data),
     collect: () => hoursEditor.collect(),
     validate: () => hoursEditor.validate(),
@@ -78,18 +93,22 @@ const sections = {
     validate: () => validateReviews(),
   },
 };
-// Tab ↔ address hash, so a reload keeps the tab.
+// Tab ↔ address hash, so a reload keeps the tab. #hodiny (the old hours tab) opens Kontakty
+// at the hours card.
 const HASHES = {
-  prices: '',
+  hero: '',
+  prices: '#cennik',
   hours: '#hodiny',
   contacts: '#kontakty',
   mail: '#formular',
   reviews: '#recenzie',
 };
-for (const s of Object.values(sections))
-  Object.assign(s, { dirty: false, saving: false, status: { text: '', cls: '' } });
-let active = 'prices';
+for (const [name, s] of Object.entries(sections))
+  Object.assign(s, { tab: s.tab || name, dirty: false, saving: false, status: { text: '', cls: '', at: 0 } });
+let active = 'hero';
 const anyDirty = () => Object.values(sections).some((s) => s.dirty);
+// Names of the sections on a tab.
+const tabSections = (tab) => Object.keys(sections).filter((name) => sections[name].tab === tab);
 
 // ---------- API ----------
 async function api(path, options = {}) {
@@ -139,12 +158,17 @@ $('#logout').addEventListener('click', () => {
 });
 
 // ---------- render ----------
+// With several sections on a tab: an error wins, then unsaved changes, then the latest status.
 function updateBar() {
-  const s = sections[active];
-  els.status.textContent = s.status.text;
-  els.status.className = `status ${s.status.cls}`;
-  els.save.disabled = !s.dirty || s.saving;
-  els.view.href = s.viewHref;
+  const group = tabSections(active).map((name) => sections[name]);
+  const shown =
+    group.find((s) => s.status.cls === 'err') ||
+    group.find((s) => s.dirty) ||
+    group.reduce((a, b) => (b.status.at > a.status.at ? b : a));
+  els.status.textContent = shown.status.text;
+  els.status.className = `status ${shown.status.cls}`;
+  els.save.disabled = !group.some((s) => s.dirty) || group.some((s) => s.saving);
+  els.view.href = sections[active].viewHref;
   els.sectionTitle.textContent = $(
     'span',
     els.tabs.find((t) => t.dataset.section === active),
@@ -152,8 +176,8 @@ function updateBar() {
 }
 
 function setStatus(name, text, cls = '') {
-  sections[name].status = { text, cls };
-  if (name === active) updateBar();
+  sections[name].status = { text, cls, at: Date.now() };
+  if (sections[name].tab === active) updateBar();
 }
 
 function markDirty(name) {
@@ -163,16 +187,17 @@ function markDirty(name) {
 
 // ---------- section tabs in the sidebar (ARIA tabs: click, ↑/↓ or ←/→) ----------
 function showSection(name, focus = false) {
-  active = name;
+  active = sections[name].tab;
   for (const tab of els.tabs) {
-    const on = tab.dataset.section === name;
+    const on = tab.dataset.section === active;
     tab.setAttribute('aria-selected', String(on));
     tab.tabIndex = on ? 0 : -1;
     if (on && focus) tab.focus();
   }
-  for (const [key, s] of Object.entries(sections)) s.panel.hidden = key !== name;
+  for (const [key, s] of Object.entries(sections)) if (s.tab === key) s.panel.hidden = key !== active;
   history.replaceState(null, '', location.pathname + HASHES[name]);
   updateBar();
+  if (name !== active) sections[name].panel.scrollIntoView({ block: 'start' });
 }
 
 els.tabs.forEach((tab, i) => {
@@ -321,6 +346,98 @@ els.reviews.addEventListener('click', (e) => {
   markDirty('reviews');
 });
 
+// ---------- hero (home page eyebrow and rotating title, see lib/hero.js) ----------
+const MAX_PHRASES = 5;
+
+// "12 / 45" next to the field; red when 5 or fewer characters are left.
+function updateCount(input) {
+  const num = input.nextElementSibling;
+  num.textContent = `${input.value.length} / ${input.maxLength}`;
+  num.classList.toggle('count__num--near', input.value.length > input.maxLength - 5);
+}
+
+function addPhrase(text = '', focus = false) {
+  const row = tplPhrase.content.firstElementChild.cloneNode(true);
+  const input = $('input', row);
+  input.value = text;
+  els.heroPhrases.append(row);
+  updateCount(input);
+  if (focus) input.focus();
+}
+
+// Numbers, field names and which buttons work: the first can't go up, the last down,
+// a single phrase can't be removed, a sixth can't be added.
+function updatePhrases() {
+  const rows = [...els.heroPhrases.children];
+  rows.forEach((row, i) => {
+    $('.phrase__num', row).textContent = `${i + 1}.`;
+    $('input', row).setAttribute('aria-label', `Nadpis ${i + 1}`);
+    $('[data-act="up"]', row).disabled = i === 0;
+    $('[data-act="down"]', row).disabled = i === rows.length - 1;
+    $('[data-act="remove"]', row).disabled = rows.length === 1;
+  });
+  els.addPhrase.disabled = rows.length >= MAX_PHRASES;
+}
+
+function renderHero(data) {
+  els.heroEyebrow.value = data?.eyebrow || '';
+  els.heroEyebrow.classList.remove('invalid');
+  updateCount(els.heroEyebrow);
+  els.heroPhrases.replaceChildren();
+  const phrases = data?.phrases?.length ? data.phrases : [''];
+  phrases.slice(0, MAX_PHRASES).forEach((text) => addPhrase(text));
+  updatePhrases();
+}
+
+const phraseInputs = () => [...els.heroPhrases.querySelectorAll('input')];
+
+const collectHero = () => ({
+  eyebrow: els.heroEyebrow.value.trim(),
+  phrases: phraseInputs()
+    .map((input) => input.value.trim())
+    .filter(Boolean),
+});
+
+// The eyebrow is required, and so is at least one phrase (empty extra rows are dropped on save).
+function validateHero() {
+  const eyebrowBad = !els.heroEyebrow.value.trim();
+  els.heroEyebrow.classList.toggle('invalid', eyebrowBad);
+  const inputs = phraseInputs();
+  const noPhrase = !inputs.some((input) => input.value.trim());
+  inputs.forEach((input, i) => input.classList.toggle('invalid', noPhrase && i === 0));
+  if (eyebrowBad) return els.heroEyebrow;
+  return noPhrase ? inputs[0] : null;
+}
+
+els.heroEyebrow.addEventListener('input', () => updateCount(els.heroEyebrow));
+els.heroPhrases.addEventListener('input', (e) => updateCount(e.target));
+
+els.addPhrase.addEventListener('click', () => {
+  addPhrase('', true);
+  updatePhrases();
+  markDirty('hero');
+});
+
+els.heroPhrases.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn || btn.disabled) return;
+  const row = btn.closest('.phrase');
+  const act = btn.dataset.act;
+  if (act === 'remove') {
+    const text = $('input', row).value.trim();
+    if (text && !confirm(`Odstrániť nadpis „${text}“?`)) return;
+    row.remove();
+  } else if (act === 'up') {
+    row.previousElementSibling?.before(row);
+  } else if (act === 'down') {
+    row.nextElementSibling?.after(row);
+  }
+  updatePhrases();
+  // Keep the keyboard on the moved row's button while it still works.
+  if (btn.isConnected && !btn.disabled) btn.focus();
+  markDirty('hero');
+});
+
 // ---------- contacts ----------
 const contactFields = () => [...els.contacts.querySelectorAll('[data-field]')];
 
@@ -379,15 +496,22 @@ async function load(name) {
   }
 }
 
+// Saves every changed section of the active tab; nothing is sent while any of them has an error.
 async function save() {
-  const name = active;
-  const s = sections[name];
-  const invalid = s.validate();
-  if (invalid) {
-    invalid.focus();
-    setStatus(name, 'Opravte zvýraznené polia', 'err');
-    return;
+  const names = tabSections(active).filter((name) => sections[name].dirty);
+  for (const name of names) {
+    const invalid = sections[name].validate();
+    if (invalid) {
+      invalid.focus();
+      setStatus(name, 'Opravte zvýraznené polia', 'err');
+      return;
+    }
   }
+  for (const name of names) await saveSection(name);
+}
+
+async function saveSection(name) {
+  const s = sections[name];
   s.saving = true;
   setStatus(name, 'Ukladám…');
   try {
@@ -405,7 +529,7 @@ async function save() {
     setStatus(name, `Chyba: ${err.message}`, 'err');
   } finally {
     s.saving = false;
-    if (name === active) updateBar();
+    if (s.tab === active) updateBar();
   }
 }
 
@@ -414,11 +538,13 @@ els.save.addEventListener('click', save);
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === 's' && !els.editor.hidden) {
     e.preventDefault();
-    if (sections[active].dirty && !sections[active].saving) save();
+    if (!els.save.disabled) save();
   }
 });
 for (const [name, s] of Object.entries(sections)) {
   s.panel.addEventListener('input', (e) => {
+    // The hours card sits inside the Kontakty panel: its changes are the hours' own.
+    if (name === 'contacts' && els.hoursCard.contains(e.target)) return;
     if (name !== 'hours') e.target.classList.remove('invalid');
     markDirty(name);
   });
@@ -462,7 +588,7 @@ window.addEventListener('beforeunload', (e) => {
 // ---------- start ----------
 lucide.createIcons({ inTemplates: true });
 const sectionFromHash = () =>
-  Object.keys(HASHES).find((name) => HASHES[name] && HASHES[name] === location.hash) || 'prices';
+  Object.keys(HASHES).find((name) => HASHES[name] && HASHES[name] === location.hash) || 'hero';
 showSection(sectionFromHash());
 window.addEventListener('hashchange', () => showSection(sectionFromHash()));
 if (password) {

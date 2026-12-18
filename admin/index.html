@@ -37,28 +37,26 @@
         <div class="side__tabs" role="tablist" aria-label="Sekcie" aria-orientation="vertical">
           <button
             class="side__tab"
-            id="tab-prices"
+            id="tab-hero"
             role="tab"
             type="button"
             aria-selected="true"
-            aria-controls="panel-prices"
-            data-section="prices"
+            aria-controls="panel-hero"
+            data-section="hero"
           >
-            <i data-lucide="receipt"></i><span>Cenník</span>
+            <i data-lucide="heading"></i><span>Úvod</span>
           </button>
           <button
             class="side__tab"
-            id="tab-hours"
+            id="tab-prices"
             role="tab"
             type="button"
             aria-selected="false"
-            aria-controls="panel-hours"
-            data-section="hours"
-            data-short="Hodiny"
-            aria-label="Otváracie hodiny"
+            aria-controls="panel-prices"
+            data-section="prices"
             tabindex="-1"
           >
-            <i data-lucide="clock"></i><span>Otváracie hodiny</span>
+            <i data-lucide="receipt"></i><span>Cenník</span>
           </button>
           <button
             class="side__tab"
@@ -104,9 +102,9 @@
 
       <div class="main">
         <header class="bar">
-          <h1 class="bar__title" id="section-title">Cenník</h1>
+          <h1 class="bar__title" id="section-title">Úvod</h1>
           <span class="status" id="status" aria-live="polite"></span>
-          <a class="btn btn--ghost" id="view" href="/cennik/" target="_blank" rel="noopener"
+          <a class="btn btn--ghost" id="view" href="/" target="_blank" rel="noopener"
             ><i data-lucide="external-link"></i>Zobraziť na webe</a
           >
           <button class="btn btn--blue" id="save" type="button" disabled>
@@ -115,7 +113,37 @@
         </header>
 
         <main>
-          <div class="content" id="panel-prices" role="tabpanel" aria-labelledby="tab-prices">
+          <div class="content" id="panel-hero" role="tabpanel" aria-labelledby="tab-hero">
+            <p class="content__hint">
+              Úvodný blok hlavnej stránky – nad fotkou lekára. Nadpisy sa striedajú každých 5,5 s v tomto
+              poradí; ak je len jeden, nemení sa.
+            </p>
+            <section class="mail" aria-labelledby="hero-eyebrow-title">
+              <h2 class="mail__title" id="hero-eyebrow-title">Podpis nad nadpisom</h2>
+              <label class="field"
+                >Text v ružovom štítku
+                <span class="count"
+                  ><input type="text" id="hero-eyebrow" maxlength="40" autocomplete="off" /><span
+                    class="count__num"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+              </label>
+            </section>
+            <section class="mail" aria-labelledby="hero-phrases-title">
+              <h2 class="mail__title" id="hero-phrases-title">Nadpisy</h2>
+              <div class="phrases" id="hero-phrases"></div>
+              <button class="btn btn--dashed btn--small" id="add-phrase" type="button">
+                <i data-lucide="plus"></i>Pridať nadpis
+              </button>
+              <p class="mail__hint">
+                Najviac 5 nadpisov, každý do 45 znakov – na počítači zaberie 2, s dlhými slovami 3 riadky a
+                neprekryje fotku.
+              </p>
+            </section>
+          </div>
+
+          <div class="content" id="panel-prices" role="tabpanel" aria-labelledby="tab-prices" hidden>
             <div id="categories"></div>
             <button class="btn btn--dashed" id="add-category" type="button">
               <i data-lucide="folder-plus"></i>Pridať kategóriu
@@ -127,16 +155,10 @@
             </label>
           </div>
 
-          <div class="content" id="panel-hours" role="tabpanel" aria-labelledby="tab-hours" hidden>
-            <section class="hours" aria-labelledby="hours-title">
-              <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
-              <div id="hours"></div>
-            </section>
-          </div>
           <div class="content" id="panel-contacts" role="tabpanel" aria-labelledby="tab-contacts" hidden>
             <p class="content__hint">
-              Kontakty sa zobrazujú v hlavičke, v bloku „Kontakt“ na hlavnej stránke, v pätičke a vo formulári
-              „Dohodnúť termín“ na všetkých stránkach.
+              Kontakty a otváracie hodiny sa zobrazujú v hlavičke, v bloku „Kontakt“ na hlavnej stránke, v
+              pätičke a vo formulári „Dohodnúť termín“ na všetkých stránkach.
             </p>
             <section class="mail" aria-labelledby="contacts-phone-title">
               <h2 class="mail__title" id="contacts-phone-title">Telefón a e-mail</h2>
@@ -180,6 +202,10 @@
                 /></label>
               </div>
               <p class="mail__hint">Mapa a tlačidlo „Navigovať“ sa nastavia podľa adresy automaticky.</p>
+            </section>
+            <section class="hours" id="hours-card" aria-labelledby="hours-title">
+              <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
+              <div id="hours"></div>
             </section>
             <section class="mail" aria-labelledby="contacts-social-title">
               <h2 class="mail__title" id="contacts-social-title">Sociálne siete</h2>
@@ -238,6 +264,35 @@
         </main>
       </div>
     </div>
+
+    <template id="tpl-phrase">
+      <div class="phrase">
+        <span class="phrase__num" aria-hidden="true"></span>
+        <span class="count"
+          ><input type="text" data-field="phrase" maxlength="45" autocomplete="off" /><span
+            class="count__num"
+            aria-hidden="true"
+          ></span
+        ></span>
+        <div class="tools">
+          <button type="button" data-act="up" title="Posunúť hore" aria-label="Posunúť hore">
+            <i data-lucide="arrow-up"></i>
+          </button>
+          <button type="button" data-act="down" title="Posunúť dole" aria-label="Posunúť dole">
+            <i data-lucide="arrow-down"></i>
+          </button>
+          <button
+            type="button"
+            data-act="remove"
+            class="danger"
+            title="Odstrániť nadpis"
+            aria-label="Odstrániť nadpis"
+          >
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+      </div>
+    </template>
 
     <template id="tpl-category">
       <section class="cat">

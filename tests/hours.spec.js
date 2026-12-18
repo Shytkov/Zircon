@@ -126,41 +126,71 @@ test.describe('API', () => {
   });
 });
 
+// The hours are a card in the admin's "Kontakty" section, saved with the contacts by one button.
 test.describe('admin', () => {
   let saved;
+  let savedContacts;
 
   test.beforeEach(async ({ page }) => {
     saved = null;
+    savedContacts = null;
     await mockHours(page);
     await page.route('**/api/hours', (route) => {
       if (route.request().method() !== 'PUT') return route.fallback();
       saved = route.request().postDataJSON();
       return route.fulfill({ json: { ...saved, updatedAt: new Date().toISOString() } });
     });
+    await page.route('**/api/contacts', (route) => {
+      if (route.request().method() !== 'PUT') return route.fallback();
+      savedContacts = route.request().postDataJSON();
+      return route.fulfill({ json: { ...savedContacts, updatedAt: new Date().toISOString() } });
+    });
     await page.goto('/admin/');
     await page.locator('#password').fill('admin');
     await page.locator('#login-form button[type="submit"]').click();
     await expect(page.locator('#editor')).toBeVisible();
-    await page.getByRole('tab', { name: 'Otváracie hodiny' }).click();
+    await page.getByRole('tab', { name: 'Kontakty' }).click();
   });
 
   const picker = (page, name) => page.getByRole('combobox', { name });
 
-  test('tabs switch the panel, the link and the URL', async ({ page }) => {
-    await expect(page.locator('#panel-hours')).toBeVisible();
-    await expect(page.locator('#panel-prices')).toBeHidden();
+  test('the hours are a card under Kontakty, the old #hodiny link leads there', async ({ page }) => {
+    await expect(page.getByRole('tab', { name: 'Otváracie hodiny' })).toHaveCount(0);
+    await expect(page.locator('#panel-contacts #hours-card')).toBeVisible();
+    await expect(page.locator('#section-title')).toHaveText('Kontakty');
     await expect(page.locator('#view')).toHaveAttribute('href', '/#kontakt');
-    await expect(page).toHaveURL(/#hodiny$/);
+    await expect(page).toHaveURL(/#kontakty$/);
 
-    await page.getByRole('tab', { name: 'Otváracie hodiny' }).press('ArrowLeft');
+    await page.getByRole('tab', { name: 'Kontakty' }).press('ArrowUp');
     await expect(page.getByRole('tab', { name: 'Cenník' })).toBeFocused();
     await expect(page.locator('#panel-prices')).toBeVisible();
+    await expect(page.locator('#hours-card')).toBeHidden();
     await expect(page.locator('#view')).toHaveAttribute('href', '/cennik/');
-
     await page.reload();
     await expect(page.locator('#panel-prices')).toBeVisible();
+
     await page.goto('/admin/#hodiny');
-    await expect(page.locator('#panel-hours')).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Kontakty' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#hours-card')).toBeInViewport();
+  });
+
+  test('one button saves both the contacts and the hours', async ({ page }) => {
+    await page.locator('.day').nth(0).getByRole('checkbox').check();
+    await expect(page.locator('#status')).toHaveText('Neuložené zmeny');
+    await page.locator('#save').click();
+    await expect(page.locator('#status')).toHaveText(/^Uložené /);
+    expect(saved?.days[0]).toEqual({ closed: true });
+    // Only the changed part is sent.
+    expect(savedContacts).toBeNull();
+
+    await page.locator('#panel-contacts').getByLabel('Obec', { exact: true }).fill('Košice');
+    await page.locator('.day').nth(0).getByRole('checkbox').uncheck();
+    saved = null;
+    await page.locator('#save').click();
+    await expect(page.locator('#status')).toHaveText(/^Uložené /);
+    await expect(page.locator('#save')).toBeDisabled();
+    expect(savedContacts?.city).toBe('Košice');
+    expect(saved?.days[0].closed).toBe(false);
   });
 
   test('shows the saved hours', async ({ page }) => {
