@@ -19,19 +19,19 @@
     "facts": [
       {
         "icon": "syringe",
-        "text": "<strong>V lokálnej anestézii</strong> – zákrok necítite"
+        "text": "<strong>V lokálnej anestézii</strong> zákrok necítite"
       },
       {
         "icon": "scan-line",
-        "text": "<strong>Röntgen vopred</strong> – vieme, čo nás čaká"
+        "text": "<strong>Röntgen vopred</strong> vieme, čo nás čaká"
       },
       {
         "icon": "map-pin",
-        "text": "<strong>Priamo u nás</strong> – netreba chodiť na iné pracovisko"
+        "text": "<strong>Priamo u nás</strong> netreba chodiť na iné pracovisko"
       },
       {
         "icon": "clipboard-list",
-        "text": "<strong>Pokyny domov</strong> – poradíme, ako sa o ranu starať"
+        "text": "<strong>Pokyny domov</strong> poradíme, ako sa o ranu starať"
       }
     ]
   },

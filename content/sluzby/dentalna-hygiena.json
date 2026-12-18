@@ -5,9 +5,9 @@
   "hero": {
     "src": "/assets/illustrations/hygiena-hero-800.webp",
     "srcset": "/assets/illustrations/hygiena-hero-800.webp 800w, /assets/illustrations/hygiena-hero-1200.webp 1200w",
-    "alt": "Ilustrácia: dvaja zubári čistia veľký zub vodou a kefkou",
+    "alt": "Ilustrácia: hygienička čistí pacientke zuby, na monitore zub s kameňom a bez neho",
     "width": 1200,
-    "height": 1000
+    "height": 883
   },
   "about": {
     "eyebrow": {
@@ -31,7 +31,7 @@
       },
       {
         "icon": "hand-heart",
-        "text": "<strong>Bez bolesti</strong> – citlivé miesta vieme znecitlivieť"
+        "text": "<strong>Bez bolesti</strong> citlivé miesta vieme znecitlivieť"
       }
     ]
   },
