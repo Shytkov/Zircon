@@ -848,7 +848,8 @@ a.card--service:hover .card__title {
 /* ---------- Service page ---------- */
 .service__body {
   display: flex;
-  align-items: center;
+  /* the illustration starts level with the "Naše služby" link */
+  align-items: flex-start;
   justify-content: space-between;
   gap: 3rem;
 }
@@ -1519,13 +1520,22 @@ a.card--service:hover .card__title {
     left: 0;
     transform: none;
   }
+  /* order on mobile: "Naše služby" link, illustration, then the rest of the text */
   .service__body {
-    flex-direction: column-reverse;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .service__text {
+    display: contents;
+  }
+  .service__back {
+    order: -2;
   }
   .service__image {
+    order: -1;
     width: 80%;
     align-self: center;
+    margin-block: 1.5rem;
   }
   .service-grid,
   .service-steps {
