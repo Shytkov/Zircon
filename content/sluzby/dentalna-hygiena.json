@@ -64,32 +64,32 @@
         "title": "Kontrola",
         "text": "Prezrieme zuby a ďasná a ukážeme vám, kde sa usádza povlak a kameň.",
         "image": {
-          "src": "/assets/photos/hygiena-kontrola-800.webp",
-          "alt": "Zubárka prezerá pacientke zuby zrkadielkom"
+          "src": "/assets/illustrations/hygiena-krok-kontrola-800.webp",
+          "alt": "Model chrupu s povlakom pri ďasnách a zubným zrkadielkom"
         }
       },
       {
         "title": "Zubný kameň",
         "text": "Ultrazvukom šetrne odstránime kameň nad ďasnom aj tesne pod ním.",
         "image": {
-          "src": "/assets/photos/hygiena-kamen-800.webp",
-          "alt": "Odstraňovanie zubného kameňa ultrazvukovým nástrojom"
+          "src": "/assets/illustrations/hygiena-krok-kamen-800.webp",
+          "alt": "Ultrazvukový nástroj pri zubnom kameni na modeli chrupu"
         }
       },
       {
         "title": "Pieskovanie",
         "text": "Jemný prášok s vodou odstráni povlak a pigmenty, potom zuby vyleštíme.",
         "image": {
-          "src": "/assets/photos/hygiena-lestenie-800.webp",
-          "alt": "Čistenie zubov prúdom prášku a vody"
+          "src": "/assets/illustrations/hygiena-krok-pieskovanie-800.webp",
+          "alt": "Pieskovací nástroj smeruje prúd na povrch zubov"
         }
       },
       {
         "title": "Domáca starostlivosť",
         "text": "Poradíme, ako čistiť zuby, a odporučíme kefku a medzizubné pomôcky.",
         "image": {
-          "src": "/assets/photos/hygiena-starostlivost-800.webp",
-          "alt": "Zubárka ukazuje pacientke čistenie zubov na modeli chrupu"
+          "src": "/assets/illustrations/hygiena-krok-starostlivost-800.webp",
+          "alt": "Zubná a medzizubná kefka vedľa modelu chrupu"
         }
       }
     ],
