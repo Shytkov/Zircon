@@ -64,32 +64,32 @@
         "title": "Konzultácia",
         "text": "Prezrieme chrup, urobíme röntgen a navrhneme plán liečby aj s cenou.",
         "image": {
-          "src": "/assets/photos/rtg-vysledok-800.webp",
-          "alt": "Lekárka ukazuje pacientke panoramatickú snímku"
+          "src": "/assets/illustrations/implantaty-krok-konzultacia-implant-800.webp",
+          "alt": "Zubár ukazuje implantát na panoramatickej snímke chrupu"
         }
       },
       {
         "title": "Zavedenie implantátu",
         "text": "V lokálnej anestézii vložíme implantát do kosti a ranu zašijeme.",
         "image": {
-          "src": "/assets/photos/implantaty-zakrok-800.webp",
-          "alt": "Zubár v rúšku ošetruje pacienta v zubnom kresle pod lampou"
+          "src": "/assets/illustrations/implantaty-krok-zavedenie-800.webp",
+          "alt": "Ilustrácia zavádzania implantátu medzi dva zuby"
         }
       },
       {
         "title": "Hojenie",
         "text": "Implantát sa niekoľko mesiacov spája s kosťou, medzitým chodíte na kontroly.",
         "image": {
-          "src": "/assets/photos/implantaty-kontrola-800.webp",
-          "alt": "Zubárka pri kontrole s usmievajúcou sa pacientkou"
+          "src": "/assets/illustrations/implantaty-krok-hojenie-800.webp",
+          "alt": "Implantát v reze čeľuste vedľa kalendára a hodín"
         }
       },
       {
         "title": "Korunka",
         "text": "Na implantát upevníme korunku vyrobenú na mieru podľa vašich zubov.",
         "image": {
-          "src": "/assets/photos/implantaty-korunka-800.webp",
-          "alt": "Model chrupu s implantátom a korunkou medzi vlastnými zubami"
+          "src": "/assets/illustrations/implantaty-krok-korunka-800.webp",
+          "alt": "Korunka na implantáte medzi dvoma zubami"
         }
       }
     ],
