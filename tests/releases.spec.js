@@ -3,10 +3,23 @@ import { readFileSync } from 'node:fs';
 import { validateRelease } from '../lib/releases.js';
 
 test('release API requires login', async ({ request }) => {
-  expect((await request.get('/api/releases')).status()).toBe(401);
+  for (const url of [
+    '/api/releases',
+    '/releases/v1.0.0.md',
+    '/releases/README.md',
+    '/%72eleases/v1.0.0.md',
+  ]) {
+    expect((await request.get(url)).status()).toBe(404);
+  }
+  expect((await request.get('/api/releases', { headers: { authorization: 'Bearer wrong' } })).status()).toBe(
+    404,
+  );
   const response = await request.get('/api/releases', { headers: { authorization: 'Bearer admin' } });
   expect(response.status()).toBe(200);
-  expect(Array.isArray(await response.json())).toBeTruthy();
+  expect(response.headers()['cache-control']).toContain('no-store');
+  expect(await response.json()).toContain(
+    readFileSync('releases/v1.0.0.md', 'utf8').replaceAll('\r\n', '\n'),
+  );
 });
 test('release format requires matching tag and a section', () => {
   expect(() => validateRelease('v1.0.0.md', '# v1.0.1 — 1. 1. 2026\n## Web\n- Text')).toThrow();

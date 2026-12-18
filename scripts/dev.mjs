@@ -2,7 +2,7 @@
 //   ADMIN_PASSWORD=secret npm run dev   →  http://localhost:3000  and  /admin/
 // Without BLOB_READ_WRITE_TOKEN the price list is stored in data/prices.local.json.
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -52,6 +52,11 @@ async function handleStatic(res, url) {
   }
   try {
     if ((await stat(path)).isDirectory()) path = join(path, 'index.html');
+    path = await realpath(path);
+    if (!path.startsWith(root) || /[\\/]releases([\\/]|$)/i.test(path) || /\.md$/i.test(path)) {
+      res.writeHead(404).end('Not found');
+      return;
+    }
     const data = await readFile(path);
     res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' }).end(data);
   } catch {

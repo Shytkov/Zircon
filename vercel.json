@@ -1,1 +1,5 @@
-{ "functions": { "api/releases.js": { "includeFiles": "releases/*.md" } } }
+{
+  "buildCommand": "node lib/build-public.mjs",
+  "outputDirectory": "dist",
+  "functions": { "api/releases.js": { "includeFiles": "releases/*.md" } }
+}
