@@ -64,32 +64,32 @@
         "title": "Konzultácia",
         "text": "Prezrieme zuby a ďasná a podľa vzorkovníka určíme ich súčasný odtieň.",
         "image": {
-          "src": "/assets/photos/bielenie-odtien-800.webp",
-          "alt": "Ruky v rukaviciach držia vzorkovník odtieňov zubov"
+          "src": "/assets/illustrations/bielenie-krok-odtien-800.webp",
+          "alt": "Model chrupu so vzorkovníkom odtieňov zubov"
         }
       },
       {
         "title": "Príprava",
         "text": "Zuby očistíme od povlaku a ďasná prekryjeme ochrannou vrstvou.",
         "image": {
-          "src": "/assets/photos/bielenie-priprava-800.webp",
-          "alt": "Zubárka v rukaviciach prezerá pacientke zuby"
+          "src": "/assets/illustrations/bielenie-krok-priprava-800.webp",
+          "alt": "Ochranná vrstva pozdĺž línie ďasien na modeli chrupu"
         }
       },
       {
         "title": "Bielenie",
         "text": "Na zuby nanesieme bieliaci gél a aktivujeme ho lampou.",
         "image": {
-          "src": "/assets/photos/bielenie-lampa-800.webp",
-          "alt": "Modré svetlo lampy svieti na zuby pacienta počas bielenia"
+          "src": "/assets/illustrations/bielenie-krok-lampa-800.webp",
+          "alt": "Modré svetlo bieliacej lampy dopadá na zuby na modeli"
         }
       },
       {
         "title": "Výsledok",
         "text": "Porovnáme odtieň so vzorkovníkom a poradíme, ako si farbu udržať.",
         "image": {
-          "src": "/assets/photos/bielenie-vysledok-800.webp",
-          "alt": "Úsmev s bielymi zubami zblízka"
+          "src": "/assets/illustrations/bielenie-krok-vysledok-800.webp",
+          "alt": "Model vybieleného chrupu vedľa dvoch vzoriek odtieňov"
         }
       }
     ],

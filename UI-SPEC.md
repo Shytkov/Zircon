@@ -108,8 +108,63 @@
   - вводный текст «O ošetrení» — `.service-part__text` без фото, шириной до 70rem, под ним факты;
   - короткие факты — `.service-facts`, карточки `.card--accent` с иконкой Lucide на голубой плашке и крупным словом в `<strong>`; три в ряд, четыре — с `.service-facts--four` сеткой 2×2 (на 900px — одна колонка);
   - показания — `.service-grid`, 4 карточки `.card` в ряд (на 900px — 2, на 520px — 1);
-  - шаги — `.service-steps`: фото 3:2 со скруглением, розовая цифра `--fs-h1` над розовой линией, заголовок и текст;
+  - шаги — `.service-steps`: изображения 3:2 со скруглением, розовая цифра `--fs-h1` над розовой линией, заголовок и текст;
   - цена — таблица `.price-table--two` как в цене и кнопки «Dohodnúť termín» + «Celý cenník».
+
+## Иллюстрации для страниц услуг
+
+Квадратный PNG высокого разрешения с прозрачным фоном служит исходником. Для сайта экспортируем иллюстрации в WebP. Пропорции и размер подбираем по композиции и фактической рамке компонента. Для текущих карточек `.service-steps` подходит экспорт 3:2 (800 × 533 px). При адаптации сохраняем все значимые части сцены и проверяем читаемость на ширине 1400 и 375 px.
+
+Для каждой сцены подставь описание в шаблон ниже и приложи утверждённые иллюстрации серии как референсы.
+
+### Шаблон промпта
+
+```text
+Create a high-quality isometric vector-style illustration for a modern professional dental clinic website.
+
+Visual style:
+- Modern isometric illustration with a subtle 3/4 perspective.
+- Clean, smooth, rounded geometric shapes and consistent dark navy-blue outlines.
+- Flat colors with subtle gradients and soft highlights.
+- Slight three-dimensional depth without photorealism.
+- Friendly, professional, clean medical aesthetic.
+- Consistent proportions and visual language across the collection.
+
+Color palette:
+- Primary blue: #1555B6
+- Dark navy outlines: #103B80
+- Secondary blue: #609AF0
+- Pink accents: #E980AD
+- Pale blue shadows: #D4E0F8
+- Off-white: #F8FAFF
+- Soft peach skin tones: #FFCCB9
+
+Characters:
+- Simplified human figures with natural proportions and minimal facial features.
+- Dark blue hair and white, blue, or pink medical clothing.
+- Friendly, professional body language.
+
+Composition:
+- One clearly recognizable central subject in a balanced, compact composition.
+- Include only relevant dental instruments and supporting elements.
+- Use a subtle pale-blue oval ground shadow when appropriate.
+- Keep every object fully within the canvas, with generous empty space around the illustration.
+
+Technical requirements:
+- High-resolution square PNG with a clean, truly transparent alpha channel.
+- Smooth, anti-aliased edges without background artifacts or white halos.
+- No text, captions, letters, logos, watermarks, or decorative frames.
+
+Avoid:
+- Photorealism, excessive 3D rendering, thick black outlines, and harsh shadows.
+- Unnecessary decorative objects and floating equipment parts.
+- Anatomically incorrect teeth and unrecognizable dental equipment.
+
+Scene to illustrate:
+[INSERT SCENE DESCRIPTION HERE]
+
+Use the attached reference illustrations as the primary visual style guide. Preserve their color palette, outline thickness, shading, proportions, and overall aesthetic.
+```
 
 ## Анимации главной
 
