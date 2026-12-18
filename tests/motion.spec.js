@@ -1,0 +1,95 @@
+import { test, expect } from '@playwright/test';
+
+// Home page motion: the hero and the two cards below it animate on load (CSS only);
+// "Benefity" and the quote in "O nás" wait hidden and play once when scrolled into view (reveal.js).
+
+const animationNames = (locator) => locator.evaluate((el) => el.getAnimations().map((a) => a.animationName));
+
+test('hero texts and the two cards below animate on load', async ({ page }) => {
+  await page.goto('/');
+  await expect.poll(() => animationNames(page.locator('.hero__title'))).toContain('motion-rise');
+  await expect.poll(() => animationNames(page.locator('.appointment .termin'))).toContain('motion-rise');
+  // Once the intro is over everything stays visible.
+  await expect(page.locator('.appointment .termin')).toHaveCSS('opacity', '1', { timeout: 5000 });
+  await expect(page.locator('.hero__title')).toHaveCSS('opacity', '1');
+});
+
+test('blocks below the first screen wait, then reveal once when scrolled to', async ({ page }) => {
+  await page.goto('/');
+  const benefits = page.locator('.benefits');
+  const about = page.locator('#o-nas');
+  await expect(benefits).toHaveClass(/is-reveal-wait/);
+  await expect(about).toHaveClass(/is-reveal-wait/);
+  await expect(benefits.locator('.benefits__list > li').first()).toHaveCSS('opacity', '0');
+
+  await benefits.scrollIntoViewIfNeeded();
+  await expect(benefits).toHaveClass(/is-revealed/);
+  await expect(benefits).not.toHaveClass(/is-reveal-wait/);
+  await expect(benefits.locator('.benefits__list > li').last()).toHaveCSS('opacity', '1', { timeout: 5000 });
+  await expect(about).toHaveClass(/is-reveal-wait/);
+
+  await about.scrollIntoViewIfNeeded();
+  await expect(about).toHaveClass(/is-revealed/);
+  // Only the quote card moves; the photo stays put.
+  await expect
+    .poll(() => animationNames(about.locator('.about__row > .feedback')))
+    .toContain('motion-from-left');
+  expect(await animationNames(about.locator('.about__photo'))).toEqual([]);
+  await expect(about.locator('.signature')).toHaveText('Dr. Miklós Volujko');
+
+  // Scrolling back up and down again does not replay it.
+  await page.evaluate('window.scrollTo(0, 0)');
+  await benefits.scrollIntoViewIfNeeded();
+  await expect(benefits).toHaveClass(/is-revealed/);
+  await expect(benefits).not.toHaveClass(/is-reveal-wait/);
+});
+
+test.describe('with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('nothing animates or waits hidden', async ({ page }) => {
+    await page.goto('/');
+    expect(await animationNames(page.locator('.hero__title'))).toEqual([]);
+    expect(await animationNames(page.locator('.appointment .termin'))).toEqual([]);
+    await expect(page.locator('.benefits')).not.toHaveClass(/is-reveal-wait/);
+    await expect(page.locator('#o-nas')).not.toHaveClass(/is-reveal-wait/);
+    await expect(page.locator('.benefits__list > li').first()).toHaveCSS('opacity', '1');
+  });
+});
+
+test.describe('rotating hero title', () => {
+  const PHRASES = [
+    'Váš zubár v Moldave nad Bodvou',
+    'Váš úsmev v dobrých rukách',
+    'Moderná stomatológia s ľudským prístupom',
+  ];
+  const active = (page) => page.locator('.hero__phrase.is-active');
+
+  test('shows three phrases in turn, one at a time, under the new eyebrow', async ({ page }) => {
+    await page.clock.install();
+    await page.goto('/');
+    await expect(page.locator('.hero__eyebrow')).toHaveText('Zubná klinika Zircon');
+    await expect(page.locator('.hero__phrase')).toHaveText(PHRASES);
+    await expect(active(page)).toHaveText(PHRASES[0]);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(PHRASES[0]);
+
+    for (const phrase of [PHRASES[1], PHRASES[2], PHRASES[0]]) {
+      await page.clock.runFor(5500);
+      await expect(active(page)).toHaveCount(1);
+      await expect(active(page)).toHaveText(phrase);
+      // Screen readers get only the phrase on screen.
+      await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(phrase);
+    }
+  });
+
+  test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('stays on the first phrase', async ({ page }) => {
+      await page.clock.install();
+      await page.goto('/');
+      await page.clock.runFor(20000);
+      await expect(active(page)).toHaveText(PHRASES[0]);
+    });
+  });
+});

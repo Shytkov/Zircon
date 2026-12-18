@@ -41,6 +41,7 @@
   --fs-lead: 1.875rem;
   --fs-body: 1.5rem;
   --gutter: 2rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Selected text: soft brand pink; the text keeps its own colour */
@@ -232,6 +233,9 @@ ul {
   padding-top: 1.5rem;
 }
 .hero__text {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   width: min(100% - 2 * var(--gutter), 100rem);
   min-height: 56rem;
   display: flex;
@@ -255,6 +259,7 @@ ul {
   gap: 1.75rem;
 }
 .hero__eyebrow {
+  animation: motion-rise 1.1s var(--ease-out-soft) 0.3s both;
   align-self: flex-start;
   padding: 0.6rem 1.4rem;
   border-radius: 999px;
@@ -265,13 +270,40 @@ ul {
   color: var(--pink-line);
 }
 .hero__title {
-  font-size: 6rem;
+  animation: motion-rise 1.1s var(--ease-out-soft) 0.6s both;
+  display: grid;
+  max-width: 10.5em;
+  font-size: 4.5rem;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
+/* Rotating title (hero-title.js): the phrases share one grid cell, so the height is the
+   tallest one's and nothing below jumps. The first phrase is the one without the script. */
+.hero__phrase {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.25em);
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+}
+.hero__phrase.is-active {
+  opacity: 1;
+  transform: none;
+}
+.hero__phrase.is-leaving {
+  opacity: 0;
+  transform: translateY(-0.25em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__phrase {
+    transition: none;
+  }
+}
 .hero__actions {
+  animation: motion-rise 1.1s var(--ease-out-soft) 0.9s both;
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
@@ -1623,6 +1655,115 @@ a.card--service:hover .card__more svg {
   color: rgba(255, 255, 255, 0.5);
 }
 
+/* ---------- Home page motion: hero intro on load, blocks revealed on scroll ---------- */
+/* Hero: the photo eases out of a slight zoom, the texts rise one after another
+   (their animation sits on .hero__eyebrow / __title / __actions), then the two cards
+   below come up. Runs once on load, CSS only. */
+.hero__text::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: inherit;
+  animation: motion-zoom 2.4s var(--ease-out-soft) both;
+}
+.appointment .feedback,
+.appointment .termin {
+  --rise: 4.5rem;
+
+  animation: motion-rise 1.2s var(--ease-out-soft) 0.7s both;
+}
+.appointment .termin {
+  animation-delay: 0.85s;
+}
+
+/* Scroll reveal (reveal.js): blocks marked data-reveal wait hidden (.is-reveal-wait)
+   until a quarter of them is on screen, then play once (.is-revealed). */
+.benefits.is-reveal-wait .benefits__image,
+.benefits.is-reveal-wait .benefits__list > li,
+.about.is-reveal-wait .about__row > .feedback {
+  opacity: 0;
+}
+.benefits.is-revealed .benefits__image {
+  animation: motion-fade 1.2s var(--ease-out-soft) both;
+}
+.benefits.is-revealed .benefits__list > li {
+  --rise: 4.5rem;
+
+  animation: motion-rise 1s var(--ease-out-soft) both;
+}
+.benefits.is-revealed .benefits__list > li:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.benefits.is-revealed .benefits__list > li:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.benefits.is-revealed .benefits__list > li:nth-child(4) {
+  animation-delay: 0.36s;
+}
+.benefits.is-revealed .benefits__list > li:nth-child(5) {
+  animation-delay: 0.48s;
+}
+.benefits.is-revealed .benefits__list > li:nth-child(6) {
+  animation-delay: 0.6s;
+}
+.about.is-revealed .about__row > .feedback {
+  animation: motion-from-left 1.3s var(--ease-out-soft) both;
+}
+
+@keyframes motion-zoom {
+  from {
+    transform: scale(1.06);
+  }
+}
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 1.5rem));
+  }
+}
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes motion-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide, -8rem));
+  }
+}
+@media (max-width: 900px) {
+  .hero__eyebrow,
+  .hero__title,
+  .hero__actions {
+    --rise: 1rem;
+  }
+  .appointment .feedback,
+  .appointment .termin,
+  .benefits.is-revealed .benefits__list > li {
+    --rise: 3rem;
+  }
+  .about.is-revealed .about__row > .feedback {
+    --slide: -3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__text::before,
+  .hero__eyebrow,
+  .hero__title,
+  .hero__actions,
+  .appointment .feedback,
+  .appointment .termin,
+  .benefits.is-revealed .benefits__image,
+  .benefits.is-revealed .benefits__list > li,
+  .about.is-revealed .about__row > .feedback {
+    animation: none;
+  }
+}
+
 /* ---------- Tablet & mobile: stack columns ---------- */
 @media (max-width: 900px) {
   :root {
@@ -1680,7 +1821,7 @@ a.card--service:hover .card__more svg {
     padding: 5rem 2.4rem 10rem;
   }
   .hero__title {
-    font-size: 4.6rem;
+    font-size: 3.6rem;
   }
   .section-title {
     font-size: 4rem;
@@ -1789,7 +1930,7 @@ a.card--service:hover .card__more svg {
     display: none;
   }
   .hero__title {
-    font-size: 4.2rem;
+    font-size: 3.2rem;
   }
   .price-table th,
   .price-table td {

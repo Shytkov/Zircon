@@ -50,8 +50,12 @@
     <section class="hero">
       <div class="container hero__text">
         <div class="hero__titles">
-          <p class="hero__eyebrow">Staráme sa o váš úsmev</p>
-          <h1 class="hero__title">Zaviazaní k <br />dokonalosti</h1>
+          <p class="hero__eyebrow">Zubná klinika Zircon</p>
+          <h1 class="hero__title" data-rotate>
+            <span class="hero__phrase is-active">Váš zubár v&nbsp;Moldave nad Bodvou</span>
+            <span class="hero__phrase" aria-hidden="true">Váš úsmev v&nbsp;dobrých rukách</span>
+            <span class="hero__phrase" aria-hidden="true">Moderná stomatológia s&nbsp;ľudským prístupom</span>
+          </h1>
         </div>
         <div class="hero__actions">
           <a href="#sluzby" class="btn btn--ghost">Zobraziť naše služby</a>
@@ -201,7 +205,7 @@
     </section>
 
     <!-- Benefits -->
-    <section class="section section--gray benefits">
+    <section class="section section--gray benefits" data-reveal>
       <div class="container section__content">
         <h2 class="section-title">Benefity</h2>
         <div class="benefits__body">
@@ -297,7 +301,7 @@
     </section>
 
     <!-- About -->
-    <section class="about" id="o-nas">
+    <section class="about" id="o-nas" data-reveal>
       <div class="container about__inner">
         <h2 class="section-title about__title">O Nas</h2>
         <div class="about__row">
@@ -308,7 +312,7 @@
               trpezlivosťou a úprimnou snahou pomôcť.
             </blockquote>
             <span class="feedback__line"></span>
-            <figcaption class="signature">Miklós Volujko</figcaption>
+            <figcaption class="signature">Dr. Miklós Volujko</figcaption>
           </figure>
           <div class="about__media">
             <img class="about__arc" src="assets/about-arc.svg" alt="" />
@@ -746,5 +750,7 @@
     <script src="hours.js" defer></script>
     <script src="reviews.js" defer></script>
     <script src="contacts.js" defer></script>
+    <script src="reveal.js" defer></script>
+    <script src="hero-title.js" defer></script>
   </body>
 </html>
