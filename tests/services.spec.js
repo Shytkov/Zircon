@@ -117,8 +117,51 @@ test('services overview lists every service', async ({ page, baseURL }) => {
   const cards = page.locator('.services__grid a.card--service');
   await expect(cards).toHaveCount(services.length);
   for (const [i, [url]] of services.entries()) await expect(cards.nth(i)).toHaveAttribute('href', url);
+  // Every tile has its illustration and a "Zistiť viac" link
+  await expect(cards.locator('.card__more')).toHaveCount(services.length);
+  for (const more of await cards.locator('.card__more').all()) await expect(more).toHaveText('Zistiť viac');
+  const images = cards.locator('.card__image');
+  for (let i = 0; i < (await images.count()); i++) await images.nth(i).scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => images.evaluateAll((imgs) => imgs.filter((img) => !img.complete || !img.naturalWidth).length))
+    .toBe(0);
   await page.waitForLoadState('networkidle');
   expect(errors).toEqual([]);
+});
+
+test('services overview tiles are all the same size and nothing sticks out', async ({ page }) => {
+  await page.goto('/sluzby/');
+  const boxes = await page.locator('.services__grid a.card--service').evaluateAll((cards) =>
+    cards.map((card) => {
+      const tile = card.getBoundingClientRect();
+      const image = card.querySelector('.card__image').getBoundingClientRect();
+      const title = card.querySelector('.card__title').getBoundingClientRect();
+      return {
+        width: Math.round(tile.width),
+        height: Math.round(tile.height),
+        image: Math.round(image.width),
+        inside: image.right <= tile.right && title.right <= image.left,
+      };
+    }),
+  );
+  for (const box of boxes) {
+    expect(box).toEqual({ ...boxes[0], inside: true });
+  }
+});
+
+test('services overview tile shows the gradient ring on hover and stays in place', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'no hover on a phone');
+  await page.goto('/sluzby/');
+  const card = page.locator('.services__grid a.card--service').first();
+  const ring = () =>
+    card.evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el, '::after').opacity);
+  expect(await ring()).toBe('0');
+  await card.hover();
+  await expect.poll(ring).toBe('1');
+  await expect(card).toHaveCSS('transform', 'none');
 });
 
 test('home service cards link to their pages', async ({ page }) => {
