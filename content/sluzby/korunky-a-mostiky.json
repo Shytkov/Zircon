@@ -64,32 +64,32 @@
         "title": "Vyšetrenie a plán",
         "text": "Prezrieme zub, podľa potreby urobíme röntgen a vyberieme materiál aj cenu.",
         "image": {
-          "src": "/assets/photos/korunky-model-800.webp",
-          "alt": "Ruky v rukaviciach ukazujú model čeľuste so zubami"
+          "src": "/assets/illustrations/korunky-krok-plan-800.webp",
+          "alt": "Model chrupu s vyznačeným zubom a röntgenovou snímkou"
         }
       },
       {
         "title": "Príprava zuba",
         "text": "V lokálnej anestézii zub obrúsime a nasadíme dočasnú korunku.",
         "image": {
-          "src": "/assets/photos/korunky-priprava-800.webp",
-          "alt": "Zubárka ošetruje pacientke zub vŕtačkou"
+          "src": "/assets/illustrations/korunky-krok-priprava-800.webp",
+          "alt": "Pripravený zub na modeli a dočasná korunka"
         }
       },
       {
         "title": "Odtlačok a výroba",
         "text": "Vezmeme odtlačok a korunku či mostík vyrobíme na mieru.",
         "image": {
-          "src": "/assets/photos/korunky-navrh-800.webp",
-          "alt": "Technik navrhuje na počítači model zubov"
+          "src": "/assets/illustrations/korunky-krok-odtlacok-800.webp",
+          "alt": "Odtlačková lyžica vedľa trojčlenného keramického mostíka"
         }
       },
       {
         "title": "Nasadenie",
         "text": "Skontrolujeme tvar, zhryz aj farbu a náhradu pevne prilepíme.",
         "image": {
-          "src": "/assets/photos/korunky-nasadenie-800.webp",
-          "alt": "Zubár pri pacientovi v kresle porovnáva farbu zubov"
+          "src": "/assets/illustrations/korunky-krok-nasadenie-800.webp",
+          "alt": "Nasadený trojčlenný mostík medzi susednými zubami"
         }
       }
     ],
