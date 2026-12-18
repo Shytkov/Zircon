@@ -7,6 +7,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+process.chdir(root);
 const port = Number(process.env.PORT) || 3000;
 process.env.ADMIN_PASSWORD ??= 'admin';
 

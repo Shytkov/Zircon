@@ -35,6 +35,7 @@ let password = sessionStorage.getItem(KEY) || '';
 // a tab may hold several sections (Kontakty = contacts + opening hours), saved together.
 const hoursEditor = createHoursEditor($('#hours'));
 const sections = {
+  releases: { panel: $('#panel-releases'), url: '/api/releases', adminOnly: true, render: renderReleases },
   hero: {
     url: '/api/hero',
     viewHref: '/',
@@ -96,6 +97,7 @@ const sections = {
 // Tab ↔ address hash, so a reload keeps the tab. #hodiny (the old hours tab) opens Kontakty
 // at the hours card.
 const HASHES = {
+  releases: '#zmeny',
   hero: '',
   prices: '#cennik',
   hours: '#hodiny',
@@ -159,6 +161,38 @@ $('#logout').addEventListener('click', () => {
 
 // ---------- render ----------
 // With several sections on a tab: an error wins, then unsaved changes, then the latest status.
+// The release format supports headings and lists only. Keep all content as plain text.
+function renderReleases(notes) {
+  const panel = sections.releases.panel;
+  panel.replaceChildren();
+  if (!notes.length) panel.textContent = 'Zatiaľ nebola vydaná žiadna verzia.';
+  function add(parent, tag, text) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  notes.forEach((markdown, i) => {
+    const [header, ...lines] = markdown.split('\n');
+    const [version, date] = header.slice(2).split(' — ');
+    const card = add(panel, 'details');
+    card.open = i === 0;
+    const title = add(card, 'summary', version);
+    if (!i) add(title, 'small', 'Aktuálna verzia');
+    add(card, 'p', date);
+    let list;
+    for (const line of lines) {
+      if (line.startsWith('## ')) {
+        add(card, 'h2', line.slice(3));
+        list = add(card, 'ul');
+      } else if (line.startsWith('- ') && list) add(list, 'li', line.slice(2));
+    }
+    const link = add(card, 'a', 'Stiahnuť Markdown (.md)');
+    link.download = version + '.md';
+    link.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(markdown);
+  });
+}
+
 function updateBar() {
   const group = tabSections(active).map((name) => sections[name]);
   const shown =
@@ -168,7 +202,8 @@ function updateBar() {
   els.status.textContent = shown.status.text;
   els.status.className = `status ${shown.status.cls}`;
   els.save.disabled = !group.some((s) => s.dirty) || group.some((s) => s.saving);
-  els.view.href = sections[active].viewHref;
+  els.save.hidden = els.view.hidden = active === 'releases';
+  if (!els.view.hidden) els.view.href = sections[active].viewHref;
   els.sectionTitle.textContent = $(
     'span',
     els.tabs.find((t) => t.dataset.section === active),

@@ -94,6 +94,20 @@
           >
             <i data-lucide="message-square-quote"></i><span>Recenzie</span>
           </button>
+          <button
+            class="side__tab"
+            id="tab-releases"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-releases"
+            data-section="releases"
+            data-short="Zmeny"
+            aria-label="História zmien"
+            tabindex="-1"
+          >
+            <i data-lucide="history"></i><span>História zmien</span>
+          </button>
         </div>
         <button class="btn btn--ghost side__logout" id="logout" type="button">
           <i data-lucide="log-out"></i>Odhlásiť
@@ -278,6 +292,13 @@
               <i data-lucide="message-square-plus"></i>Pridať recenziu
             </button>
           </div>
+          <div
+            class="content"
+            id="panel-releases"
+            role="tabpanel"
+            aria-labelledby="tab-releases"
+            hidden
+          ></div>
         </main>
       </div>
     </div>

@@ -1,3 +1,47 @@
+:where(#panel-releases) details {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  max-width: 620px;
+  overflow-wrap: anywhere;
+}
+#panel-releases summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-size: 20px;
+  font-weight: 700;
+}
+#panel-releases small {
+  display: inline-block;
+  font-size: 12px;
+  background: #edf5ff;
+  border-radius: 20px;
+  padding: 5px 10px;
+  margin-left: 10px;
+}
+#panel-releases h2 {
+  font-size: 16px;
+  margin: 22px 0 6px;
+}
+#panel-releases ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.55;
+}
+#panel-releases li + li {
+  margin-top: 8px;
+}
+#panel-releases li::marker {
+  color: var(--blue);
+}
+#panel-releases a {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--blue);
+}
+#panel-releases p {
+  color: var(--muted);
+}
 :root {
   --blue: #0e54ae;
   --blue-dark: #0a4b9f;
@@ -253,7 +297,7 @@ textarea.invalid {
     gap: 2px;
     min-width: 0;
     padding: 6px 2px;
-    font-size: 12px;
+    font-size: clamp(10px, 2.9vw, 12px);
     text-align: center;
   }
   .side__tab span {
