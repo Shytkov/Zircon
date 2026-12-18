@@ -270,7 +270,7 @@ test.describe('admin "Kontakty" tab', () => {
   test('on a phone all sections are in the bottom bar without scrolling', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'phone layout only');
     const tabs = page.getByRole('tab');
-    await expect(tabs).toHaveCount(6);
+    await expect(tabs).toHaveCount(5);
     const width = page.viewportSize().width;
     for (const tab of await tabs.all()) {
       const box = await tab.boundingBox();

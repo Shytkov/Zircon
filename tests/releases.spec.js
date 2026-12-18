@@ -32,9 +32,16 @@ for (const empty of [true, false]) {
     await page.route('**/api/releases*', (r) =>
       r.fulfill({ json: empty ? [] : [note, note.replace('1.1.0', '1.0.0')] }),
     );
-    await page.goto('/admin/#zmeny');
+    await page.goto(empty ? '/admin/#zmeny' : '/admin/');
     await page.locator('#password').fill('admin');
     await page.locator('#login-form button[type="submit"]').click();
+    if (!empty) {
+      const link = page.getByRole('link', { name: 'História zmien 1.1.0' });
+      await expect(page.getByRole('tab')).toHaveCount(5);
+      await link.click();
+      await expect(page).toHaveURL(/#zmeny$/);
+      await expect(link).toHaveAttribute('aria-current', 'page');
+    }
     const panel = page.locator('#panel-releases');
     await expect(panel).toBeVisible();
     await expect(page.locator('#save')).toBeHidden();

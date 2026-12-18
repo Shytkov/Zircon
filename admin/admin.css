@@ -196,8 +196,34 @@ textarea.invalid {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
-.side__logout {
+.side__version {
   margin-top: auto;
+  margin-bottom: -16px;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  padding: 10px 6px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+.side__version svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+}
+.side__version span:first-of-type {
+  margin-right: 4px;
+}
+.side__version:hover,
+.side__version:focus-visible,
+.side__version[aria-current] {
+  color: var(--blue);
+}
+.side__version:hover {
+  text-decoration: underline;
+}
+.side__logout {
   justify-content: center;
 }
 
@@ -231,6 +257,17 @@ textarea.invalid {
     align-items: center;
     gap: 8px 12px;
     padding: 12px 16px;
+  }
+  .side__version {
+    margin: 0;
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .side__version span:first-of-type {
+    display: none;
+  }
+  .side__logo {
+    padding-inline: 0;
   }
   .side__logout {
     margin: 0 0 0 auto;

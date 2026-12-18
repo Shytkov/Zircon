@@ -40,7 +40,12 @@ const sections = {
     panel: $('#panel-releases'),
     url: '/api/releases',
     adminOnly: true,
-    render: (notes) => renderHistory($('#panel-releases'), notes),
+    render: (notes) => {
+      const version = notes[0]?.split(' ')[1]?.slice(1) || '';
+      $('#version-number').textContent = version || '—';
+      $('.side__version').setAttribute('aria-label', ('História zmien ' + version).trim());
+      renderHistory($('#panel-releases'), notes);
+    },
   },
   hero: {
     url: '/api/hero',
@@ -178,10 +183,13 @@ function updateBar() {
   els.save.disabled = !group.some((s) => s.dirty) || group.some((s) => s.saving);
   els.save.hidden = els.view.hidden = active === 'releases';
   if (!els.view.hidden) els.view.href = sections[active].viewHref;
-  els.sectionTitle.textContent = $(
-    'span',
-    els.tabs.find((t) => t.dataset.section === active),
-  ).textContent;
+  els.sectionTitle.textContent =
+    active === 'releases'
+      ? 'História zmien'
+      : $(
+          'span',
+          els.tabs.find((t) => t.dataset.section === active),
+        ).textContent;
 }
 
 function setStatus(name, text, cls = '') {
@@ -197,10 +205,12 @@ function markDirty(name) {
 // ---------- section tabs in the sidebar (ARIA tabs: click, ↑/↓ or ←/→) ----------
 function showSection(name, focus = false) {
   active = sections[name].tab;
+  if (active === 'releases') $('.side__version').setAttribute('aria-current', 'page');
+  else $('.side__version').removeAttribute('aria-current');
   for (const tab of els.tabs) {
     const on = tab.dataset.section === active;
     tab.setAttribute('aria-selected', String(on));
-    tab.tabIndex = on ? 0 : -1;
+    tab.tabIndex = on || (active === 'releases' && tab === els.tabs[0]) ? 0 : -1;
     if (on && focus) tab.focus();
   }
   for (const [key, s] of Object.entries(sections)) if (s.tab === key) s.panel.hidden = key !== active;
@@ -209,6 +219,12 @@ function showSection(name, focus = false) {
   if (name !== active) sections[name].panel.scrollIntoView({ block: 'start' });
 }
 
+$('.side__version').addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  showSection('releases');
+  window.scrollTo(0, 0);
+});
 els.tabs.forEach((tab, i) => {
   tab.addEventListener('click', () => showSection(tab.dataset.section));
   tab.addEventListener('keydown', (e) => {
