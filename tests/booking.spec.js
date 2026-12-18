@@ -9,13 +9,18 @@ const dialog = (page) => page.locator('#booking-modal');
 const form = (page) => page.locator('#booking-form');
 const submit = (page) => form(page).locator('[type="submit"]');
 
-async function fillValidForm(page) {
+// Open the popup and pick "Zavolajte mi", the way with the form.
+async function openForm(page) {
   await page.locator('.termin [data-modal-open]').click();
-  await expect(dialog(page)).toBeVisible();
+  await dialog(page).locator('.choice', { hasText: 'Zavolajte mi' }).click();
+  await expect(form(page)).toBeVisible();
+}
+
+async function fillValidForm(page) {
+  await openForm(page);
   await form(page).locator('[name="name"]').fill('Ján Testovací');
   await form(page).locator('[name="phone"]').pressSequentially('0912345678');
-  await form(page).locator('[name="message"]').fill('Bolí ma zub.');
-  await form(page).locator('[name="consent"]').check();
+  await form(page).getByRole('button', { name: 'Bolí ma zub', exact: true }).click();
 }
 
 test.describe('popup', () => {
@@ -47,12 +52,12 @@ test.describe('popup', () => {
     await expect(done.getByRole('heading')).toBeFocused();
     await expect(done).toContainText('Vašu správu sme dostali, čoskoro sa vám ozveme.');
     await expect(form(page)).toBeHidden();
-    await expect(page.getByRole('tablist')).toBeHidden();
+    await expect(dialog(page).locator('.choices')).toBeHidden();
     expect(sent).toEqual({
       name: 'Ján Testovací',
       phone: '+421 912 345 678',
-      message: 'Bolí ma zub.',
-      consent: true,
+      message: 'Dobrý deň,\nprosím, zavolajte mi.\n\nS čím prichádzam: Bolí ma zub',
+      form: 'termin',
       website: '',
     });
 
@@ -60,6 +65,8 @@ test.describe('popup', () => {
     await done.getByRole('button', { name: 'Zavrieť' }).click();
     await expect(dialog(page)).toBeHidden();
     await page.locator('.termin [data-modal-open]').click();
+    await expect(dialog(page).locator('.choices')).toBeVisible();
+    await dialog(page).locator('.choice', { hasText: 'Zavolajte mi' }).click();
     await expect(form(page)).toBeVisible();
     await expect(done).toBeHidden();
     await expect(form(page).locator('[name="name"]')).toHaveValue('');
@@ -83,7 +90,6 @@ test.describe('popup', () => {
       await expect(error.getByRole('link')).toHaveAttribute('href', /^tel:\+421\d{9}$/);
       await expect(form(page).locator('[name="name"]')).toHaveValue('Ján Testovací');
       await expect(form(page).locator('[name="phone"]')).toHaveValue('+421 912 345 678');
-      await expect(form(page).locator('[name="consent"]')).toBeChecked();
       await expect(submit(page)).toBeEnabled();
       await expect(submit(page)).toHaveText('Odoslať správu');
 
@@ -101,27 +107,26 @@ test.describe('popup', () => {
       calls++;
       return route.fulfill({ json: { ok: true } });
     });
-    await page.locator('.termin [data-modal-open]').click();
+    await openForm(page);
     await submit(page).click();
     await expect(form(page).locator('.field__error').first()).toBeVisible();
     expect(calls).toBe(0);
   });
 
   test('the spam trap is not visible', async ({ page }) => {
-    await page.locator('.termin [data-modal-open]').click();
+    await openForm(page);
     await expect(form(page).locator('[name="website"]')).not.toBeInViewport();
     await expect(page.getByRole('textbox', { name: 'Nevypĺňajte' })).toHaveCount(0);
   });
 });
 
 test.describe('API /api/booking', () => {
-  const valid = { name: 'Ján Testovací', phone: '+421 912 345 678', message: '', consent: true };
+  const valid = { name: 'Ján Testovací', phone: '+421 912 345 678', message: '' };
 
   test('refuses an incomplete form with a Slovak message', async ({ request }) => {
     const cases = [
       [{ ...valid, name: ' ' }, 'Zadajte, prosím, meno a priezvisko.'],
       [{ ...valid, phone: '0912 345' }, 'Zadajte celé číslo v tvare +421 xxx xxx xxx.'],
-      [{ ...valid, consent: false }, 'Na odoslanie potrebujeme váš súhlas.'],
       [{ ...valid, message: 'a'.repeat(2001) }, 'Správa môže mať najviac 2000 znakov.'],
     ];
     for (const [data, error] of cases) {
@@ -211,12 +216,13 @@ test.describe('server code', () => {
         name: '  Ján\nTestovací ',
         phone: '0912345678',
         message: ' Ahoj\r\nsvet ',
-        consent: true,
       }),
-    ).toEqual({ name: 'Ján Testovací', phone: '+421 912 345 678', message: 'Ahoj\nsvet' });
-    expect(validateBooking({ name: 'Ján', phone: '00421 912 345 678', consent: true }).phone).toBe(
-      '+421 912 345 678',
+    ).toEqual({ name: 'Ján Testovací', phone: '+421 912 345 678', message: 'Ahoj\nsvet', form: 'termin' });
+    expect(validateBooking({ name: 'Ján', phone: '0912345678', form: 'konzultacia' }).form).toBe(
+      'konzultacia',
     );
+    expect(validateBooking({ name: 'Ján', phone: '0912345678', form: '<b>x</b>' }).form).toBe('termin');
+    expect(validateBooking({ name: 'Ján', phone: '00421 912 345 678' }).phone).toBe('+421 912 345 678');
   });
 
   test('normalizeMailSettings allows an empty address', () => {
@@ -234,6 +240,19 @@ test.describe('server code', () => {
     expect(mail.text).toContain('Telefón: +421 912 345 678');
     expect(mail.text).toContain('Správa:\n—');
     expect(mail.text).toContain('10:05');
+    expect(mail.text).toContain('formulára „Dohodnúť termín“');
+  });
+
+  test('bookingEmail names the consultation form', () => {
+    const mail = bookingEmail({
+      name: 'Ján Testovací',
+      phone: '+421 912 345 678',
+      message: 'Dobrý deň,\nchcem sa objednať na konzultáciu.',
+      form: 'konzultacia',
+    });
+    expect(mail.subject).toBe('Konzultácia z webu – Ján Testovací');
+    expect(mail.text).toContain('formulára „Objednať sa na konzultáciu“');
+    expect(mail.text).toContain('Správa:\nDobrý deň,\nchcem sa objednať na konzultáciu.');
   });
 
   test.describe('sendMail', () => {

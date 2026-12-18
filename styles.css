@@ -1803,45 +1803,160 @@ a.card--service:hover .card__title {
   max-width: 28em;
 }
 
-/* Tabs: Zavolať / WhatsApp / Zavolajte mi */
-.tabs {
+/* Step 1: how to get in touch — Zavolajte mi / Zavolať / WhatsApp. Step 2: the chosen way. */
+.choices {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 1.75em;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  gap: 0.85em;
+  margin: 2em 0 0;
+  padding: 0;
+  list-style: none;
 }
-.tabs__tab {
+.choices[hidden] {
+  display: none;
+}
+.choice {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  margin-bottom: -1px;
-  padding: 0.85em 0.5em;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: transparent;
+  gap: 1.1em;
+  width: 100%;
+  padding: 1.15em 1.25em;
+  border: 1px solid rgba(14, 84, 174, 0.1);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(16, 40, 80, 0.04),
+    0 0.4em 1.2em rgba(16, 40, 80, 0.05);
   font: inherit;
-  font-size: 1.125em;
-  color: rgba(0, 0, 0, 0.6);
-  white-space: nowrap;
+  text-align: left;
+  color: var(--ink);
   cursor: pointer;
   transition:
-    color 0.2s,
-    border-color 0.2s,
-    background 0.2s;
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s,
+    background 0.25s;
 }
-.tabs__tab:hover {
-  color: var(--blue);
-  background: rgba(14, 84, 174, 0.04);
+.choice:hover {
+  border-color: rgba(14, 84, 174, 0.25);
+  background: linear-gradient(90deg, var(--blue-50), #fff 70%);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
 }
-.tabs__tab[aria-selected='true'] {
-  color: var(--blue);
-  border-bottom-color: var(--blue);
-  font-weight: 500;
-}
-.tabs__tab:focus-visible {
+.choice:focus-visible {
   outline: 2px solid var(--blue);
-  outline-offset: -2px;
+  outline-offset: 3px;
+}
+.choice__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5em;
+  height: 3.5em;
+  flex: none;
+  border-radius: 16px;
+  background: var(--blue-50);
+  color: var(--blue);
+  transition: transform 0.25s;
+}
+.choice:hover .choice__icon {
+  transform: scale(1.06) rotate(-4deg);
+}
+.modal .choice__icon svg {
+  width: 1.55em;
+  height: 1.55em;
+  stroke-width: 1.8;
+}
+.choice__icon--pink {
+  background: var(--pink-50);
+  color: var(--pink-line);
+}
+.choice__icon--wa {
+  background: #e8f6ee;
+  color: #1fa855;
+}
+.choice__text {
+  display: grid;
+  gap: 0.3em;
+  flex: 1;
+}
+.choice__title {
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.choice__sub {
+  font-size: 0.95em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.choice__go {
+  display: grid;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blue-50);
+  color: var(--blue);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+.choice:hover .choice__go {
+  background: var(--blue);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* Step 2: the chosen icon above the title, "Späť" top left */
+.modal__badge {
+  margin-bottom: -0.25em;
+}
+.modal__badge[hidden] {
+  display: none;
+}
+.modal__back {
+  position: absolute;
+  top: 0.75em;
+  left: 0.75em;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  height: 2.25em;
+  padding: 0 0.9em 0 0.55em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-50);
+  font: inherit;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.modal__back:hover {
+  background: var(--blue);
+  color: #fff;
+}
+.modal__back[hidden] {
+  display: none;
+}
+
+.step-in {
+  animation: step-in 0.28s ease-out;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 1.5em));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-in {
+    animation: none;
+  }
 }
 
 .tabs__panel {
@@ -1925,28 +2040,6 @@ a.card--service:hover .card__title {
   color: rgba(0, 0, 0, 0.4);
 }
 
-.consent {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.75em;
-  margin-top: 1.25em;
-  font-size: 0.9em;
-  line-height: 1.4;
-  color: rgba(0, 0, 0, 0.6);
-}
-.consent input {
-  width: 1.25em;
-  height: 1.25em;
-  margin: 0.05em 0 0;
-  flex: none;
-  accent-color: var(--blue);
-}
-.consent a {
-  text-decoration: underline;
-  color: var(--blue);
-}
-
 .modal__submit {
   display: flex;
   align-items: center;
@@ -1980,6 +2073,126 @@ a.card--service:hover .card__title {
   color: var(--pink-line);
 }
 
+/* Consultation popup ("Objednať sa na konzultáciu"): name + phone, case chips,
+   an "Iné" text field and a collapsible preview of the message we send */
+.cases {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cases__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  margin-bottom: 0.75em;
+  padding: 0;
+  font-size: 1em;
+  color: rgba(0, 0, 0, 0.75);
+}
+.cases__hint {
+  font-size: 0.9em;
+  color: rgba(0, 0, 0, 0.5);
+}
+.cases__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.case {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.6em 1em;
+  border: 1px solid var(--blue-100);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 1em;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.case:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.case:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.case .case__check {
+  display: none;
+}
+.case[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.case[aria-pressed='true'] .case__check {
+  display: block;
+}
+.modal__contact {
+  margin-bottom: 1.5em;
+}
+.cases__other {
+  margin-top: 1em;
+}
+.cases__other[hidden] {
+  display: none;
+}
+.msg {
+  margin-top: 1.25em;
+  padding: 0.85em 1.1em;
+  border-radius: 10px;
+  background: var(--blue-50);
+  border-left: 3px solid var(--pink-accent);
+}
+.msg[hidden] {
+  display: none;
+}
+.msg__label {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--blue);
+}
+.msg__label::-webkit-details-marker {
+  display: none;
+}
+.msg__label:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.modal .msg__chevron {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.msg[open] .msg__chevron {
+  transform: rotate(180deg);
+}
+.msg__text {
+  margin-top: 0.6em;
+  white-space: pre-line;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.consult .modal__form {
+  margin-top: 1.75em;
+}
+.modal.is-done .modal__form {
+  display: none;
+}
+
 /* Sending */
 .modal__submit:disabled {
   cursor: progress;
@@ -2010,7 +2223,9 @@ a.card--service:hover .card__title {
 
 /* Thank-you panel: replaces the head, tabs and panels */
 .modal.is-done .modal__head,
-.modal.is-done .tabs,
+.modal.is-done .choices,
+.modal.is-done .modal__back,
+.modal.is-done .modal__badge,
 .modal.is-done .tabs__panel {
   display: none;
 }
@@ -2078,18 +2293,6 @@ a.card--service:hover .card__title {
   background: #fff;
   border-color: #c62f3b;
 }
-.consent > span:not(.field__error) {
-  flex: 1;
-}
-.consent .field__error {
-  flex-basis: 100%;
-  padding-left: 2.2em;
-  font-size: 1em;
-}
-.is-invalid.consent input {
-  outline: 2px solid #c62f3b;
-  outline-offset: 1px;
-}
 
 /* Sending failed: a block above the button, the form keeps what was typed */
 .form__error {
@@ -2118,10 +2321,13 @@ a.card--service:hover .card__title {
   .modal__grid {
     grid-template-columns: 1fr;
   }
-  .tabs__tab {
-    flex-direction: column;
-    gap: 0.3em;
-    font-size: 1em;
+  .choice {
+    gap: 0.9em;
+    padding: 1em;
+  }
+  .choice__icon {
+    width: 3em;
+    height: 3em;
   }
   .tabs__phone {
     font-size: 1.9em;

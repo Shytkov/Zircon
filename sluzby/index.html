@@ -164,55 +164,60 @@
     <!-- Booking popup (same as on the home page) -->
     <dialog class="modal" id="booking-modal" aria-labelledby="booking-title">
       <div class="modal__box">
+        <button class="modal__back" type="button" hidden>
+          <i data-lucide="chevron-left" aria-hidden="true"></i>Späť
+        </button>
         <button class="modal__close" type="button" data-modal-close aria-label="Zavrieť">
           <i data-lucide="x" aria-hidden="true"></i>
         </button>
 
         <div class="modal__head">
+          <span class="choice__icon modal__badge" hidden></span>
           <h2 class="modal__title" id="booking-title">Dohodnúť termín</h2>
           <span class="modal__line"></span>
           <p class="modal__lead">Vyberte si, ako nás chcete kontaktovať.</p>
         </div>
+        <ul class="choices">
+          <li>
+            <button class="choice" type="button" data-show="panel-callback">
+              <span class="choice__icon choice__icon--pink"
+                ><i data-lucide="phone-incoming" aria-hidden="true"></i
+              ></span>
+              <span class="choice__text"
+                ><span class="choice__title">Zavolajte mi</span
+                ><span class="choice__sub">Nechajte nám svoje údaje a ozveme sa vám späť.</span></span
+              >
+              <span class="choice__go"><i data-lucide="arrow-right" aria-hidden="true"></i></span>
+            </button>
+          </li>
+          <li>
+            <button class="choice" type="button" data-show="panel-call">
+              <span class="choice__icon"><i data-lucide="phone" aria-hidden="true"></i></span>
+              <span class="choice__text"
+                ><span class="choice__title">Zavolať</span
+                ><span class="choice__sub">+421&nbsp;951&nbsp;486&nbsp;925</span></span
+              >
+              <span class="choice__go"><i data-lucide="arrow-right" aria-hidden="true"></i></span>
+            </button>
+          </li>
+          <li>
+            <button class="choice" type="button" data-show="panel-whatsapp">
+              <span class="choice__icon choice__icon--wa"
+                ><i data-lucide="message-circle" aria-hidden="true"></i
+              ></span>
+              <span class="choice__text"
+                ><span class="choice__title">WhatsApp</span
+                ><span class="choice__sub">Napíšte nám na WhatsApp.</span></span
+              >
+              <span class="choice__go"><i data-lucide="arrow-right" aria-hidden="true"></i></span>
+            </button>
+          </li>
+        </ul>
 
-        <div class="tabs" role="tablist" aria-label="Spôsob kontaktu">
-          <button
-            class="tabs__tab"
-            type="button"
-            role="tab"
-            id="tab-callback"
-            aria-controls="panel-callback"
-            aria-selected="true"
-          >
-            <i data-lucide="phone-incoming" aria-hidden="true"></i>Zavolajte mi
-          </button>
-          <button
-            class="tabs__tab"
-            type="button"
-            role="tab"
-            id="tab-call"
-            aria-controls="panel-call"
-            aria-selected="false"
-            tabindex="-1"
-          >
-            <i data-lucide="phone" aria-hidden="true"></i>Zavolať
-          </button>
-          <button
-            class="tabs__tab"
-            type="button"
-            role="tab"
-            id="tab-whatsapp"
-            aria-controls="panel-whatsapp"
-            aria-selected="false"
-            tabindex="-1"
-          >
-            <i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp
-          </button>
-        </div>
-
-        <div class="tabs__panel" role="tabpanel" id="panel-callback" aria-labelledby="tab-callback">
+        <div class="tabs__panel" id="panel-callback" hidden>
           <p class="tabs__text">Nechajte nám svoje údaje a ozveme sa vám späť.</p>
           <form class="modal__form" id="booking-form" novalidate>
-            <div class="modal__grid">
+            <div class="modal__grid modal__contact">
               <label class="field">
                 <span class="field__label"
                   >Meno a priezvisko <span class="field__req" aria-hidden="true">*</span></span
@@ -232,24 +237,54 @@
                   required
                 />
               </label>
-              <label class="field field--wide">
-                <span class="field__label">S čím vám môžeme pomôcť?</span>
-                <textarea
-                  class="field__input field__input--area"
-                  name="message"
-                  rows="4"
-                  placeholder="Opíšte, s čím vám môžeme pomôcť…"
-                ></textarea>
-              </label>
             </div>
 
-            <label class="consent">
-              <input type="checkbox" name="consent" required />
-              <span
-                >Súhlasím so spracúvaním kontaktných údajov spoločnosťou VLADE s.r.o. na účel vybavenia môjho
-                dopytu. <a href="#" target="_blank" rel="noopener">Ochrana osobných údajov</a>.</span
-              >
-            </label>
+            <fieldset class="cases">
+              <legend class="cases__label">
+                S čím vám môžeme pomôcť? <span class="cases__hint">Môžete vybrať viac možností.</span>
+              </legend>
+              <div class="cases__list">
+                <button class="case" type="button" aria-pressed="false">
+                  <i data-lucide="check" class="case__check" aria-hidden="true"></i>Bolí ma zub
+                </button>
+                <button class="case" type="button" aria-pressed="false">
+                  <i data-lucide="check" class="case__check" aria-hidden="true"></i>Chýba mi zub
+                </button>
+                <button class="case" type="button" aria-pressed="false">
+                  <i data-lucide="check" class="case__check" aria-hidden="true"></i>Chcem krajší úsmev
+                </button>
+                <button class="case" type="button" aria-pressed="false">
+                  <i data-lucide="check" class="case__check" aria-hidden="true"></i>Krvácanie ďasien
+                </button>
+                <button class="case" type="button" aria-pressed="false">
+                  <i data-lucide="check" class="case__check" aria-hidden="true"></i>Citlivé zuby
+                </button>
+                <button class="case" type="button" aria-pressed="false">
+                  <i data-lucide="check" class="case__check" aria-hidden="true"></i>Preventívna prehliadka
+                </button>
+                <button
+                  class="case"
+                  type="button"
+                  aria-pressed="false"
+                  aria-controls="booking-other"
+                  data-other
+                >
+                  <i data-lucide="check" class="case__check" aria-hidden="true"></i>Iné
+                </button>
+              </div>
+              <label class="field cases__other" id="booking-other" hidden>
+                <span class="field__label">Opíšte, s čím prichádzate</span>
+                <textarea class="field__input" name="other" rows="2" maxlength="500"></textarea>
+              </label>
+            </fieldset>
+
+            <details class="msg" id="booking-msg" hidden>
+              <summary class="msg__label">
+                <i data-lucide="mail" aria-hidden="true"></i>Správa, ktorú odošleme klinike
+                <i data-lucide="chevron-down" class="msg__chevron" aria-hidden="true"></i>
+              </summary>
+              <p class="msg__text" id="booking-msg-text"></p>
+            </details>
 
             <!-- Spam trap: hidden from people, bots fill it in and the server then sends nothing -->
             <div class="hp" aria-hidden="true">
@@ -269,7 +304,7 @@
           </form>
         </div>
 
-        <div class="tabs__panel" role="tabpanel" id="panel-call" aria-labelledby="tab-call" hidden>
+        <div class="tabs__panel" id="panel-call" hidden>
           <p class="tabs__text">
             Zavolajte nám v ordinačných hodinách. Pri akútnej bolesti sa vám budeme venovať prednostne.
           </p>
@@ -280,7 +315,7 @@
           >
         </div>
 
-        <div class="tabs__panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" hidden>
+        <div class="tabs__panel" id="panel-whatsapp" hidden>
           <p class="tabs__text">
             Napíšte nám na WhatsApp. Odpovieme vám čo najskôr, zvyčajne ešte v ten istý pracovný deň.
           </p>
@@ -296,7 +331,7 @@
           >
         </div>
 
-        <!-- Shown instead of the tabs once the form has been sent -->
+        <!-- Shown instead of the form once it has been sent -->
         <div class="modal__done" id="booking-done" hidden>
           <span class="modal__done-icon"><i data-lucide="circle-check" aria-hidden="true"></i></span>
           <h2 class="modal__title" id="booking-done-title" tabindex="-1">Ďakujeme!</h2>
