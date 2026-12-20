@@ -823,9 +823,10 @@ a.card--service:hover .card__more svg {
   border-top: 1px solid var(--blue-100);
 }
 
+/* Same rhythm as .insurers__text: eyebrow, title and content 1.5rem apart */
 .benefits__reviews-intro {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 /* Two columns of small cards next to the illustration */
@@ -2036,7 +2037,7 @@ a.card--service:hover .card__more svg {
   }
   .benefits__reviews {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 3rem;
     margin-top: 0.75rem;
     padding-top: 2rem;
   }
