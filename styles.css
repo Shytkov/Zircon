@@ -392,7 +392,6 @@ ul {
 .reviews__slide {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-rows: auto auto 1fr;
   align-content: start;
   gap: 0.9rem;
   min-width: 0;
@@ -407,10 +406,46 @@ ul {
   visibility: visible;
   opacity: 1;
 }
+/* Long reviews are cut to 4 lines until "Čítať ďalej" opens them. */
 .reviews__slide blockquote {
+  display: -webkit-box;
+  overflow: hidden;
   color: var(--ink);
   font-size: var(--fs-lead);
-  line-height: 1.55;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.reviews__slide.is-open blockquote {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+}
+
+.reviews__more {
+  justify-self: start;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reviews__more:hover {
+  text-decoration: underline;
+}
+
+.reviews__more:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 
 /* Google-style head: initial in a circle and the author's name, then stars and how long ago. */

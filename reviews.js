@@ -1,7 +1,8 @@
 // Review carousel in the Benefits section on the home page, filled from /api/reviews (edited in /admin).
 // The review written in index.html stays as the fallback while loading or if the request fails.
 // Dots and swipe switch reviews; they also change on their own every 7 s, except while
-// the pointer or focus is inside the block or the visitor prefers reduced motion.
+// the pointer or focus is inside the block, a review is opened or the visitor prefers reduced motion.
+// Long texts are cut to a few lines; "Čítať ďalej" opens the rest, as on Google.
 (function () {
   var root = document.getElementById('recenzie');
   if (!root) return;
@@ -16,9 +17,32 @@
   var timer = null;
   var hovered = false;
   var focused = false;
+  var opened = false;
+
+  // Shows the button only where the text is cut; an opened review is left as it is.
+  function markLong() {
+    slides.forEach(function (slide) {
+      var more = slide.querySelector('.reviews__more');
+      if (!more || slide.classList.contains('is-open')) return;
+      var quote = slide.querySelector('blockquote');
+      more.hidden = quote.scrollHeight <= quote.clientHeight + 1;
+    });
+  }
+
+  function setOpen(slide, open) {
+    var more = slide.querySelector('.reviews__more');
+    if (!more) return;
+    slide.classList.toggle('is-open', open);
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'Zobraziť menej' : 'Čítať ďalej';
+  }
 
   function show(index) {
     current = (index + slides.length) % slides.length;
+    slides.forEach(function (slide) {
+      setOpen(slide, false);
+    });
+    opened = false;
     slides.forEach(function (slide, i) {
       var on = i === current;
       slide.classList.toggle('is-active', on);
@@ -37,7 +61,7 @@
 
   function start() {
     stop();
-    if (reduceMotion || hovered || focused || slides.length < 2) return;
+    if (reduceMotion || hovered || focused || opened || slides.length < 2) return;
     // While switching on its own, screen readers are not interrupted.
     track.setAttribute('aria-live', 'off');
     timer = setInterval(function () {
@@ -118,8 +142,22 @@
     }
 
     var quote = document.createElement('blockquote');
+    quote.id = 'recenzia-text-' + (i + 1);
     quote.textContent = review.text;
-    el.append(quote);
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'reviews__more';
+    more.hidden = true;
+    more.setAttribute('aria-controls', quote.id);
+    more.setAttribute('aria-expanded', 'false');
+    more.textContent = 'Čítať ďalej';
+    more.addEventListener('click', function () {
+      opened = !el.classList.contains('is-open');
+      setOpen(el, opened);
+      if (opened) stop();
+      else start();
+    });
+    el.append(quote, more);
     return el;
   }
 
@@ -146,8 +184,16 @@
     nav.hidden = slides.length < 2;
     root.dataset.loaded = '';
     if (slides.length) show(0);
+    markLong();
+    if (document.fonts) document.fonts.ready.then(markLong);
     start();
   }
+
+  var resizeFrame = null;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(markLong);
+  });
 
   root.addEventListener('mouseenter', function () {
     hovered = true;

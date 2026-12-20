@@ -59,6 +59,44 @@ test.describe('home page carousel', () => {
     await expect(carousel(page).locator('.reviews__meta')).toHaveCount(0);
   });
 
+  test('a long review is cut and opens with "Čítať ďalej"', async ({ page }) => {
+    await page.clock.install();
+    const long = {
+      text: 'Veľmi dlhá ukážková recenzia, ktorá sa nezmestí do niekoľkých riadkov. '.repeat(8),
+      name: 'Dana Dlhá',
+    };
+    await mockReviews(page, [long, REVIEWS[0]]);
+    await page.goto('/');
+    await expect(carousel(page)).toHaveAttribute('data-loaded', '');
+    const more = active(page).getByRole('button', { name: 'Čítať ďalej' });
+    await expect(more).toBeVisible();
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    const quote = active(page).locator('blockquote');
+    const cut = await quote.evaluate((el) => el.clientHeight);
+
+    await more.click();
+    const less = active(page).getByRole('button', { name: 'Zobraziť menej' });
+    await expect(less).toHaveAttribute('aria-expanded', 'true');
+    expect(await quote.evaluate((el) => el.clientHeight)).toBeGreaterThan(cut);
+    // An opened review stays until the visitor moves on, even with the pointer and focus gone.
+    await page.mouse.move(0, 0);
+    await page.locator('body').evaluate((b) => b.ownerDocument.activeElement.blur());
+    await page.clock.runFor(15000);
+    await expect(active(page).locator('.signature')).toHaveText('Dana Dlhá');
+
+    // Another review closes it again.
+    await page.getByRole('button', { name: 'Recenzia 2' }).click();
+    await page.getByRole('button', { name: 'Recenzia 1' }).click();
+    await expect(active(page).getByRole('button', { name: 'Čítať ďalej' })).toBeVisible();
+  });
+
+  test('a short review has no "Čítať ďalej"', async ({ page }) => {
+    await mockReviews(page);
+    await page.goto('/');
+    await expect(carousel(page)).toHaveAttribute('data-loaded', '');
+    await expect(carousel(page).locator('.reviews__more:visible')).toHaveCount(0);
+  });
+
   test('dots switch the review, there are no arrows', async ({ page }) => {
     await mockReviews(page);
     await page.goto('/');
