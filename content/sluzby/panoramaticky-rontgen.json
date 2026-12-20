@@ -15,7 +15,7 @@
       "text": "O vyšetrení"
     },
     "title": "Celý chrup na jednej snímke",
-    "text": "Panoramatický röntgen (OPG) zachytí na jednej snímke oba zubné oblúky, čeľustné kosti, čeľustné kĺby aj prinosové dutiny. Lekár na ňom uvidí aj to, čo pri bežnej prehliadke nie je vidieť – skrytý kaz, zápal pod koreňom zuba alebo zub, ktorý sa ešte neprerezal.",
+    "text": "Panoramatický röntgen (OPG) zachytí na jednej snímke oba zubné oblúky, čeľustné kosti, čeľustné kĺby aj prínosové dutiny. Lekár na ňom uvidí aj to, čo pri bežnej prehliadke nie je vidieť – skrytý kaz, zápal pod koreňom zuba alebo zub, ktorý sa ešte neprerezal.",
     "facts": [
       {
         "icon": "timer",
@@ -94,7 +94,7 @@
   "price": {
     "rows": [
       {
-        "name": "Panoramatický RTG snímok",
+        "name": "Panoramatická RTG snímka",
         "price": "20 €",
         "price2": "35 €"
       }

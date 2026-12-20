@@ -41,7 +41,7 @@
           "note": ""
         },
         {
-          "name": "Panoramatický RTG snímok",
+          "name": "Panoramatická RTG snímka",
           "price": "20 €",
           "price2": "35 €",
           "note": ""
@@ -59,7 +59,7 @@
           "note": ""
         },
         {
-          "name": "RTG snímok",
+          "name": "RTG snímka",
           "price": "6 €",
           "price2": "10 €",
           "note": ""
@@ -153,13 +153,13 @@
           "note": ""
         },
         {
-          "name": "Endodoncia viac-koreňového zuba (2KK)",
+          "name": "Endodoncia viackoreňového zuba (2KK)",
           "price": "100 €",
           "price2": "140 €",
           "note": ""
         },
         {
-          "name": "Endodoncia viac-koreňového zuba (3KK)",
+          "name": "Endodoncia viackoreňového zuba (3KK)",
           "price": "110 €",
           "price2": "160 €",
           "note": ""
@@ -236,7 +236,7 @@
           "note": ""
         },
         {
-          "name": "Extrakcia viac-koreňového zuba",
+          "name": "Extrakcia viackoreňového zuba",
           "price": "80 €",
           "price2": "",
           "note": ""
