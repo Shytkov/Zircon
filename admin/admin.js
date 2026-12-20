@@ -1,5 +1,6 @@
 import { renderHistory } from './history.js';
 import { createHoursEditor } from './hours.js';
+import { createCombobox } from './combobox.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const KEY = 'zircon-admin-password';
@@ -310,9 +311,53 @@ function validate() {
 }
 
 // ---------- reviews ----------
-function addReview(review = { text: '', name: '' }, focus = false) {
+// Stars and the month the review was written, both optional; the home page shows them like Google.
+const NO_RATING = 'Bez hodnotenia';
+const NO_DATE = 'Bez dátumu';
+const RATINGS = [5, 4, 3, 2, 1];
+const ratingLabel = (n) => `${n} ${'★'.repeat(n)}`;
+const MONTH_NAMES = [
+  'január',
+  'február',
+  'marec',
+  'apríl',
+  'máj',
+  'jún',
+  'júl',
+  'august',
+  'september',
+  'október',
+  'november',
+  'december',
+];
+// Months from this one back to January 2010, newest first: { value: '2026-09', label: 'september 2026' }.
+const reviewMonths = [];
+for (let d = new Date(), i = 0; ; i++) {
+  const month = new Date(d.getFullYear(), d.getMonth() - i, 1);
+  if (month.getFullYear() < 2010) break;
+  const m = month.getMonth();
+  reviewMonths.push({
+    value: `${month.getFullYear()}-${String(m + 1).padStart(2, '0')}`,
+    label: `${MONTH_NAMES[m]} ${month.getFullYear()}`,
+  });
+}
+const thisMonth = reviewMonths[0].value;
+const reviewPickers = new WeakMap();
+
+function addReview(review = { text: '', name: '', rating: 5, date: thisMonth }, focus = false) {
   const card = tplReview.content.firstElementChild.cloneNode(true);
   for (const field of card.querySelectorAll('[data-field]')) field.value = review[field.dataset.field] || '';
+  const rating = createCombobox({ label: 'Hodnotenie', values: [NO_RATING, ...RATINGS.map(ratingLabel)] });
+  rating.value = RATINGS.includes(review.rating) ? ratingLabel(review.rating) : NO_RATING;
+  const date = createCombobox({
+    label: 'Dátum',
+    values: [NO_DATE, ...reviewMonths.map((m) => m.label)],
+    pageSize: 12,
+  });
+  date.value = reviewMonths.find((m) => m.value === review.date)?.label ?? NO_DATE;
+  $('[data-slot="rating"]', card).replaceWith(rating.el);
+  $('[data-slot="date"]', card).replaceWith(date.el);
+  reviewPickers.set(card, { rating, date });
   els.reviews.append(card);
   if (focus) $('textarea', card).focus();
   return card;
@@ -333,10 +378,18 @@ function renderReviews(data) {
 
 const collectReviews = () => ({
   reviews: [...els.reviews.children]
-    .map((card) => ({
-      text: $('[data-field="text"]', card).value,
-      name: $('[data-field="name"]', card).value,
-    }))
+    .map((card) => {
+      const { rating, date } = reviewPickers.get(card);
+      const review = {
+        text: $('[data-field="text"]', card).value,
+        name: $('[data-field="name"]', card).value,
+      };
+      const stars = RATINGS.find((n) => ratingLabel(n) === rating.value);
+      const month = reviewMonths.find((m) => m.label === date.value);
+      if (stars) review.rating = stars;
+      if (month) review.date = month.value;
+      return review;
+    })
     .filter((r) => r.text.trim() || r.name.trim()),
 });
 

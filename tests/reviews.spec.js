@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { normalizeReviews } from '../lib/reviews.js';
 
 // Patient reviews: a carousel in the Benefits section on the home page, filled from /api/reviews and
 // edited on the admin's "Recenzie" section. Saving is intercepted, so tests never change local data.
@@ -27,6 +28,35 @@ test.describe('home page carousel', () => {
     await expect(active(page).locator('blockquote')).toHaveText(REVIEWS[0].text);
     await expect(active(page).locator('.signature')).toHaveText(REVIEWS[0].name);
     await expect(carousel(page).locator('.reviews__dot')).toHaveCount(3);
+  });
+
+  test('shows stars and how long ago, like Google', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-15T12:00:00'));
+    await mockReviews(page, [
+      { ...REVIEWS[0], rating: 4, date: '2026-09' },
+      { ...REVIEWS[1], rating: 5, date: '2024-11' },
+      { ...REVIEWS[2], rating: 5, date: '2025-12' },
+    ]);
+    await page.goto('/');
+    await expect(carousel(page)).toHaveAttribute('data-loaded', '');
+    await expect(active(page).locator('.reviews__avatar')).toHaveText('A');
+    await expect(active(page).getByRole('img', { name: 'Hodnotenie 4 z 5' })).toBeVisible();
+    await expect(active(page).locator('.reviews__stars svg.is-empty')).toHaveCount(1);
+    await expect(active(page).locator('time')).toHaveText('pred 3 mesiacmi');
+    await expect(active(page).locator('time')).toHaveAttribute('datetime', '2026-09');
+
+    await page.getByRole('button', { name: 'Recenzia 2' }).click();
+    await expect(active(page).locator('time')).toHaveText('pred 2 rokmi');
+    await page.getByRole('button', { name: 'Recenzia 3' }).click();
+    await expect(active(page).locator('time')).toHaveText('pred rokom');
+  });
+
+  test('a review without stars and date has only the name and text', async ({ page }) => {
+    await mockReviews(page);
+    await page.goto('/');
+    await expect(carousel(page)).toHaveAttribute('data-loaded', '');
+    await expect(active(page).locator('.signature')).toHaveText(REVIEWS[0].name);
+    await expect(carousel(page).locator('.reviews__meta')).toHaveCount(0);
   });
 
   test('dots switch the review, there are no arrows', async ({ page }) => {
@@ -129,11 +159,16 @@ test.describe('API', () => {
     expect(res.status()).toBe(401);
   });
 
-  test('refuses half-filled or too long reviews', async ({ request }) => {
+  test('refuses half-filled or too long reviews, bad stars or dates', async ({ request }) => {
     const bad = [
       [{ text: 'Text bez mena', name: '' }],
       [{ text: '', name: 'Meno bez textu' }],
       [{ text: 'x'.repeat(601), name: 'Meno' }],
+      [{ text: 'Text', name: 'Meno', rating: 6 }],
+      [{ text: 'Text', name: 'Meno', rating: 4.5 }],
+      [{ text: 'Text', name: 'Meno', rating: '5' }],
+      [{ text: 'Text', name: 'Meno', date: '2026-13' }],
+      [{ text: 'Text', name: 'Meno', date: 'september 2026' }],
       'nie je zoznam',
     ];
     for (const reviews of bad) {
@@ -143,12 +178,26 @@ test.describe('API', () => {
   });
 });
 
+test('keeps stars and date only when they are set', () => {
+  const { reviews } = normalizeReviews({
+    reviews: [
+      { text: 'Prvá', name: 'Anna', rating: 4, date: '2026-09' },
+      { text: 'Druhá', name: 'Boris', rating: null, date: '' },
+    ],
+  });
+  expect(reviews).toEqual([
+    { text: 'Prvá', name: 'Anna', rating: 4, date: '2026-09' },
+    { text: 'Druhá', name: 'Boris' },
+  ]);
+});
+
 test.describe('admin', () => {
   let saved;
 
   test.beforeEach(async ({ page }) => {
     saved = null;
-    await mockReviews(page, REVIEWS.slice(0, 2));
+    await page.clock.setFixedTime(new Date('2026-12-15T12:00:00'));
+    await mockReviews(page, [{ ...REVIEWS[0], rating: 4, date: '2026-09' }, REVIEWS[1]]);
     await page.route('**/api/reviews', (route) => {
       if (route.request().method() !== 'PUT') return route.fallback();
       saved = route.request().postDataJSON();
@@ -181,7 +230,27 @@ test.describe('admin', () => {
     await expect(cards(page).nth(0).getByRole('heading')).toHaveText('Recenzia 1');
     await expect(cards(page).nth(0).getByLabel('Text recenzie')).toHaveValue(REVIEWS[0].text);
     await expect(cards(page).nth(1).getByLabel('Meno (podpis)')).toHaveValue(REVIEWS[1].name);
+    await expect(cards(page).nth(0).getByRole('combobox', { name: 'Hodnotenie' })).toHaveText('4 ★★★★');
+    await expect(cards(page).nth(0).getByRole('combobox', { name: 'Dátum' })).toHaveText('september 2026');
+    await expect(cards(page).nth(1).getByRole('combobox', { name: 'Hodnotenie' })).toHaveText(
+      'Bez hodnotenia',
+    );
+    await expect(cards(page).nth(1).getByRole('combobox', { name: 'Dátum' })).toHaveText('Bez dátumu');
     await expect(page.locator('#save')).toBeDisabled();
+  });
+
+  test('stars and date are chosen from a list and saved', async ({ page }) => {
+    const card = cards(page).nth(1);
+    await card.getByRole('combobox', { name: 'Hodnotenie' }).click();
+    await card.getByRole('option', { name: '3 ★★★' }).click();
+    await expect(page.locator('#status')).toHaveText('Neuložené zmeny');
+    await card.getByRole('combobox', { name: 'Dátum' }).click();
+    await card.getByRole('option', { name: 'jún 2025' }).click();
+    await page.locator('#save').click();
+
+    await expect(page.locator('#status')).toHaveText(/^Uložené /);
+    expect(saved.reviews[1]).toEqual({ ...REVIEWS[1], rating: 3, date: '2025-06' });
+    expect(saved.reviews[0]).toEqual({ ...REVIEWS[0], rating: 4, date: '2026-09' });
   });
 
   test('a half-filled review is not saved', async ({ page }) => {
@@ -207,6 +276,9 @@ test.describe('admin', () => {
     await expect(cards(page).nth(0).getByRole('heading')).toHaveText('Recenzia 1');
 
     await page.getByRole('button', { name: 'Pridať recenziu' }).click();
+    // A new review starts with five stars and this month.
+    await expect(cards(page).nth(1).getByRole('combobox', { name: 'Hodnotenie' })).toHaveText('5 ★★★★★');
+    await expect(cards(page).nth(1).getByRole('combobox', { name: 'Dátum' })).toHaveText('december 2026');
     await cards(page).nth(1).getByLabel('Text recenzie').fill('  Nová   recenzia. ');
     await cards(page).nth(1).getByLabel('Meno (podpis)').fill('Dana Nová');
     // An empty card is simply dropped.
@@ -216,7 +288,7 @@ test.describe('admin', () => {
 
     await expect(page.locator('#status')).toHaveText(/^Uložené /);
     expect(saved).toEqual({
-      reviews: [REVIEWS[1], { text: '  Nová   recenzia. ', name: 'Dana Nová' }],
+      reviews: [REVIEWS[1], { text: '  Nová   recenzia. ', name: 'Dana Nová', rating: 5, date: '2026-12' }],
     });
   });
 });

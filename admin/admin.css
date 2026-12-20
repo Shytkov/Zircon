@@ -694,6 +694,22 @@ textarea.invalid {
 .review textarea {
   resize: vertical;
 }
+.review__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 12px 16px;
+}
+.review__meta .tp {
+  display: block;
+}
+.review__meta .tp__btn {
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .review__meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 /* Úvod: home page eyebrow and rotating title phrases */
 .count {

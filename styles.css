@@ -385,23 +385,6 @@ ul {
   pointer-events: none;
 }
 
-.reviews__icon {
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  border: 1px solid var(--blue-100);
-  border-radius: 50%;
-  background: var(--blue-50);
-  color: var(--blue);
-}
-
-.reviews__icon svg {
-  width: 2rem;
-  height: 2rem;
-  stroke-width: 1.8;
-}
-
 .reviews__track {
   display: grid;
 }
@@ -409,8 +392,9 @@ ul {
 .reviews__slide {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 1.5rem;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 0.9rem;
   min-width: 0;
   overflow-wrap: anywhere;
   visibility: hidden;
@@ -429,14 +413,61 @@ ul {
   line-height: 1.55;
 }
 
+/* Google-style head: initial in a circle and the author's name, then stars and how long ago. */
+.reviews__author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.reviews__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--blue-100);
+  border-radius: 50%;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+}
+
 .reviews__slide .signature {
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--blue-100);
   color: var(--ink);
   font-family: var(--font);
-  font-size: var(--fs-body);
+  font-size: var(--fs-lead);
   font-weight: 700;
   letter-spacing: normal;
+}
+
+.reviews__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+
+.reviews__stars {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+
+.reviews__stars svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: #fbbc04;
+}
+
+.reviews__stars svg.is-empty {
+  fill: #dadce0;
+}
+
+.reviews__date {
+  color: var(--muted);
+  font-size: var(--fs-body);
 }
 
 .reviews__dots {

@@ -52,18 +52,74 @@
     start();
   }
 
+  var MONTHS = /^(\d{4})-(0[1-9]|1[0-2])$/;
+  var STAR =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+
+  // "pred 3 mesiacmi", like Google shows it; months are counted from the month the review was written.
+  function ago(date) {
+    var m = MONTHS.exec(date || '');
+    if (!m) return '';
+    var now = new Date();
+    var months = now.getFullYear() * 12 + now.getMonth() - (Number(m[1]) * 12 + Number(m[2]) - 1);
+    if (months < 0) return '';
+    if (months === 0) return 'tento mesiac';
+    if (months === 1) return 'pred mesiacom';
+    if (months < 12) return 'pred ' + months + ' mesiacmi';
+    var years = Math.floor(months / 12);
+    return years === 1 ? 'pred rokom' : 'pred ' + years + ' rokmi';
+  }
+
+  function stars(rating) {
+    var box = document.createElement('span');
+    box.className = 'reviews__stars';
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', 'Hodnotenie ' + rating + ' z 5');
+    for (var i = 1; i <= 5; i++) {
+      box.insertAdjacentHTML('beforeend', STAR);
+      if (i > rating) box.lastChild.classList.add('is-empty');
+    }
+    return box;
+  }
+
   function slide(review, i, total) {
     var el = document.createElement('div');
     el.className = 'reviews__slide';
     el.setAttribute('role', 'group');
     el.setAttribute('aria-roledescription', 'recenzia');
     el.setAttribute('aria-label', i + 1 + ' z ' + total);
-    var quote = document.createElement('blockquote');
-    quote.textContent = review.text;
+
+    var head = document.createElement('div');
+    head.className = 'reviews__author';
+    var avatar = document.createElement('span');
+    avatar.className = 'reviews__avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = review.name.trim().charAt(0).toUpperCase();
     var name = document.createElement('p');
     name.className = 'signature';
     name.textContent = review.name;
-    el.append(quote, name);
+    head.append(avatar, name);
+    el.append(head);
+
+    var rating = Number(review.rating);
+    var when = ago(review.date);
+    if ((rating >= 1 && rating <= 5) || when) {
+      var meta = document.createElement('div');
+      meta.className = 'reviews__meta';
+      if (rating >= 1 && rating <= 5) meta.append(stars(Math.round(rating)));
+      if (when) {
+        var time = document.createElement('time');
+        time.className = 'reviews__date';
+        time.dateTime = review.date;
+        time.textContent = when;
+        meta.append(time);
+      }
+      el.append(meta);
+    }
+
+    var quote = document.createElement('blockquote');
+    quote.textContent = review.text;
+    el.append(quote);
     return el;
   }
 
