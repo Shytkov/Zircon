@@ -98,6 +98,22 @@ test('price list page', async ({ page, baseURL }) => {
   expect(errors).toEqual([]);
 });
 
+test('price list booking opens the popup without leaving Cenník', async ({ page }) => {
+  await page.goto('/cennik/');
+  const url = page.url();
+  const bookingLink = page.locator('.header').getByRole('link', { name: 'Dohodnúť termín', exact: true });
+  await bookingLink.click();
+  const dialog = page.locator('#booking-modal');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAccessibleName('Dohodnúť termín');
+  await expect(page).toHaveURL(url);
+  await dialog.getByRole('button', { name: 'Zavolajte mi' }).click();
+  await expect(dialog.getByRole('textbox', { name: 'Meno a priezvisko' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(bookingLink).toBeFocused();
+});
+
 test('admin shows the login form', async ({ page, baseURL }) => {
   const errors = collectErrors(page, baseURL);
   await page.goto('/admin/');
