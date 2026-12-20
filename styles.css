@@ -349,8 +349,16 @@ ul {
   letter-spacing: -0.05em;
 }
 
-/* The longest slide sets the card height so switching reviews does not move the layout. */
+/* The dots sit under the speech bubble, below its tail. */
 .reviews {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  scroll-margin-top: 12rem;
+}
+
+/* The longest slide sets the card height so switching reviews does not move the layout. */
+.reviews__card {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -360,10 +368,9 @@ ul {
   border-radius: var(--radius-lg);
   background: #fff;
   box-shadow: var(--shadow-card);
-  scroll-margin-top: 12rem;
 }
 
-.reviews::before {
+.reviews__card::before {
   content: '';
   position: absolute;
   bottom: 0;
@@ -435,6 +442,7 @@ ul {
 .reviews__dots {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.35rem;
 }
 
@@ -1223,7 +1231,7 @@ a.card--service:hover .card__more svg {
 
 /* ---------- Insurers (logos of partner health insurers) ---------- */
 .insurers {
-  padding: 5rem 0 0;
+  padding: 0;
 }
 .insurers__inner {
   display: grid;
@@ -2031,12 +2039,12 @@ a.card--service:hover .card__more svg {
   .hero__title {
     font-size: 3.2rem;
   }
-  .reviews {
+  .reviews__card {
     gap: 1.25rem;
     padding: 1.75rem;
   }
 
-  .reviews::before {
+  .reviews__card::before {
     left: 3.75rem;
   }
 
