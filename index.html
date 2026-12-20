@@ -63,30 +63,18 @@
       </div>
     </section>
 
-    <!-- Testimonial + booking -->
+    <!-- New patients + booking -->
     <section class="appointment">
       <div class="container appointment__inner">
-        <section
-          class="feedback feedback--blue reviews"
-          id="recenzie"
-          aria-roledescription="karusel"
-          aria-label="Recenzie pacientov"
-        >
-          <span class="feedback__line"></span>
-          <div class="reviews__track" aria-live="polite">
-            <div class="reviews__slide is-active">
-              <blockquote>
-                Moja rodina doktorovi Fischerovi úplne dôveruje, je s nami už roky a pri mnohých
-                príležitostiach nám pomohol.
-              </blockquote>
-              <p class="signature">Pavel Shytkov</p>
-            </div>
-          </div>
-          <span class="feedback__line"></span>
-          <div class="reviews__nav" hidden>
-            <div class="reviews__dots"></div>
-          </div>
-        </section>
+        <div class="appointment__patients">
+          <h2 class="termin__title">Noví pacienti</h2>
+          <p class="termin__text">
+            Zistite, ako si dohodnúť termín, čo si priniesť a ako prebieha prvá návšteva.
+          </p>
+          <a class="btn btn--white" href="/novi-pacienti/">
+            <i data-lucide="arrow-right" aria-hidden="true"></i>Informácie o prvej návšteve
+          </a>
+        </div>
         <div class="termin">
           <h2 class="termin__title">Dohodnúť termín</h2>
           <p class="termin__text">Zanechajte svoje kontaktné údaje a určite vám zavoláme späť.</p>
@@ -243,6 +231,35 @@
             </li>
           </ul>
         </div>
+        <section class="benefits__reviews" aria-labelledby="reviews-title">
+          <div class="benefits__reviews-intro">
+            <h3 class="benefits__reviews-title" id="reviews-title">
+              <i data-lucide="message-circle" aria-hidden="true"></i>Recenzie pacientov
+            </h3>
+            <p class="benefits__reviews-subtitle">Ďakujeme za&nbsp;dôveru</p>
+          </div>
+          <div
+            class="reviews"
+            id="recenzie"
+            role="group"
+            aria-roledescription="karusel"
+            aria-label="Recenzie pacientov"
+          >
+            <span class="reviews__icon"><i data-lucide="quote" aria-hidden="true"></i></span>
+            <div class="reviews__track" aria-live="polite">
+              <div class="reviews__slide is-active">
+                <blockquote>
+                  Moja rodina doktorovi Fischerovi úplne dôveruje, je s nami už roky a pri mnohých
+                  príležitostiach nám pomohol.
+                </blockquote>
+                <p class="signature">Pavel Shytkov</p>
+              </div>
+            </div>
+            <div class="reviews__nav" hidden>
+              <div class="reviews__dots"></div>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 

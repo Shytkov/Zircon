@@ -1,4 +1,4 @@
-// Review carousel in the blue block on the home page, filled from /api/reviews (edited in /admin).
+// Review carousel in the Benefits section on the home page, filled from /api/reviews (edited in /admin).
 // The review written in index.html stays as the fallback while loading or if the request fails.
 // Dots and swipe switch reviews; they also change on their own every 7 s, except while
 // the pointer or focus is inside the block or the visitor prefers reduced motion.

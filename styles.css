@@ -349,30 +349,63 @@ ul {
   letter-spacing: -0.05em;
 }
 
-.feedback--blue {
-  flex: 1 1 0;
-  margin-top: -8rem;
-  background: linear-gradient(140deg, #1462c4 0%, var(--blue) 60%, #0a3f86 100%);
-  box-shadow: var(--shadow-soft);
-  color: #fff;
+/* The longest slide sets the card height so switching reviews does not move the layout. */
+.reviews {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2.5rem;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 12rem;
 }
 
-/* Review carousel inside the blue block (reviews.js). Slides share one grid cell, so the block
-   is as tall as the longest review and does not jump when they change. */
-.reviews {
-  gap: 1.5rem;
+.reviews::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 4.5rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-bottom: 1px solid var(--blue-100);
+  border-left: 1px solid var(--blue-100);
+  border-bottom-left-radius: 0.18rem;
+  background: #fff;
+  transform: translate(-50%, 50%) rotate(-45deg);
+  pointer-events: none;
 }
+
+.reviews__icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--blue-100);
+  border-radius: 50%;
+  background: var(--blue-50);
+  color: var(--blue);
+}
+
+.reviews__icon svg {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 1.8;
+}
+
 .reviews__track {
   display: grid;
-  width: 100%;
 }
+
 .reviews__slide {
   grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: 1fr auto;
   gap: 1.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   visibility: hidden;
   opacity: 0;
   transition:
@@ -383,53 +416,73 @@ ul {
   visibility: visible;
   opacity: 1;
 }
-.reviews__slide blockquote,
-.reviews__slide p {
-  margin: 0;
+.reviews__slide blockquote {
+  color: var(--ink);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
 }
-.reviews__nav {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+
+.reviews__slide .signature {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--blue-100);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  letter-spacing: normal;
 }
+
 .reviews__dots {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
+
 .reviews__dot {
-  position: relative;
-  width: 0.875rem;
-  height: 0.875rem;
+  display: grid;
+  place-items: center;
+  width: max(24px, 2.5rem);
+  height: max(24px, 2.5rem);
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.4);
+  background: transparent;
   cursor: pointer;
-  transition:
-    width 0.3s,
-    background 0.3s;
 }
-.reviews__dot[aria-current='true'] {
-  width: 2.5rem;
-  background: #fff;
-}
-/* The dots are the only buttons: a bigger invisible area makes them easy to tap */
+
 .reviews__dot::after {
   content: '';
-  position: absolute;
-  inset: -1rem -0.375rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: inherit;
+  background: var(--muted);
+  transition:
+    width 0.2s ease,
+    background 0.2s ease;
 }
+
+.reviews__dot[aria-current='true']::after {
+  width: 1.75rem;
+  background: var(--blue);
+}
+
+.reviews__dot:hover::after {
+  background: var(--blue);
+}
+
 .reviews__dot:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
 }
+
 @media (prefers-reduced-motion: reduce) {
   .reviews__slide,
-  .reviews__dot {
+  .reviews__dot::after {
     transition: none;
   }
 }
 
+.appointment__patients,
 .termin {
   flex: 1 1 0;
   margin-top: -8rem;
@@ -445,8 +498,18 @@ ul {
   box-shadow: var(--shadow-soft);
   text-align: center;
 }
+.appointment__patients {
+  background: linear-gradient(140deg, #1462c4 0%, var(--blue) 60%, #0a3f86 100%);
+}
+
+.appointment__patients .btn,
 .termin .btn {
   align-self: center;
+}
+
+.appointment__patients .termin__title,
+.appointment__patients .termin__text {
+  color: #fff;
 }
 .termin__title {
   font-size: var(--fs-h1);
@@ -676,6 +739,21 @@ a.card--service:hover .card__more svg {
   flex: 0 1 32rem;
   min-width: 0;
 }
+.benefits__reviews {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 3rem;
+  margin-top: 1.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--blue-100);
+}
+
+.benefits__reviews-intro {
+  display: grid;
+  gap: 1rem;
+}
+
 /* Two columns of small cards next to the illustration */
 .benefits__list {
   flex: 1;
@@ -1159,6 +1237,7 @@ a.card--service:hover .card__more svg {
   flex-direction: column;
   gap: 1.5rem;
 }
+.benefits__reviews-title,
 .insurers__eyebrow {
   display: flex;
   align-items: center;
@@ -1167,12 +1246,14 @@ a.card--service:hover .card__more svg {
   font-weight: 600;
   color: var(--pink-line);
 }
+.benefits__reviews-title svg,
 .insurers__eyebrow-icon {
   width: 1.2em;
   height: 1.2em;
   flex: none;
   stroke-width: 1.8;
 }
+.benefits__reviews-subtitle,
 .insurers__title {
   font-size: var(--fs-h1);
   font-weight: 700;
@@ -1229,9 +1310,11 @@ a.card--service:hover .card__more svg {
     gap: 3rem;
     padding-inline: 0;
   }
+  .benefits__reviews-subtitle,
   .insurers__title {
     font-size: 4.8rem;
   }
+  .benefits__reviews-title,
   .insurers__eyebrow {
     font-size: 2rem;
   }
@@ -1673,7 +1756,7 @@ a.card--service:hover .card__more svg {
   background: inherit;
   animation: motion-zoom 2.4s var(--ease-out-soft) both;
 }
-.appointment .feedback,
+.appointment__patients,
 .appointment .termin {
   --rise: 4.5rem;
 
@@ -1746,7 +1829,7 @@ a.card--service:hover .card__more svg {
   .hero__actions {
     --rise: 1rem;
   }
-  .appointment .feedback,
+  .appointment__patients,
   .appointment .termin,
   .benefits.is-revealed .benefits__list > li {
     --rise: 3rem;
@@ -1760,7 +1843,7 @@ a.card--service:hover .card__more svg {
   .hero__eyebrow,
   .hero__title,
   .hero__actions,
-  .appointment .feedback,
+  .appointment__patients,
   .appointment .termin,
   .benefits.is-revealed .benefits__image,
   .benefits.is-revealed .benefits__list > li,
@@ -1838,16 +1921,16 @@ a.card--service:hover .card__more svg {
     gap: 2rem;
     padding-inline: 0;
   }
-  .termin,
-  .feedback--blue {
-    flex: none;
-  }
+  .appointment__patients,
   .termin {
-    order: -1;
+    flex: none;
+    padding: 2.75rem;
+  }
+  .appointment__patients {
     margin-top: -6rem;
   }
-  .feedback--blue {
-    margin: 0;
+  .termin {
+    margin-top: 0;
   }
 
   .section__content,
@@ -1877,6 +1960,17 @@ a.card--service:hover .card__more svg {
     flex-direction: column;
     align-items: center;
   }
+  .benefits__reviews {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+    padding-top: 2rem;
+  }
+
+  .reviews {
+    scroll-margin-top: 26rem;
+  }
+
   .benefits__image {
     margin: 0;
     width: min(32rem, 80%);
@@ -1937,6 +2031,15 @@ a.card--service:hover .card__more svg {
   .hero__title {
     font-size: 3.2rem;
   }
+  .reviews {
+    gap: 1.25rem;
+    padding: 1.75rem;
+  }
+
+  .reviews::before {
+    left: 3.75rem;
+  }
+
   .price-table th,
   .price-table td {
     padding: 1rem;
@@ -2573,5 +2676,209 @@ a.card--service:hover .card__more svg {
   }
   .tabs__phone {
     font-size: 1.9em;
+  }
+}
+
+/* ---------- Cenník: search by treatment name (pricing.js) ---------- */
+.price-search {
+  display: grid;
+  gap: 0.65rem;
+  width: min(100%, 42rem);
+  font-size: 14.4px;
+}
+
+.price-search label {
+  font-weight: 700;
+}
+
+.price-search__field {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  padding-inline: 1em;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--blue-50);
+  color: var(--blue);
+}
+
+.price-search__field:focus-within {
+  border-color: var(--blue);
+  background: #fff;
+}
+
+.price-search__field svg {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.price-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.25em;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.price-search input::placeholder {
+  color: var(--muted);
+}
+
+.price-search__count {
+  color: var(--text);
+}
+
+.price-search__empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--blue-50);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .price-search input {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Noví pacienti: intro with the doctor, three first-visit steps ---------- */
+.patient-intro {
+  padding-block: 4.5rem;
+}
+
+.patient-intro__grid {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+}
+
+.patient-intro__body {
+  display: grid;
+  justify-items: start;
+  gap: 1.65rem;
+}
+
+.patient-intro__lead {
+  max-width: 39rem;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.patient-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  color: var(--blue);
+  padding: 1rem 1.25rem;
+  border-radius: 0.9rem;
+  background: var(--blue-50);
+}
+
+.patient-status svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.patient-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.patient-portrait {
+  display: grid;
+  justify-items: center;
+  align-self: stretch;
+  align-content: end;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--blue-50), var(--blue-100));
+}
+
+.patient-portrait img {
+  width: min(80%, 24rem);
+  margin-top: 1.6rem;
+}
+
+.patient-portrait figcaption {
+  z-index: 1;
+  display: grid;
+  gap: 0.35rem;
+  width: calc(100% - 3rem);
+  margin: -2.35rem 0 1.5rem;
+  padding: 1.1rem 1.5rem;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  font-size: var(--fs-body);
+}
+
+.patient-portrait strong {
+  font-size: var(--fs-h3);
+  color: var(--ink);
+}
+
+.patient-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.patient-step {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+  padding: 2rem;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.patient-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.15rem;
+  background: var(--blue-50);
+  color: var(--blue);
+}
+
+.patient-icon svg {
+  width: 2.15rem;
+  height: 2.15rem;
+  stroke-width: 1.8;
+}
+
+@media (max-width: 900px) {
+  .patient-intro__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .patient-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-portrait {
+    width: min(100%, 42rem);
   }
 }

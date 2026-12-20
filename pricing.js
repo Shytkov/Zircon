@@ -5,6 +5,29 @@
   var info = document.getElementById('pricing-note');
   var dateEl = document.getElementById('pricing-date');
   if (!list) return;
+  var search = document.querySelector('.price-search');
+  var query = document.getElementById('price-query');
+  var count = document.getElementById('price-query-count');
+  var empty = el('div', 'price-search__empty');
+  var clear = el('button', 'btn btn--ghost', 'Vymazať vyhľadávanie');
+  clear.type = 'button';
+  empty.hidden = true;
+  empty.append(el('p', null, 'Nenašli sme žiadny výkon. Skúste iný výraz alebo kategóriu.'), clear);
+
+  function normalize(value) {
+    return value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{Mark}/gu, '');
+  }
+
+  function searchable(item) {
+    var name = normalize(item.name);
+    var aliases = name.includes('vypln') ? ' plomba plomby' : '';
+    if (name.includes('endodon')) aliases += ' korenove kanaliky';
+    if (name.includes('rontgen') || name.includes('rtg snimok')) aliases += ' rontgen rtg';
+    return name + aliases;
+  }
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -38,6 +61,7 @@
     var tbody = el('tbody');
     cat.items.forEach(function (item) {
       var tr = el('tr');
+      tr.dataset.search = searchable(item);
       var name = el('td', 'price-table__name');
       name.append(el('span', 'price-table__title', item.name));
       if (item.note) name.append(el('span', 'price-table__note', item.note));
@@ -64,9 +88,23 @@
       return g.id === id;
     });
     if (!exists) id = 'all';
-    Array.prototype.forEach.call(groups, function (g) {
-      g.hidden = id !== 'all' && g.id !== id;
+    var terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+    var matches = 0;
+    groups.forEach(function (group) {
+      var inCategory = id === 'all' || group.id === id;
+      var groupMatches = 0;
+      group.querySelectorAll('tbody tr').forEach(function (row) {
+        row.hidden = !terms.every(function (term) {
+          return row.dataset.search.includes(term);
+        });
+        if (!row.hidden) groupMatches += 1;
+      });
+      group.hidden = !inCategory || (terms.length > 0 && !groupMatches);
+      if (inCategory) matches += groupMatches;
     });
+    count.hidden = !terms.length;
+    count.textContent = 'Počet výsledkov: ' + matches;
+    empty.hidden = !terms.length || matches > 0;
     Array.prototype.forEach.call(nav.children, function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.filter === id));
     });
@@ -76,12 +114,21 @@
     var b = e.target.closest('[data-filter]');
     if (!b) return;
     var id = b.dataset.filter;
-    history.replaceState(null, '', id === 'all' ? location.pathname : '#' + id);
+    history.replaceState(null, '', id === 'all' ? location.pathname + location.search : '#' + id);
     applyFilter(id);
   });
 
   window.addEventListener('hashchange', function () {
     applyFilter(location.hash.slice(1) || 'all');
+  });
+
+  query.addEventListener('input', function () {
+    applyFilter(location.hash.slice(1) || 'all');
+  });
+  clear.addEventListener('click', function () {
+    query.value = '';
+    applyFilter(location.hash.slice(1) || 'all');
+    query.focus();
   });
 
   function render(data) {
@@ -98,6 +145,9 @@
     });
     if (!list.children.length) list.append(el('p', 'pricing__empty', 'Cenník pripravujeme.'));
     nav.hidden = nav.children.length < 3;
+    search.hidden = false;
+    list.append(empty);
+    query.value = new URLSearchParams(location.search).get('q') || '';
     applyFilter(location.hash.slice(1) || 'all');
     var notes = [
       'Všetky ceny sú uvedené v eurách.',

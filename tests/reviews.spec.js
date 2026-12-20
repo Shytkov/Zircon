@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// Patient reviews: a carousel in the blue block on the home page, filled from /api/reviews and
+// Patient reviews: a carousel in the Benefits section on the home page, filled from /api/reviews and
 // edited on the admin's "Recenzie" section. Saving is intercepted, so tests never change local data.
 
 const REVIEWS = [

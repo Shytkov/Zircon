@@ -61,6 +61,16 @@
             </p>
             <p class="pricing__date" id="pricing-date" hidden></p>
           </div>
+
+          <div class="price-search" hidden>
+            <label for="price-query">Vyhľadať výkon</label>
+            <div class="price-search__field">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input type="search" id="price-query" placeholder="Napríklad plomba, hygiena, korunka" />
+            </div>
+            <p class="price-search__count" id="price-query-count" role="status" hidden></p>
+          </div>
+
           <nav class="pricing__nav" id="pricing-nav" aria-label="Kategórie cenníka"></nav>
           <details class="pricing__info" id="pricing-note" hidden>
             <summary class="pricing__info-toggle">
