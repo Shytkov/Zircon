@@ -60,32 +60,32 @@
         "title": "Príprava",
         "text": "Odložíte si okuliare, náušnice, retiazku a iné kovové predmety.",
         "image": {
-          "src": "/assets/photos/rtg-priprava-800.webp",
-          "alt": "Pacient s ochrannou zásterou pred prístrojom"
+          "src": "/assets/illustrations/rtg-krok-priprava-800.webp",
+          "alt": "Okuliare, náušnice a retiazka odložené v miske"
         }
       },
       {
         "title": "Nastavenie",
         "text": "Postavíte sa do prístroja a zľahka zahryznete do plastového držiaka.",
         "image": {
-          "src": "/assets/photos/rtg-nastavenie-800.webp",
-          "alt": "Asistent nastavuje pacienta v prístroji"
+          "src": "/assets/illustrations/rtg-krok-nastavenie-800.webp",
+          "alt": "Pacient s bradou na opierke a zahryznutý do držiaka"
         }
       },
       {
         "title": "Snímanie",
         "text": "Rameno prístroja prejde okolo hlavy. Stačí chvíľu stáť bez pohnutia.",
         "image": {
-          "src": "/assets/photos/rtg-snimanie-800.webp",
-          "alt": "Pacient v prístroji počas snímania"
+          "src": "/assets/illustrations/rtg-krok-snimanie-800.webp",
+          "alt": "Rameno panoramatického röntgenu sa otáča okolo hlavy pacienta"
         }
       },
       {
         "title": "Výsledok",
         "text": "Snímka je hneď v počítači a lekár ju s vami prejde.",
         "image": {
-          "src": "/assets/photos/rtg-vysledok-800.webp",
-          "alt": "Lekárka ukazuje pacientke panoramatickú snímku"
+          "src": "/assets/illustrations/rtg-krok-vysledok-800.webp",
+          "alt": "Zubárka pri monitore s panoramatickou snímkou chrupu"
         }
       }
     ],
