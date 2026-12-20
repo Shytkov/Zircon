@@ -110,6 +110,13 @@ test('service page opens the booking popup', async ({ page }) => {
   await expect(page.locator('#booking-title')).toHaveText('Dohodnúť termín');
 });
 
+test('homepage services button leads to the overview', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#sluzby').getByRole('link', { name: 'Všetky služby', exact: true }).click();
+  await expect(page).toHaveURL(/\/sluzby\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Naše služby');
+});
+
 test('services overview lists every service', async ({ page, baseURL }) => {
   const errors = collectErrors(page, baseURL);
   await page.goto('/sluzby/');
