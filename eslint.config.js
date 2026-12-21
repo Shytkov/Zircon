@@ -9,6 +9,7 @@ export default [
     files: [
       'modal.js',
       'nav.js',
+      'cookie-consent.js',
       'pricing.js',
       'hours.js',
       'reviews.js',

@@ -135,9 +135,14 @@ ul {
   padding: 0.95rem 1.75rem;
 }
 .btn--ghost {
+  --btn-border-color: var(--blue-100);
+
   background: #fff;
   color: var(--blue);
-  box-shadow: inset 0 0 0 2px var(--blue-100);
+  box-shadow: inset 0 0 0 2px var(--btn-border-color);
+}
+.btn--ghost:hover {
+  --btn-border-color: var(--blue);
 }
 .btn--pink {
   background: var(--pink);
@@ -1813,9 +1818,98 @@ a.card--service:hover .card__more svg {
   color: #fff;
 }
 .footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
   padding-top: 2rem;
   font-size: 1.25rem;
   color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Cookie consent ---------- */
+.footer__cookies {
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer__cookies:hover,
+.footer__cookies:focus-visible {
+  color: #fff;
+}
+
+.cookie-banner {
+  position: fixed;
+  z-index: 20;
+  inset-inline: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(960px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin-inline: auto;
+  padding: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  overflow: auto;
+  border: 1px solid var(--blue-100);
+  border-radius: 1.4em;
+  background: #fff;
+  box-shadow: 0 0.6em 2em rgba(19, 35, 63, 0.24);
+  color: var(--text);
+  font-size: 14.4px;
+  line-height: 1.5;
+}
+
+.cookie-banner h2 {
+  margin-bottom: 0.25em;
+  color: var(--blue-title);
+  font-size: 1.25em;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.cookie-banner h2:focus {
+  outline: none;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 0.7em;
+}
+
+.cookie-banner__actions .btn {
+  min-width: 7.9em;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0.65em 1em;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+@media (width <= 600px) {
+  .cookie-banner {
+    display: block;
+    padding: 1em;
+    border-radius: 1.2em;
+    line-height: 1.45;
+  }
+
+  .cookie-banner__actions {
+    margin-top: 0.85em;
+  }
+
+  .cookie-banner__actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 
 /* ---------- Home page motion: hero intro on load, blocks revealed on scroll ---------- */
