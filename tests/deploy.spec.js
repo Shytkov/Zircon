@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildPublic } from '../lib/public.mjs';
@@ -23,6 +23,46 @@ test('the build keeps every page and leaves private files out', () => {
     for (const name of ['ui-kit', 'api', 'lib', 'data', 'releases', 'tests', 'package.json']) {
       expect(existsSync(join(out, name)), name).toBe(false);
     }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('SEO metadata, sitemap and robots use only the production domain', () => {
+  const out = mkdtempSync(join(tmpdir(), 'zircon-seo-'));
+  try {
+    buildPublic(out);
+    const origin = 'https://www.zircon-clinic.sk';
+    const paths = [
+      '',
+      'cennik/',
+      'sluzby/',
+      ...readdirSync('sluzby', { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && existsSync(join('sluzby', entry.name, 'index.html')))
+        .map((entry) => `sluzby/${entry.name}/`),
+    ];
+    const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+    const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+    expect(urls.sort()).toEqual(paths.map((path) => `${origin}/${path}`).sort());
+    for (const path of paths) {
+      const html = readFileSync(join(out, path, 'index.html'), 'utf8');
+      expect(html).toContain(`<link rel="canonical" href="${origin}/${path}" />`);
+      expect(html).toContain(`<meta property="og:url" content="${origin}/${path}" />`);
+      expect(html).toContain('<meta property="og:title"');
+      expect(html).toContain('<meta property="og:description"');
+      expect(html).toContain(`<meta property="og:image" content="${origin}/assets/hero.jpg" />`);
+    }
+    for (const path of ['admin', 'novi-pacienti']) {
+      const html = readFileSync(join(out, path, 'index.html'), 'utf8');
+      expect(html).toMatch(/<meta name="robots" content="[^"]*noindex/);
+      expect(html).not.toContain('rel="canonical"');
+    }
+    const home = readFileSync(join(out, 'index.html'), 'utf8');
+    const schema = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    expect(schema['@type']).toBe('Dentist');
+    expect(schema.url).toBe(`${origin}/`);
+    expect(schema.address.addressCountry).toBe('SK');
+    expect(readFileSync(join(out, 'robots.txt'), 'utf8')).toContain(`Sitemap: ${origin}/sitemap.xml`);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
