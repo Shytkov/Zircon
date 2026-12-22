@@ -27,16 +27,15 @@ test('release format requires matching tag and a section', () => {
 });
 for (const empty of [true, false]) {
   test('release history ' + (empty ? 'before first release' : 'with download'), async ({ page }, info) => {
-    const note =
-      '# v1.1.0 — 18. 12. 2026\n\n## Kontakty\n\n- Odkaz na mapu môžete upraviť v sekcii Kontakty.\n';
-    await page.route('**/api/releases*', (r) =>
-      r.fulfill({ json: empty ? [] : [note, note.replace('1.1.0', '1.0.0')] }),
-    );
+    const latest = '# v2.1.0 — 20. 12. 2026\n\n## Web\n\n- Nový vzhľad webu.\n';
+    const patch = '# v1.1.1 — 19. 12. 2026\n\n## Kontakty\n\n- Opravený odkaz na mapu.\n';
+    const minor = '# v1.1.0 — 18. 12. 2026\n\n## Kontakty\n\n- Nastavenia mapy v kontaktoch.\n';
+    await page.route('**/api/releases*', (r) => r.fulfill({ json: empty ? [] : [latest, patch, minor] }));
     await page.goto(empty ? '/admin/#zmeny' : '/admin/');
     await page.locator('#password').fill('admin');
     await page.locator('#login-form button[type="submit"]').click();
     if (!empty) {
-      const link = page.getByRole('link', { name: 'História zmien 1.1.0' });
+      const link = page.getByRole('link', { name: 'História zmien 2.1.0' });
       await expect(page.getByRole('tab')).toHaveCount(5);
       await link.click();
       await expect(page).toHaveURL(/#zmeny$/);
@@ -50,16 +49,23 @@ for (const empty of [true, false]) {
     else {
       const picker = panel.getByRole('combobox', { name: 'Verzia' });
       const article = panel.getByRole('article');
-      await expect(picker).toHaveText('v1.1.0');
-      await expect(article).toContainText('v1.1.0');
+      const dates = article.locator('.mail__hint');
+      await expect(picker).toHaveText('v2.1');
+      await expect(dates).toHaveText(['v2.1.0 · 20. 12. 2026']);
       await picker.click();
+      await expect(panel.getByRole('option')).toHaveText(['v2.1', 'v1.1']);
       await picker.press('ArrowDown');
       await picker.press('Escape');
-      await expect(picker).toHaveText('v1.1.0');
+      await expect(picker).toHaveText('v2.1');
       await picker.press('Enter');
       await picker.press('End');
       await picker.press('Enter');
-      await expect(article).toContainText('v1.0.0');
+      await expect(picker).toHaveText('v1.1');
+      await expect(dates).toHaveText(['v1.1.1 · 19. 12. 2026', 'v1.1.0 · 18. 12. 2026']);
+      await expect(article.getByRole('listitem')).toHaveText([
+        'Opravený odkaz na mapu.',
+        'Nastavenia mapy v kontaktoch.',
+      ]);
       await expect(page.locator('#status')).toBeEmpty();
       await expect(page.locator('#save')).toBeDisabled();
       await page.screenshot({ path: info.outputPath('history.png') });
@@ -67,8 +73,8 @@ for (const empty of [true, false]) {
       const download = page.waitForEvent('download');
       await panel.getByRole('link', { name: 'Stiahnuť' }).click();
       const file = await download;
-      expect(file.suggestedFilename()).toBe('v1.0.0.md');
-      expect(readFileSync(await file.path(), 'utf8')).toBe(note.replace('1.1.0', '1.0.0'));
+      expect(file.suggestedFilename()).toBe('v1.1.md');
+      expect(readFileSync(await file.path(), 'utf8')).toBe(patch + '\n---\n\n' + minor);
     }
     await page.locator('#tab-hero').click();
     await expect(page.locator('#save')).toBeVisible();
@@ -83,7 +89,12 @@ test('admin kit uses real controls without requesting private data', async ({ pa
   await page.goto('/ui-kit/admin.html');
   const picker = page.getByRole('combobox', { name: 'Verzia' });
   await picker.click();
-  await page.getByRole('option', { name: 'v0.1.0' }).click();
+  await expect(page.getByRole('option')).toHaveText(['v0.2', 'v0.1']);
+  await expect(page.locator('.history-note .mail__hint')).toHaveText([
+    'v0.2.1 · 3. 1. 2026',
+    'v0.2.0 · 2. 1. 2026',
+  ]);
+  await page.getByRole('option', { name: 'v0.1', exact: true }).click();
   await expect(page.locator('.history-note strong')).toHaveText('Staršia verzia.');
   await expect(page.getByRole('combobox', { name: 'Pondelok od' })).toHaveText('8:00');
   await expect(page.getByRole('combobox', { name: 'Sobota od' })).toBeDisabled();

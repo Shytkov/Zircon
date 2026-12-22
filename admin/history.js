@@ -9,10 +9,8 @@ function add(parent, tag, text, cls) {
 }
 
 // Support an optional bold lead in a bullet. Never interpret HTML from a note.
-function showDocument(article, release) {
+function appendRelease(article, release) {
   const { version, date, lines } = release;
-  article.replaceChildren();
-  add(article, 'h2', 'Zmeny na webe Zircon', 'mail__title');
   add(article, 'p', version + ' · ' + date, 'mail__hint');
   let list;
   for (const line of lines) {
@@ -35,14 +33,17 @@ export function renderHistory(panel, notes) {
     panel.textContent = 'Zatiaľ nebola vydaná žiadna verzia.';
     return;
   }
-  const releases = notes.map((markdown) => {
+  const groups = new Map();
+  for (const markdown of notes) {
     const [header, ...lines] = markdown.split('\n');
     const [version, date] = header.slice(2).split(' — ');
-    return { version, date, lines, markdown };
-  });
+    const group = version.slice(0, version.lastIndexOf('.'));
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push({ version, date, lines, markdown });
+  }
   const tools = add(panel, 'div', null, 'history-tools');
   const label = add(tools, 'label', 'Verzia');
-  const picker = createCombobox({ label: 'Verzia', values: releases.map((r) => r.version) });
+  const picker = createCombobox({ label: 'Verzia', values: [...groups.keys()] });
   picker.button.id = panel.id + '-version';
   label.htmlFor = picker.button.id;
   tools.append(picker.el);
@@ -52,11 +53,14 @@ export function renderHistory(panel, notes) {
   const article = add(panel, 'article', null, 'mail history-note');
   article.setAttribute('aria-live', 'polite');
   function select() {
-    const release = releases.find((r) => r.version === picker.value);
-    link.download = release.version + '.md';
+    const releases = groups.get(picker.value);
+    link.download = picker.value + '.md';
     link.title = 'Stiahnuť ' + link.download;
-    link.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(release.markdown);
-    showDocument(article, release);
+    const markdown = releases.map((release) => release.markdown.trimEnd()).join('\n\n---\n\n') + '\n';
+    link.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(markdown);
+    article.replaceChildren();
+    add(article, 'h2', 'Zmeny na webe Zircon', 'mail__title');
+    for (const release of releases) appendRelease(article, release);
   }
   picker.button.addEventListener('input', select);
   select();

@@ -54,6 +54,7 @@ const hours = createHoursEditor(times);
 hours.render({ days: Array(5).fill({ from: '8:00', to: '16:00' }) });
 times.oninput = dirty;
 renderHistory(document.querySelector('#demo-history'), [
+  '# v0.2.1 — 3. 1. 2026\n\n## Ukážka\n\n- **Oprava.** Doplnená ukážková poznámka.\n',
   '# v0.2.0 — 2. 1. 2026\n\n## Ukážka\n\n- **Novšia verzia.** Vyberte inú verziu zo zoznamu.\n',
   '# v0.1.0 — 1. 1. 2026\n\n## Ukážka\n\n- **Staršia verzia.** Táto ukážka neobsahuje údaje kliniky.\n',
 ]);
