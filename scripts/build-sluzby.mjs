@@ -69,10 +69,10 @@ function about(a) {
   return `<!-- What it is -->
   <section class="section service-part">
     <div class="container section__content">
-      <div class="service-part__text">
-        <p class="service-part__eyebrow">${icon(a.eyebrow.icon)}${a.eyebrow.text}</p>
-        <h2 class="service-part__title">${a.title}</h2>
-        <p class="service-part__lead">${a.text}</p>
+      <div class="block-head service-part__text">
+        <p class="eyebrow">${icon(a.eyebrow.icon)}${a.eyebrow.text}</p>
+        <h2 class="block-title">${a.title}</h2>
+        <p class="block-lead">${a.text}</p>
       </div>
       <ul class="service-facts${four}">
         ${a.facts
@@ -92,8 +92,10 @@ function audience(w) {
   return `<!-- When it is needed -->
   <section class="section section--gray service-part">
     <div class="container section__content">
-      <p class="service-part__eyebrow">${icon('stethoscope')}${w.eyebrow}</p>
-      <h2 class="service-part__title">${w.title}</h2>
+      <div class="block-head">
+        <p class="eyebrow">${icon('stethoscope')}${w.eyebrow}</p>
+        <h2 class="block-title">${w.title}</h2>
+      </div>
       <ul class="service-grid">
         ${w.cards
           .map(
@@ -114,8 +116,10 @@ function steps(st) {
   return `<!-- How it goes -->
   <section class="section service-part">
     <div class="container section__content">
-      <p class="service-part__eyebrow">${icon('list-checks')}Priebeh</p>
-      <h2 class="service-part__title">${st.title}</h2>
+      <div class="block-head">
+        <p class="eyebrow">${icon('list-checks')}Priebeh</p>
+        <h2 class="block-title">${st.title}</h2>
+      </div>
       <ol class="service-steps">
         ${st.items
           .map(
@@ -149,8 +153,10 @@ function price(p) {
   return `<!-- Price -->
   <section class="section section--gray service-part">
     <div class="container section__content">
-      <p class="service-part__eyebrow">${icon('badge-euro')}Cena</p>
-      <h2 class="service-part__title">Koľko to stojí</h2>
+      <div class="block-head">
+        <p class="eyebrow">${icon('badge-euro')}Cena</p>
+        <h2 class="block-title">Koľko to stojí</h2>
+      </div>
       <div class="price-table__wrap">
         <table class="price-table${two ? ' price-table--two' : ''}">
           <thead>

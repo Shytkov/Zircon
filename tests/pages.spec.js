@@ -46,6 +46,30 @@ for (const path of ['/', '/cennik/', '/novi-pacienti/', '/sluzby/', '/sluzby/den
   });
 }
 
+test('block heads look the same everywhere: one title size and one gap', async ({ page }) => {
+  const titles = [];
+  const gaps = [];
+  for (const path of ['/', '/cennik/', '/sluzby/dentalna-hygiena/']) {
+    await page.goto(path);
+    const heads = await page.locator('main .block-title').evaluateAll((els) =>
+      els.map((el) => {
+        const style = el.ownerDocument.defaultView.getComputedStyle(el);
+        const before = el.closest('.block-head') && el.previousElementSibling;
+        return {
+          title: [style.fontSize, style.fontWeight, style.letterSpacing, style.lineHeight].join(' '),
+          gap: before && el.getBoundingClientRect().top - before.getBoundingClientRect().bottom,
+        };
+      }),
+    );
+    expect(heads.length, path).toBeGreaterThan(0);
+    titles.push(...heads.map((head) => head.title));
+    gaps.push(...heads.map((head) => head.gap).filter((gap) => gap !== null));
+  }
+  expect(new Set(titles).size, titles.join(', ')).toBe(1);
+  expect(gaps.length).toBeGreaterThan(1);
+  expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThan(1);
+});
+
 test('contact block links', async ({ page }) => {
   await page.goto('/');
   const contact = page.locator('#kontakt');

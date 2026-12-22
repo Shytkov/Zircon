@@ -162,6 +162,53 @@ ul {
   padding: 0.5625rem 0;
 }
 
+/* Block head: eyebrow, title and lead of a block inside a section, 1.5rem apart.
+   Blocks only place it; the look lives here. On a blue background add the --on-dark variants. */
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--pink-line);
+}
+.eyebrow svg {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  stroke-width: 1.8;
+}
+.block-title {
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--blue-title);
+}
+.block-lead {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text);
+}
+.eyebrow--on-dark,
+.block-title--on-dark {
+  color: #fff;
+}
+.block-lead--on-dark {
+  color: rgba(255, 255, 255, 0.85);
+}
+@media (max-width: 900px) {
+  .eyebrow,
+  .block-lead {
+    font-size: 1.75rem;
+  }
+}
+
 /* ---------- Header: one sticky row ---------- */
 .header {
   position: sticky;
@@ -542,7 +589,7 @@ ul {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.75rem;
+  gap: 1.5rem;
   padding: 4rem;
   border-radius: var(--radius);
   background: #fff;
@@ -556,23 +603,6 @@ ul {
 .appointment__patients .btn,
 .termin .btn {
   align-self: center;
-}
-
-.appointment__patients .termin__title,
-.appointment__patients .termin__text {
-  color: #fff;
-}
-.termin__title {
-  font-size: var(--fs-h1);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--blue);
-}
-.termin__text {
-  font-size: var(--fs-body);
-  line-height: 1.5;
-  color: var(--muted);
 }
 
 /* ---------- Generic section ---------- */
@@ -800,12 +830,6 @@ a.card--service:hover .card__more svg {
   border-top: 1px solid var(--blue-100);
 }
 
-/* Same rhythm as .insurers__text: eyebrow, title and content 1.5rem apart */
-.benefits__reviews-intro {
-  display: grid;
-  gap: 1.5rem;
-}
-
 /* Two columns of small cards next to the illustration */
 .benefits__list {
   flex: 1;
@@ -1026,9 +1050,6 @@ a.card--service:hover .card__more svg {
   gap: 2rem;
   padding: 0 3.75rem;
 }
-.pricing-cta__inner .termin__text {
-  margin-top: 1rem;
-}
 .pricing-cta__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1163,36 +1184,6 @@ a.card--service:hover .card__more svg {
 /* Content blocks under the service hero */
 .service-part__text {
   max-width: 70rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-.service-part__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--fs-body);
-  font-weight: 600;
-  color: var(--pink-line);
-}
-.service-part__eyebrow svg {
-  width: 1.2em;
-  height: 1.2em;
-  flex: none;
-  stroke-width: 1.8;
-}
-.service-part__title {
-  font-size: var(--fs-h1);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--blue-title);
-  margin-top: -1rem;
-}
-.service-part__lead {
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  color: var(--text);
 }
 
 .service-facts {
@@ -1282,40 +1273,6 @@ a.card--service:hover .card__more svg {
   gap: 5rem;
   padding-inline: 3.75rem;
 }
-.insurers__text {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-.benefits__reviews-title,
-.insurers__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--fs-body);
-  font-weight: 600;
-  color: var(--pink-line);
-}
-.benefits__reviews-title svg,
-.insurers__eyebrow-icon {
-  width: 1.2em;
-  height: 1.2em;
-  flex: none;
-  stroke-width: 1.8;
-}
-.benefits__reviews-subtitle,
-.insurers__title {
-  font-size: var(--fs-h1);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--blue-title);
-}
-.insurers__lead {
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  color: var(--muted);
-}
 /* VšZP has a long wordmark, so its card is wider */
 .insurers__list {
   display: grid;
@@ -1360,17 +1317,6 @@ a.card--service:hover .card__more svg {
     gap: 3rem;
     padding-inline: 0;
   }
-  .benefits__reviews-subtitle,
-  .insurers__title {
-    font-size: 4.8rem;
-  }
-  .benefits__reviews-title,
-  .insurers__eyebrow {
-    font-size: 2rem;
-  }
-  .insurers__lead {
-    font-size: 2rem;
-  }
   .insurers__item {
     height: 14rem;
   }
@@ -1406,35 +1352,6 @@ a.card--service:hover .card__more svg {
   background: linear-gradient(115deg, var(--blue) 0%, #5a4f93 55%, #8a3f86 100%);
   color: #fff;
   box-shadow: var(--shadow-card);
-}
-.promo__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-.promo__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--fs-body);
-  font-weight: 600;
-}
-.promo__eyebrow-icon {
-  width: 1.2em;
-  height: 1.2em;
-  flex: none;
-  stroke-width: 1.8;
-}
-.promo__title {
-  font-size: var(--fs-h1);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-.promo__lead {
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
 }
 
 .promo__card {
