@@ -77,10 +77,10 @@ test.describe('pages', () => {
     const dialog = page.locator('dialog');
     await expect(dialog.locator('#booking-error a')).toHaveAttribute('href', 'tel:+421912345678');
     await expect(dialog.locator('#panel-call .tabs__phone')).toHaveText('+421 912 345 678');
-    await expect(dialog.locator('#panel-call .modal__submit')).toHaveAttribute('href', 'tel:+421912345678');
-    await expect(dialog.locator('#panel-call .modal__submit')).toHaveText('Zavolať');
+    await expect(dialog.locator('#panel-call .btn--block')).toHaveAttribute('href', 'tel:+421912345678');
+    await expect(dialog.locator('#panel-call .btn--block')).toHaveText('Zavolať');
     await expect(dialog.locator('#panel-whatsapp .tabs__phone')).toHaveText('+421 912 345 678');
-    await expect(dialog.locator('#panel-whatsapp .modal__submit')).toHaveAttribute(
+    await expect(dialog.locator('#panel-whatsapp .btn--block')).toHaveAttribute(
       'href',
       'https://wa.me/421912345678',
     );

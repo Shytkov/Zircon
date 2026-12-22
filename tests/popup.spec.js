@@ -80,12 +80,12 @@ test.describe('two steps', () => {
     await choice(page, 'Zavolať').click();
     await expect(page.locator('#booking-title')).toHaveText('Zavolať');
     await expect(page.locator('#panel-call')).toBeVisible();
-    await expect(page.locator('#panel-call a.modal__submit')).toHaveAttribute('href', /^tel:\+421\d{9}$/);
+    await expect(page.locator('#panel-call a.btn--block')).toHaveAttribute('href', /^tel:\+421\d{9}$/);
 
     await back.click();
     await choice(page, 'WhatsApp').click();
     await expect(page.locator('#panel-whatsapp')).toBeVisible();
-    await expect(page.locator('#panel-whatsapp a.modal__submit')).toHaveAttribute(
+    await expect(page.locator('#panel-whatsapp a.btn--block')).toHaveAttribute(
       'href',
       /^https:\/\/wa\.me\/421\d{9}$/,
     );

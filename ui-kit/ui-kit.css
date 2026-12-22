@@ -231,6 +231,10 @@
   margin: 0;
 }
 
+.kit__sample--row {
+  display: flex;
+  gap: 1rem;
+}
 .kit__sample--blue {
   background: var(--blue);
   color: #fff;

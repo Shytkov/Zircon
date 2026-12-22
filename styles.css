@@ -24,8 +24,14 @@
   --text: rgba(19, 35, 63, 0.78);
   --muted: rgba(19, 35, 63, 0.6);
   --card-text: var(--ink);
+  /* Corners: menu items · fields and notes · icon tiles · cards · panels and popups · pills */
+  --radius-xs: 0.625rem;
+  --radius-sm: 1rem;
+  --radius-md: 1.25rem;
   --radius: 1.5rem;
   --radius-lg: 2.25rem;
+  --radius-pill: 999px;
+  --focus-color: var(--blue);
   --shadow-card: 0 1px 2px rgba(16, 40, 80, 0.05), 0 0.75rem 2rem rgba(16, 40, 80, 0.08);
   --shadow-soft: 0 1px 2px rgba(16, 40, 80, 0.05), 0 1.25rem 3rem rgba(16, 40, 80, 0.1);
   --shadow-btn: 0 0.5rem 1.25rem rgba(188, 116, 165, 0.3);
@@ -99,6 +105,12 @@ ul {
   padding: 0;
 }
 
+/* Keyboard focus: one ring everywhere; dark blocks set --focus-color to white */
+:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
 .container {
   width: min(100% - 2 * var(--gutter), 87.5rem);
   margin-inline: auto;
@@ -109,7 +121,10 @@ ul {
   display: inline-flex;
   align-self: flex-start;
   padding: 1.25rem 2.25rem;
-  border-radius: 999px;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
   font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.15;
@@ -150,6 +165,50 @@ ul {
 .btn--blue {
   background: var(--blue);
   box-shadow: var(--shadow-btn-blue);
+}
+
+.btn--whatsapp {
+  background: #1fa855;
+  box-shadow: 0 0.5rem 1.25rem rgba(31, 168, 85, 0.25);
+}
+/* Full width of its column: popups and forms */
+.btn--block {
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Icon on a coloured tile; a block may resize it with --tile-size */
+.icon-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tile-size, 3.5rem);
+  height: var(--tile-size, 3.5rem);
+  border-radius: var(--radius-md);
+  background: var(--blue-50);
+  color: var(--blue);
+}
+.icon-tile svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.icon-tile--pink {
+  background: var(--pink-50);
+  color: var(--pink-line);
+}
+.icon-tile--whatsapp {
+  background: #e8f6ee;
+  color: #1fa855;
+}
+
+/* Short pink line under a title */
+.accent-line {
+  flex: none;
+  width: 8rem;
+  height: 2px;
+  background: var(--pink-line);
 }
 
 /* Section title */
@@ -286,7 +345,7 @@ ul {
   animation: motion-rise 1.1s var(--ease-out-soft) 0.3s both;
   align-self: flex-start;
   padding: 0.6rem 1.4rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pink-50);
   font-size: var(--fs-body);
   font-weight: 600;
@@ -359,12 +418,6 @@ ul {
 .feedback blockquote {
   font-size: var(--fs-lead);
   line-height: 1.4;
-}
-.feedback__line {
-  width: 12.5rem;
-  max-width: 100%;
-  height: 0.125rem;
-  background: var(--pink-line);
 }
 .signature {
   font-family: var(--font-sign);
@@ -466,12 +519,6 @@ ul {
   text-decoration: underline;
 }
 
-.reviews__more:focus-visible {
-  border-radius: 0.25rem;
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-
 /* Google-style head: initial in a circle and the author's name, then stars and how long ago. */
 .reviews__author {
   display: flex;
@@ -543,7 +590,7 @@ ul {
   height: max(24px, 2.5rem);
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   cursor: pointer;
 }
@@ -569,7 +616,6 @@ ul {
 }
 
 .reviews__dot:focus-visible {
-  outline: 2px solid var(--blue);
   outline-offset: 1px;
 }
 
@@ -597,6 +643,7 @@ ul {
   text-align: center;
 }
 .appointment__patients {
+  --focus-color: #fff;
   background: linear-gradient(140deg, #1462c4 0%, var(--blue) 60%, #0a3f86 100%);
 }
 
@@ -723,7 +770,7 @@ a.card--service:hover .card__title {
 .services__grid--page .card__image {
   width: 100%;
   padding: 0.9rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-md);
   background: var(--blue-50);
   transition:
     background-color 0.2s,
@@ -853,7 +900,7 @@ a.card--service:hover .card__more svg {
   width: 4rem;
   height: 4rem;
   padding: 1rem;
-  border-radius: 1.125rem;
+  border-radius: var(--radius-md);
   background: var(--pink-50);
   color: var(--pink-line);
   stroke-width: 1.8;
@@ -874,7 +921,7 @@ a.card--service:hover .card__more svg {
 .pricing__date {
   align-self: flex-start;
   padding: 0.625rem 1.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--gray-bg);
   font-size: var(--fs-body);
   line-height: 1.15;
@@ -889,7 +936,7 @@ a.card--service:hover .card__more svg {
 .pricing__chip {
   padding: 0.875rem 1.5rem;
   border: 1px solid rgba(14, 84, 174, 0.25);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: var(--fs-body);
   line-height: 1.15;
   color: var(--blue);
@@ -949,7 +996,7 @@ a.card--service:hover .card__more svg {
   gap: 0.5rem;
   margin-top: 1rem;
   padding: 1.5rem 2rem 1.5rem 3.5rem;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-sm);
   background: var(--gray-bg);
   max-width: 70rem;
 }
@@ -1102,14 +1149,14 @@ a.card--service:hover .card__more svg {
   flex-direction: column;
   list-style: none;
   background: #fff;
-  border-radius: 1rem;
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-soft);
   transform: translateX(-50%);
 }
 .nav .nav__menu a {
   display: block;
   padding: 0.875rem 1.25rem;
-  border-radius: 0.625rem;
+  border-radius: var(--radius-xs);
   white-space: nowrap;
   color: var(--text);
 }
@@ -1155,11 +1202,6 @@ a.card--service:hover .card__more svg {
 .service__back svg {
   width: 1.2em;
   height: 1.2em;
-}
-.service__line {
-  width: 6rem;
-  height: 2px;
-  background: var(--pink-line);
 }
 .service__lead {
   font-size: var(--fs-lead);
@@ -1297,10 +1339,6 @@ a.card--service:hover .card__more svg {
   transform: translateY(-0.25rem);
   box-shadow: var(--shadow-soft);
 }
-.insurers__item:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
 .insurers__item img {
   width: auto;
   height: auto;
@@ -1343,6 +1381,7 @@ a.card--service:hover .card__more svg {
   padding: 5rem 0;
 }
 .promo__box {
+  --focus-color: #fff;
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   align-items: center;
@@ -1361,7 +1400,7 @@ a.card--service:hover .card__more svg {
   gap: 1.5rem;
   padding: 4rem 3rem;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 1.5rem;
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.12);
   text-align: center;
 }
@@ -1477,7 +1516,7 @@ a.card--service:hover .card__more svg {
   gap: 0.6rem;
   align-self: flex-start;
   padding: 0.45rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--blue);
   color: #fff;
   font-size: var(--fs-body);
@@ -1516,20 +1555,6 @@ a.card--service:hover .card__more svg {
 .contact__item a {
   color: var(--ink);
   font-weight: 600;
-}
-.contact__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 1.25rem;
-  background: var(--blue-50);
-  color: var(--blue);
-}
-.contact__icon svg {
-  width: 1.6rem;
-  height: 1.6rem;
 }
 .contact__social {
   display: flex;
@@ -1630,20 +1655,6 @@ a.card--service:hover .card__more svg {
   background: #fff;
   box-shadow: var(--shadow-soft);
 }
-.contact__place-pin {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 1.25rem;
-  background: var(--pink-50);
-  color: var(--pink-line);
-}
-.contact__place-pin svg {
-  width: 1.6rem;
-  height: 1.6rem;
-}
 .contact__place-text {
   flex: 1;
   min-width: 0;
@@ -1672,6 +1683,7 @@ a.card--service:hover .card__more svg {
 
 /* ---------- Footer ---------- */
 .footer {
+  --focus-color: #fff;
   margin-top: auto;
   padding: 5rem 0 2.5rem;
   background: var(--ink);
@@ -1742,7 +1754,7 @@ a.card--service:hover .card__more svg {
   gap: 1.5em;
   overflow: auto;
   border: 1px solid var(--blue-100);
-  border-radius: 1.4em;
+  border-radius: var(--radius-lg);
   background: #fff;
   box-shadow: 0 0.6em 2em rgba(19, 35, 63, 0.24);
   color: var(--text);
@@ -1772,17 +1784,13 @@ a.card--service:hover .card__more svg {
   min-height: 44px;
   justify-content: center;
   padding: 0.65em 1em;
-  border: 0;
-  font-family: inherit;
   font-size: inherit;
-  cursor: pointer;
 }
 
 @media (width <= 600px) {
   .cookie-banner {
     display: block;
     padding: 1em;
-    border-radius: 1.2em;
     line-height: 1.45;
   }
 
@@ -2120,7 +2128,7 @@ a.card--service:hover .card__more svg {
   max-height: calc(100% - 32px);
   padding: 0;
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background: #fff;
   color: rgba(0, 0, 0, 0.8);
   font-family: var(--font);
@@ -2162,7 +2170,7 @@ a.card--service:hover .card__more svg {
   width: 2.25em;
   height: 2.25em;
   border: 0;
-  border-radius: 0.5em;
+  border-radius: var(--radius-xs);
   background: transparent;
   color: rgba(0, 0, 0, 0.5);
   cursor: pointer;
@@ -2184,11 +2192,6 @@ a.card--service:hover .card__more svg {
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--blue);
-}
-.modal__line {
-  width: 8em;
-  height: 2px;
-  background: var(--pink-line);
 }
 .modal__lead {
   font-size: 1.125em;
@@ -2213,7 +2216,7 @@ a.card--service:hover .card__more svg {
   width: 100%;
   padding: 1.15em 1.25em;
   border: 1px solid rgba(14, 84, 174, 0.1);
-  border-radius: 20px;
+  border-radius: var(--radius);
   background: #fff;
   box-shadow:
     0 1px 2px rgba(16, 40, 80, 0.04),
@@ -2234,19 +2237,8 @@ a.card--service:hover .card__more svg {
   box-shadow: var(--shadow-soft);
   transform: translateY(-2px);
 }
-.choice:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
 .choice__icon {
-  display: grid;
-  place-items: center;
-  width: 3.5em;
-  height: 3.5em;
-  flex: none;
-  border-radius: 16px;
-  background: var(--blue-50);
-  color: var(--blue);
+  --tile-size: 3.5em;
   transition: transform 0.25s;
 }
 .choice:hover .choice__icon {
@@ -2256,14 +2248,6 @@ a.card--service:hover .card__more svg {
   width: 1.55em;
   height: 1.55em;
   stroke-width: 1.8;
-}
-.choice__icon--pink {
-  background: var(--pink-50);
-  color: var(--pink-line);
-}
-.choice__icon--wa {
-  background: #e8f6ee;
-  color: #1fa855;
 }
 .choice__text {
   display: grid;
@@ -2314,7 +2298,7 @@ a.card--service:hover .card__more svg {
   height: 2.25em;
   padding: 0 0.9em 0 0.55em;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--blue-50);
   font: inherit;
   font-weight: 600;
@@ -2373,7 +2357,7 @@ a.card--service:hover .card__more svg {
 }
 .tabs__hours {
   padding: 0.5em 1em;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--blue-50);
   font-size: 0.95em;
   color: rgba(0, 0, 0, 0.7);
@@ -2397,7 +2381,7 @@ a.card--service:hover .card__more svg {
   width: 100%;
   padding: 0.8em 0.9em;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--blue-50);
   font: inherit;
   font-size: 1.0625em;
@@ -2410,38 +2394,20 @@ a.card--service:hover .card__more svg {
   outline: none;
   background: #fff;
   border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
 }
 .field__input::placeholder {
   color: rgba(0, 0, 0, 0.4);
 }
-
-.modal__submit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Popup buttons follow the popup's own type size */
+.modal .btn--block {
   gap: 0.6em;
-  width: 100%;
   margin-top: 1.5em;
   padding: 1em;
-  border: 0;
-  border-radius: 999px;
-  background: var(--pink);
-  box-shadow: var(--shadow-btn);
-  font: inherit;
   font-size: 1.2em;
-  font-weight: 600;
-  color: #fff;
-  cursor: pointer;
-  transition: filter 0.2s;
 }
-.modal__submit:hover {
-  filter: brightness(1.08);
-}
-.tabs__panel .modal__submit {
+.tabs__panel .btn--block {
   margin-top: 0.6em;
-}
-.modal__submit--whatsapp {
-  background: #1fa855;
 }
 
 .field__req {
@@ -2480,7 +2446,7 @@ a.card--service:hover .card__more svg {
   gap: 0.45em;
   padding: 0.6em 1em;
   border: 1px solid var(--blue-100);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #fff;
   font: inherit;
   font-size: 1em;
@@ -2495,10 +2461,6 @@ a.card--service:hover .card__more svg {
 .case:hover {
   border-color: var(--blue);
   color: var(--blue);
-}
-.case:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
 }
 .case .case__check {
   display: none;
@@ -2520,7 +2482,7 @@ a.card--service:hover .card__more svg {
 .msg {
   margin-top: 1.25em;
   padding: 0.85em 1.1em;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--blue-50);
   border-left: 3px solid var(--pink-accent);
 }
@@ -2536,11 +2498,6 @@ a.card--service:hover .card__more svg {
 }
 .msg__label::-webkit-details-marker {
   display: none;
-}
-.msg__label:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 4px;
-  border-radius: 4px;
 }
 .modal .msg__chevron {
   margin-left: auto;
@@ -2563,9 +2520,10 @@ a.card--service:hover .card__more svg {
 }
 
 /* Sending */
-.modal__submit:disabled {
+.btn:disabled {
   cursor: progress;
   filter: saturate(0.6) brightness(1.05);
+  transform: none;
 }
 .spin {
   animation: spin 1s linear infinite;
@@ -2622,9 +2580,8 @@ a.card--service:hover .card__more svg {
   font-size: 1.15em;
   line-height: 1.4;
 }
-.modal__done .modal__submit {
+.modal__done .btn--block {
   max-width: 16em;
-  background: var(--blue);
 }
 
 /* Validation errors (and the "could not send" block) */
@@ -2658,13 +2615,14 @@ a.card--service:hover .card__more svg {
 .is-invalid .field__input:focus {
   background: #fff;
   border-color: #c62f3b;
+  box-shadow: 0 0 0 1px #c62f3b;
 }
 
 /* Sending failed: a block above the button, the form keeps what was typed */
 .form__error {
   margin: 1.25em 0 0;
   padding: 0.85em 1em;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: #fdf1f2;
   font-size: 1em;
 }
@@ -2689,8 +2647,7 @@ a.card--service:hover .card__more svg {
     padding: 1em;
   }
   .choice__icon {
-    width: 3em;
-    height: 3em;
+    --tile-size: 3em;
   }
   .tabs__phone {
     font-size: 1.9em;
@@ -2715,7 +2672,7 @@ a.card--service:hover .card__more svg {
   gap: 0.85em;
   padding-inline: 1em;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--blue-50);
   color: var(--blue);
 }
@@ -2723,6 +2680,7 @@ a.card--service:hover .card__more svg {
 .price-search__field:focus-within {
   border-color: var(--blue);
   background: #fff;
+  box-shadow: 0 0 0 1px var(--blue);
 }
 
 .price-search__field svg {
@@ -2796,7 +2754,7 @@ a.card--service:hover .card__more svg {
   font-size: var(--fs-display);
 }
 
-.patient-intro__body .service__line {
+.patient-intro__body .accent-line {
   background: var(--pink-accent);
 }
 

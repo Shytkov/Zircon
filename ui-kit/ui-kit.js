@@ -44,13 +44,28 @@ function render() {
 
   const scale = new Map();
   for (const row of document.querySelectorAll('.kit__row')) {
-    const d = describe(row);
     let meta = row.querySelector('.kit__meta');
     if (!meta) {
       meta = document.createElement('div');
       meta.className = 'kit__meta';
       row.append(meta);
     }
+    // Shapes without text (data-shape): size and corners instead of type styles
+    if ('shape' in row.dataset) {
+      const el = target(row);
+      const s = getComputedStyle(el);
+      meta.innerHTML = `
+        <span class="kit__meta-name">${row.dataset.spec}</span>
+        <span class="kit__meta-size">${round(parseFloat(s.width) / rootPx(), 1)}rem · ${el.offsetWidth} × ${el.offsetHeight} px</span>
+        <dl>
+          <dt>Класс</dt><dd><code>.${el.classList[0]}</code></dd>
+          <dt>Углы</dt><dd>${round(parseFloat(s.borderRadius), 1)} px</dd>
+          <dt>Фон</dt><dd><i class="kit__swatch" style="background:${s.backgroundColor}"></i>${colorName(s.backgroundColor)}</dd>
+          <dt>Где</dt><dd>${row.dataset.where}</dd>
+        </dl>`;
+      continue;
+    }
+    const d = describe(row);
     meta.innerHTML = `
       <span class="kit__meta-name">${row.dataset.spec}</span>
       <span class="kit__meta-size">${d.size} · ${round(d.px, 1)} px</span>

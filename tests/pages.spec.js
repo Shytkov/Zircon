@@ -70,6 +70,38 @@ test('block heads look the same everywhere: one title size and one gap', async (
   expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThan(1);
 });
 
+test('keyboard focus shows the same ring, white on dark blocks', async ({ page }) => {
+  await page.goto('/');
+  // focus() counts as keyboard focus only after a key press
+  await page.keyboard.press('Tab');
+  const ring = async (selector) => {
+    const el = page.locator(selector).first();
+    await el.focus();
+    return el.evaluate((node) => {
+      const style = node.ownerDocument.defaultView.getComputedStyle(node);
+      return [style.outlineStyle, style.outlineWidth, style.outlineOffset, style.outlineColor].join(' ');
+    });
+  };
+  const blue = 'solid 2px 3px rgb(14, 84, 174)';
+  const white = 'solid 2px 3px rgb(255, 255, 255)';
+  expect(await ring('.hero .btn')).toBe(blue);
+  expect(await ring('.termin .btn')).toBe(blue);
+  expect(await ring('.insurers__item')).toBe(blue);
+  expect(await ring('.appointment__patients .btn')).toBe(white);
+  expect(await ring('.promo__box .btn')).toBe(white);
+  expect(await ring('.footer__nav a')).toBe(white);
+});
+
+test('the pink accent line has one length on every page', async ({ page }) => {
+  const sizes = [];
+  for (const path of ['/', '/novi-pacienti/', '/sluzby/dentalna-hygiena/']) {
+    await page.goto(path);
+    const line = page.locator('main .accent-line').first();
+    sizes.push(await line.evaluate((el) => `${el.offsetWidth}x${el.offsetHeight}`));
+  }
+  expect(new Set(sizes).size, sizes.join(', ')).toBe(1);
+});
+
 test('contact block links', async ({ page }) => {
   await page.goto('/');
   const contact = page.locator('#kontakt');

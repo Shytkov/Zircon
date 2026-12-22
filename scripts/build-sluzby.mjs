@@ -51,7 +51,7 @@ function hero(s) {
         <div class="service__text">
           <a class="service__back" href="/sluzby/">${icon('chevron-left')}Naše služby</a>
           <h1 class="section-title">${s.title}</h1>
-          <span class="service__line"></span>
+          <span class="accent-line"></span>
           <p class="service__lead">${s.lead}</p>
           <div class="service__actions">
             <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
