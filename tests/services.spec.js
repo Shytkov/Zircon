@@ -103,6 +103,14 @@ test('header illustration starts at the "Naše služby" link, on a phone right u
   }
 });
 
+test('service page steps start at the same edge as their title', async ({ page }) => {
+  await page.goto('/sluzby/dentalna-hygiena/');
+  const part = page.locator('.service-part', { has: page.locator('.service-steps') });
+  const title = await part.getByRole('heading', { level: 2 }).boundingBox();
+  const step = await part.locator('.service-steps__item').first().boundingBox();
+  expect(Math.abs(step.x - title.x)).toBeLessThanOrEqual(1);
+});
+
 test('service page opens the booking popup', async ({ page }) => {
   await page.goto('/sluzby/dentalna-hygiena/');
   await page.locator('.service .service__actions [data-modal-open]').click();

@@ -32,6 +32,20 @@ test('home page', async ({ page, baseURL }) => {
   expect(errors).toEqual([]);
 });
 
+for (const path of ['/', '/cennik/', '/novi-pacienti/', '/sluzby/', '/sluzby/dentalna-hygiena/']) {
+  test(`${path} has one main block and no skipped heading levels`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('main')).toHaveCount(1);
+    const levels = await page
+      .locator('main')
+      .getByRole('heading')
+      .evaluateAll((headings) => headings.map((h) => Number(h.tagName[1])));
+    expect(levels[0]).toBe(1);
+    expect(levels.filter((level) => level === 1)).toHaveLength(1);
+    levels.forEach((level, i) => expect(level - (levels[i - 1] ?? 0)).toBeLessThanOrEqual(1));
+  });
+}
+
 test('contact block links', async ({ page }) => {
   await page.goto('/');
   const contact = page.locator('#kontakt');

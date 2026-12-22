@@ -93,6 +93,7 @@ figure,
 blockquote,
 dl,
 dd,
+ol,
 ul {
   margin: 0;
   padding: 0;
@@ -101,12 +102,6 @@ ul {
 .container {
   width: min(100% - 2 * var(--gutter), 87.5rem);
   margin-inline: auto;
-}
-
-.icon {
-  width: 2rem;
-  height: 2rem;
-  flex: none;
 }
 
 /* Button: pill */
@@ -165,11 +160,6 @@ ul {
   letter-spacing: -0.03em;
   color: var(--blue-title);
   padding: 0.5625rem 0;
-}
-.section-title--pink {
-  color: var(--ink);
-  text-align: center;
-  padding: 0;
 }
 
 /* ---------- Header: one sticky row ---------- */
@@ -1095,9 +1085,6 @@ a.card--service:hover .card__more svg {
   box-shadow: var(--shadow-soft);
   transform: translateX(-50%);
 }
-.nav__menu[hidden] {
-  display: none;
-}
 .nav .nav__menu a {
   display: block;
   padding: 0.875rem 1.25rem;
@@ -1578,9 +1565,6 @@ a.card--service:hover .card__more svg {
   color: #fff;
   font-size: var(--fs-body);
   font-weight: 600;
-}
-.contact__today[hidden] {
-  display: none;
 }
 .contact__today::before {
   content: '';
@@ -2304,9 +2288,6 @@ a.card--service:hover .card__more svg {
   padding: 0;
   list-style: none;
 }
-.choices[hidden] {
-  display: none;
-}
 .choice {
   position: relative;
   display: flex;
@@ -2406,9 +2387,6 @@ a.card--service:hover .card__more svg {
 .modal__badge {
   margin-bottom: -0.25em;
 }
-.modal__badge[hidden] {
-  display: none;
-}
 .modal__back {
   position: absolute;
   top: 0.75em;
@@ -2432,9 +2410,6 @@ a.card--service:hover .card__more svg {
 .modal__back:hover {
   background: var(--blue);
   color: #fff;
-}
-.modal__back[hidden] {
-  display: none;
 }
 
 .step-in {
@@ -2461,9 +2436,6 @@ a.card--service:hover .card__more svg {
   align-items: center;
   gap: 0.9em;
   text-align: center;
-}
-.tabs__panel[hidden] {
-  display: none;
 }
 .tabs__text {
   font-size: 1.0625em;
@@ -2500,9 +2472,6 @@ a.card--service:hover .card__more svg {
   flex-direction: column;
   gap: 0.4em;
 }
-.field--wide {
-  grid-column: 1 / -1;
-}
 .field__label {
   font-size: 1em;
   color: rgba(0, 0, 0, 0.75);
@@ -2524,10 +2493,6 @@ a.card--service:hover .card__more svg {
   outline: none;
   background: #fff;
   border-color: var(--blue);
-}
-.field__input--area {
-  min-height: 6.5em;
-  resize: vertical;
 }
 .field__input::placeholder {
   color: rgba(0, 0, 0, 0.4);
@@ -2635,18 +2600,12 @@ a.card--service:hover .card__more svg {
 .cases__other {
   margin-top: 1em;
 }
-.cases__other[hidden] {
-  display: none;
-}
 .msg {
   margin-top: 1.25em;
   padding: 0.85em 1.1em;
   border-radius: 10px;
   background: var(--blue-50);
   border-left: 3px solid var(--pink-accent);
-}
-.msg[hidden] {
-  display: none;
 }
 .msg__label {
   display: flex;
@@ -2730,9 +2689,6 @@ a.card--service:hover .card__more svg {
   padding: 1em 0 0.5em;
   text-align: center;
 }
-.modal__done[hidden] {
-  display: none;
-}
 .modal__done-icon {
   color: var(--blue);
 }
@@ -2794,9 +2750,6 @@ a.card--service:hover .card__more svg {
   border-radius: 10px;
   background: #fdf1f2;
   font-size: 1em;
-}
-.form__error[hidden] {
-  display: none;
 }
 .form__error a {
   color: inherit;

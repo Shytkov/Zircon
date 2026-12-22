@@ -93,18 +93,6 @@ function renderProposal() {
       `<b>${rem}rem</b><br>${round(rem * root, 1)} px · Figma ${rem * 16}`;
     t.querySelector('.kit__token-aa').style.fontSize = `${rem * root}px`;
   }
-  for (const c of document.querySelectorAll('.kit__change')) {
-    let diff = c.querySelector('.kit__change-diff');
-    if (!diff) {
-      diff = document.createElement('div');
-      diff.className = 'kit__change-diff';
-      c.append(diff);
-    }
-    const from = Number(c.dataset.from);
-    const to = Number(c.dataset.to);
-    const d = (to - from) * root;
-    diff.innerHTML = `<s>${from}rem</s> → ${to}rem<small>${d > 0 ? '+' : '−'}${round(Math.abs(d), 1)} px</small>`;
-  }
 }
 
 function renderAll() {

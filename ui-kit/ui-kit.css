@@ -338,22 +338,6 @@
 }
 
 /* Proposed scale */
-.kit__tag {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(188, 116, 165, 0.15);
-  color: var(--pink-line);
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.kit__sub {
-  margin: 28px 0 12px;
-}
-
 .kit__proposal {
   display: flex;
   flex-direction: column;
@@ -419,47 +403,6 @@
   line-height: 1.4;
 }
 
-.kit__changes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.kit__change {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px 20px;
-  background: #fff;
-  box-shadow: var(--shadow-soft);
-  font-size: 13px;
-}
-
-.kit__change code {
-  align-self: flex-start;
-}
-
-.kit__change span {
-  color: rgba(0, 0, 0, 0.6);
-}
-
-.kit__change-diff {
-  color: #1e1e1e;
-  font-size: 18px;
-  font-weight: 500;
-}
-
-.kit__change-diff s {
-  color: rgba(0, 0, 0, 0.4);
-  font-weight: 400;
-}
-
-.kit__change-diff small {
-  margin-left: 6px;
-  color: var(--pink-line);
-  font-size: 13px;
-}
-
 @media (max-width: 900px) {
   .kit__token {
     grid-template-columns: 1fr 1fr;
@@ -470,9 +413,5 @@
   .kit__token-aa,
   .kit__token-use {
     grid-column: 1 / -1;
-  }
-
-  .kit__changes {
-    grid-template-columns: 1fr;
   }
 }
