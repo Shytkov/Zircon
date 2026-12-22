@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // "Noví pacienti": the home page block that leads to /novi-pacienti/, the page itself,
-// and the search on Cenník that its "Pozrieť cenu vyšetrenia" button opens.
+// and search on Cenník.
 // Prices are served from a fixed list, so the tests do not depend on what the admin saved.
 
 const PRICES = {
@@ -40,36 +40,50 @@ test('home page block leads to the new patients page', async ({ page }) => {
   await expect(page).toHaveURL(/\/novi-pacienti\/$/);
 });
 
-test('new patients page: first-visit steps, booking popup and the exam price', async ({ page }) => {
+test('the public menu links directly to the new patients page', async ({ page }) => {
+  await page.goto('/cennik/');
+  const nav = page.getByRole('navigation', { name: 'Hlavné menu' });
+  const patients = nav.getByRole('link', { name: 'Noví pacienti' });
+  await expect(nav.locator(':scope > :first-child')).toHaveText('Noví pacienti');
+  await patients.click();
+  await expect(page).toHaveURL(/\/novi-pacienti\/$/);
+  await expect(patients).toHaveAttribute('aria-current', 'page');
+});
+
+test('new patients page: first-visit route and booking popup', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
   await page.goto('/novi-pacienti/');
   await expect(page).toHaveTitle('Noví pacienti – Zircon');
   await expect(page.locator('html')).toHaveAttribute('lang', 'sk');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Noví pacienti');
-  await expect(page.locator('.patient-step h3')).toHaveText([
+  const route = page.locator('#patient-visit');
+  await expect(route.getByRole('heading', { level: 2 })).toHaveText([
     'Dohodnite si termín',
-    'Čo si priniesť',
-    'Vstupné vyšetrenie',
+    'Príprava na návštevu',
+    'Najprv sa zoznámime',
+    'Vyšetríme váš chrup',
+    'Dohodneme sa na ďalšom postupe',
   ]);
-  // Lucide icons were rendered
-  await expect(page.locator('.patient-icon svg')).toHaveCount(3);
+  await expect(route.getByText('Preukaz poistenca')).toBeVisible();
 
-  const main = page.locator('main');
-  await main.getByRole('link', { name: 'Dohodnúť termín' }).click();
+  await route.getByRole('link', { name: 'Dohodnúť termín' }).click();
   const dialog = page.locator('#booking-modal');
   await expect(dialog).toBeVisible();
   await expect(page).toHaveURL(/\/novi-pacienti\/$/);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 
-  await main.getByRole('link', { name: 'Pozrieť cenu vyšetrenia' }).click();
+  expect(errors).toEqual([]);
+});
+
+test('Cenník opens with a search from the URL', async ({ page }) => {
+  await page.goto('/cennik/?q=vstupn%C3%A9+vy%C5%A1etrenie');
   await expect(page).toHaveURL(/\/cennik\/\?q=/);
   await expect(page.getByLabel('Vyhľadať výkon')).toHaveValue('vstupné vyšetrenie');
   const rows = page.locator('#pricing-list tbody tr:visible');
   await expect(rows).toHaveCount(1);
   await expect(rows).toContainText('Komplexné vstupné vyšetrenie');
-  expect(errors).toEqual([]);
 });
 
 test.describe('Cenník search', () => {

@@ -28,10 +28,7 @@ test.describe('pages', () => {
   test('home page shows the contacts from the admin', async ({ page }) => {
     await mockContacts(page);
     await page.goto('/');
-    const header = page.locator('.header__phone');
-    await expect(header).toHaveAttribute('href', 'tel:+421912345678');
-    await expect(header).toHaveText('+421 912 345 678');
-    await expect(header.locator('svg')).toHaveCount(1); // the icon stays
+    await expect(page.locator('.header a[href^="tel:"]')).toHaveCount(0);
 
     const contact = page.locator('#kontakt');
     await expect(contact.locator('.contact__phone')).toHaveText('+421 912 345 678');
@@ -77,7 +74,6 @@ test.describe('pages', () => {
   test('popup uses the same number for calls and WhatsApp', async ({ page }) => {
     await mockContacts(page);
     await page.goto('/');
-    await expect(page.locator('.header__phone')).toHaveText('+421 912 345 678');
     const dialog = page.locator('dialog');
     await expect(dialog.locator('#booking-error a')).toHaveAttribute('href', 'tel:+421912345678');
     await expect(dialog.locator('#panel-call .tabs__phone')).toHaveText('+421 912 345 678');
@@ -93,7 +89,6 @@ test.describe('pages', () => {
   test('without both social links the row keeps only Google Maps', async ({ page }) => {
     await mockContacts(page, { ...CONTACTS, instagram: '' });
     await page.goto('/');
-    await expect(page.locator('.header__phone')).toHaveText('+421 912 345 678');
     const social = page.locator('.contact__social');
     await expect(social.getByRole('link', { name: 'Instagram' })).toBeHidden();
     await expect(social.getByRole('link', { name: 'Google Mapy' })).toBeVisible();
@@ -136,7 +131,7 @@ test.describe('pages', () => {
     test(`${path} shows the contacts from the admin`, async ({ page }) => {
       await mockContacts(page);
       await page.goto(path);
-      await expect(page.locator('.header__phone')).toHaveText('+421 912 345 678');
+      await expect(page.locator('.header a[href^="tel:"]')).toHaveCount(0);
       const footer = page.locator('.footer__contact');
       await expect(footer.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+421912345678');
       await expect(footer).toContainText('Hlavná 1, 040 01 Košice');
@@ -148,7 +143,7 @@ test.describe('pages', () => {
     const failed = page.waitForResponse('**/api/contacts*');
     await page.goto('/');
     await failed;
-    await expect(page.locator('.header__phone')).toHaveText('+421 951 486 925');
+    await expect(page.locator('#kontakt .contact__phone')).toHaveText('+421 951 486 925');
     await expect(page.locator('.footer__contact')).toContainText('Rožňavská 605/15');
     await expect(page.locator('#kontakt').getByRole('link', { name: 'Facebook' })).toBeVisible();
   });
@@ -159,7 +154,6 @@ test.describe('pages', () => {
     await page.route('**/api/prices*', (route) => route.fulfill({ status: 500, json: {} }));
     await page.goto('/cennik/');
     await contacts;
-    await expect(page.locator('.header__phone')).toHaveText('+421 912 345 678');
     // The error appears after the contacts arrived or before: both name a phone of the clinic.
     await expect(page.locator('.pricing__empty')).toContainText(
       /Zavolajte nám prosím na \+421 \d{3} \d{3} \d{3}\./,

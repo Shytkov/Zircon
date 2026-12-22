@@ -21,6 +21,7 @@
           <img src="/assets/logo.svg" alt="zircon" width="182" height="48" />
         </a>
         <nav class="nav" aria-label="Hlavné menu">
+          <a class="nav__patients" href="/novi-pacienti/" aria-current="page">Noví pacienti</a>
           <div class="nav__item">
             <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sluzby">
               Služby<i data-lucide="chevron-down" aria-hidden="true"></i>
@@ -39,67 +40,206 @@
           <a href="/#kontakt">Kontakt</a>
         </nav>
         <div class="header__actions">
-          <a class="header__phone" href="tel:+421951486925"
-            ><i data-lucide="phone" aria-hidden="true"></i>+421&nbsp;951&nbsp;486&nbsp;925</a
-          >
           <a href="/#kontakt" class="btn btn--pink btn--sm" data-modal-open>Dohodnúť termín</a>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="section patient-intro" aria-labelledby="patient-title">
-        <div class="container patient-intro__grid">
-          <div class="patient-intro__body">
-            <h1 class="section-title" id="patient-title">Noví pacienti</h1>
-            <span class="service__line"></span>
-            <p class="patient-intro__lead">
-              Chystáte sa k nám prvýkrát? Pozrite si, ako si dohodnúť termín, čo si priniesť a čo vás čaká na
-              vstupnom vyšetrení.
-            </p>
-            <p class="patient-status">
-              <i data-lucide="info" aria-hidden="true"></i>
-              Aktuálnu dostupnosť pre nových pacientov vám potvrdíme telefonicky.
-            </p>
-            <div class="patient-actions">
-              <a class="btn btn--pink" href="/#kontakt" data-modal-open>
-                <i data-lucide="calendar-check" aria-hidden="true"></i>Dohodnúť termín
-              </a>
-              <a class="btn btn--ghost" href="/cennik/?q=vstupné+vyšetrenie">
-                Pozrieť cenu vyšetrenia<i data-lucide="arrow-right" aria-hidden="true"></i>
-              </a>
+      <section class="hero patient-intro" aria-labelledby="patient-title">
+        <div class="container patient-intro__frame">
+          <div class="hero__text patient-intro__panel">
+            <div class="patient-intro__body">
+              <h1 class="section-title" id="patient-title">Noví pacienti</h1>
+              <span class="service__line"></span>
+              <p class="patient-intro__lead">
+                Chystáte sa k nám prvýkrát? Pozrite si, ako si dohodnúť termín, čo si priniesť a čo vás čaká
+                na vstupnom vyšetrení.
+              </p>
             </div>
           </div>
-          <figure class="patient-portrait">
-            <img src="/assets/doctor.png" alt="Dr. Miklós Volujko" width="758" height="758" />
-            <figcaption><strong>Dr. Miklós Volujko</strong><span>Zubný lekár</span></figcaption>
-          </figure>
         </div>
       </section>
 
-      <section class="section section--gray" aria-labelledby="patient-visit">
-        <div class="container section__content">
-          <h2 class="section-title" id="patient-visit">Vaša prvá návšteva</h2>
-          <div class="patient-steps">
-            <article class="card patient-step">
-              <span class="patient-icon"><i data-lucide="calendar-days" aria-hidden="true"></i></span>
-              <h3 class="card__title">Dohodnite si termín</h3>
-              <p>Zavolajte nám alebo požiadajte o spätné zavolanie. Termín si dohodnete telefonicky.</p>
-            </article>
-            <article class="card patient-step">
-              <span class="patient-icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></span>
-              <h3 class="card__title">Čo si priniesť</h3>
-              <p>
-                Pripravte si preukaz poistenca. Ak máte staršie RTG snímky alebo zoznam liekov, vezmite ich so
-                sebou.
-              </p>
-            </article>
-            <article class="card patient-step">
-              <span class="patient-icon"><i data-lucide="stethoscope" aria-hidden="true"></i></span>
-              <h3 class="card__title">Vstupné vyšetrenie</h3>
-              <p>Lekár s vami prejde stav chrupu a vysvetlí vám možnosti ďalšieho ošetrenia.</p>
-            </article>
-          </div>
+      <section class="section patient-route" id="patient-preparation" aria-label="Prvá návšteva">
+        <div class="container">
+          <ol class="patient-route__stops" id="patient-visit">
+            <li class="patient-route__stop">
+              <svg
+                class="patient-route__road"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="patient-route__wide"
+                  d="M24 50 C24 76 50 76 50 100"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  class="patient-route__narrow"
+                  d="M35 50 C35 76 50 76 50 100"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <span class="patient-route__number" aria-hidden="true">1</span>
+              <img
+                class="patient-route__illustration"
+                src="/assets/illustrations/prva-navsteva-termin-800.webp"
+                alt=""
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <div class="patient-route__copy">
+                <h2 class="card__title">Dohodnite si termín</h2>
+                <p>Zavolajte nám alebo požiadajte o spätné zavolanie. Termín si dohodnete telefonicky.</p>
+                <a class="btn btn--pink" href="/#kontakt" data-modal-open>
+                  <i data-lucide="calendar-check" aria-hidden="true"></i>Dohodnúť termín
+                </a>
+              </div>
+            </li>
+            <li class="patient-route__stop">
+              <svg
+                class="patient-route__road"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="patient-route__wide"
+                  d="M50 0 C50 23 76 24 76 50 S50 77 50 100"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  class="patient-route__narrow"
+                  d="M50 0 C50 17 65 24 65 50 S50 68 50 100"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <span class="patient-route__number" aria-hidden="true">2</span>
+              <img
+                class="patient-route__illustration"
+                src="/assets/illustrations/prva-navsteva-priprava-800.webp"
+                alt=""
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <div class="patient-route__copy">
+                <h2 class="card__title">Príprava na návštevu</h2>
+                <p><strong>Čo si priniesť</strong></p>
+                <ul class="patient-preparation__list">
+                  <li>Preukaz poistenca</li>
+                  <li>Staršie RTG snímky (ak ich máte)</li>
+                  <li>Zoznam liekov (ak ho máte)</li>
+                  <li class="patient-preparation__mood">A dobrú náladu 🙂</li>
+                </ul>
+              </div>
+            </li>
+            <li class="patient-route__stop">
+              <svg
+                class="patient-route__road"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="patient-route__wide"
+                  d="M50 0 C50 23 24 24 24 50 S50 77 50 100"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  class="patient-route__narrow"
+                  d="M50 0 C50 17 35 24 35 50 S50 68 50 100"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <span class="patient-route__number" aria-hidden="true">3</span>
+              <img
+                class="patient-route__illustration"
+                src="/assets/illustrations/prva-navsteva-zoznamenie-tablet-800.webp"
+                alt=""
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <div class="patient-route__copy">
+                <h2 class="card__title">Najprv sa zoznámime</h2>
+                <p>Vypočujeme si, čo vás k nám privádza a aké máte očakávania.</p>
+              </div>
+            </li>
+            <li class="patient-route__stop">
+              <svg
+                class="patient-route__road"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="patient-route__wide"
+                  d="M50 0 C50 23 76 24 76 50 S50 77 50 100"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  class="patient-route__narrow"
+                  d="M50 0 C50 17 65 24 65 50 S50 68 50 100"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <span class="patient-route__number" aria-hidden="true">4</span>
+              <img
+                class="patient-route__illustration"
+                src="/assets/illustrations/prva-navsteva-vysetrenie-800.webp"
+                alt="V zubnom zrkadle vidno kaz na zadnej strane zuba"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <div class="patient-route__copy">
+                <h2 class="card__title">Vyšetríme váš chrup</h2>
+                <p>
+                  Pri vstupnom vyšetrení skontrolujeme stav chrupu. Podľa potreby si pomôžeme diagnostickými
+                  snímkami.
+                </p>
+              </div>
+            </li>
+            <li class="patient-route__stop">
+              <svg
+                class="patient-route__road"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="patient-route__wide"
+                  d="M50 0 C50 23 24 24 24 50"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  class="patient-route__narrow"
+                  d="M50 0 C50 17 35 24 35 50"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <span class="patient-route__number" aria-hidden="true">5</span>
+              <img
+                class="patient-route__illustration"
+                src="/assets/illustrations/prva-navsteva-plan-odovzdanie-800.webp"
+                alt="Zubný lekár podáva pacientovi plán ošetrenia"
+                width="800"
+                height="533"
+                loading="lazy"
+              />
+              <div class="patient-route__copy">
+                <h2 class="card__title">Dohodneme sa na ďalšom postupe</h2>
+                <p>
+                  Vysvetlíme vám výsledky vyšetrenia a možnosti ošetrenia. Spoločne sa dohodneme na pláne
+                  podľa vašich potrieb.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
