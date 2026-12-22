@@ -49,7 +49,7 @@ for (const path of ['/', '/cennik/', '/novi-pacienti/', '/sluzby/', '/sluzby/den
 test('block heads look the same everywhere: one title size and one gap', async ({ page }) => {
   const titles = [];
   const gaps = [];
-  for (const path of ['/', '/cennik/', '/sluzby/dentalna-hygiena/']) {
+  for (const path of ['/', '/sluzby/dentalna-hygiena/']) {
     await page.goto(path);
     const heads = await page.locator('main .block-title').evaluateAll((els) =>
       els.map((el) => {

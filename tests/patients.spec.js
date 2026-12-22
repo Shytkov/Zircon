@@ -45,9 +45,15 @@ test('the public menu links directly to the new patients page', async ({ page })
   const nav = page.getByRole('navigation', { name: 'Hlavné menu' });
   const patients = nav.getByRole('link', { name: 'Noví pacienti' });
   await expect(nav.locator(':scope > :first-child')).toHaveText('Noví pacienti');
+  // Blue only on its own page, like the other links
+  const kontakt = nav.getByRole('link', { name: 'Kontakt' });
+  const grey = await kontakt.evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el).color);
+  await expect(patients).toHaveCSS('color', grey);
   await patients.click();
   await expect(page).toHaveURL(/\/novi-pacienti\/$/);
   await expect(patients).toHaveAttribute('aria-current', 'page');
+  await page.mouse.move(0, 400);
+  await expect(patients).toHaveCSS('color', 'rgb(14, 84, 174)');
 });
 
 test('new patients page: first-visit route and booking popup', async ({ page }) => {
