@@ -28,6 +28,25 @@ test('the build keeps every page and leaves private files out', () => {
   }
 });
 
+test('every page falls back to the e-mail from the admin', () => {
+  const out = mkdtempSync(join(tmpdir(), 'zircon-email-'));
+  try {
+    buildPublic(out, { email: 'test@example.sk' });
+    let links = 0;
+    for (const name of readdirSync(out, { recursive: true }).filter((n) => n.endsWith('.html'))) {
+      const html = readFileSync(join(out, name), 'utf8');
+      for (const [, href, text] of html.matchAll(/<a\b[^>]*href="mailto:([^"]*)"[^>]*>([^<]*)/g)) {
+        expect([href, text], name).toEqual(['test@example.sk', 'test@example.sk']);
+        links++;
+      }
+      if (html.includes('class="footer__contact"')) expect(html, name).toContain('mailto:test@example.sk');
+    }
+    expect(links).toBeGreaterThan(0);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
 test('SEO metadata, sitemap and robots use only the production domain', () => {
   const out = mkdtempSync(join(tmpdir(), 'zircon-seo-'));
   try {

@@ -33,7 +33,7 @@ export default [
   },
   {
     // Vercel functions, dev server, tests, configs
-    files: ['api/**/*.js', 'lib/**/*.js', 'scripts/**/*.mjs', 'tests/**/*.js', '*.config.js'],
+    files: ['api/**/*.js', 'lib/**/*.{js,mjs}', 'scripts/**/*.mjs', 'tests/**/*.js', '*.config.js'],
     languageOptions: { sourceType: 'module', globals: { ...globals.node } },
   },
 ];
