@@ -198,11 +198,11 @@ test.describe('admin "Formulár" tab', () => {
     await page.locator('#save').click();
     await expect(page.locator('#status')).toHaveText('Opravte zvýraznené polia');
     await expect(field(page)).toBeFocused();
-    await expect(field(page)).toHaveClass(/invalid/);
+    await expect(field(page)).toHaveAttribute('aria-invalid', 'true');
     expect(saved).toBeNull();
 
     await field(page).fill('  objednavky@example.sk ');
-    await expect(field(page)).not.toHaveClass(/invalid/);
+    await expect(field(page)).not.toHaveAttribute('aria-invalid');
     await page.locator('#save').click();
     await expect(page.locator('#status')).toHaveText(/^Uložené /);
     expect(saved).toEqual({ body: { to: 'objednavky@example.sk' }, auth: 'Bearer admin' });

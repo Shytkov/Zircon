@@ -11,7 +11,7 @@ function add(parent, tag, text, cls) {
 // Support an optional bold lead in a bullet. Never interpret HTML from a note.
 function appendRelease(article, release) {
   const { version, date, lines } = release;
-  add(article, 'p', version + ' · ' + date, 'mail__hint');
+  add(article, 'p', version + ' · ' + date, 'panel__hint');
   let list;
   for (const line of lines) {
     if (line.startsWith('## ')) {
@@ -50,7 +50,7 @@ export function renderHistory(panel, notes) {
   const link = add(tools, 'a', null, 'btn btn--ghost');
   add(link, 'i').dataset.lucide = 'download';
   link.append('Stiahnuť');
-  const article = add(panel, 'article', null, 'mail history-note');
+  const article = add(panel, 'article', null, 'panel history-note');
   article.setAttribute('aria-live', 'polite');
   function select() {
     const releases = groups.get(picker.value);
@@ -59,7 +59,7 @@ export function renderHistory(panel, notes) {
     const markdown = releases.map((release) => release.markdown.trimEnd()).join('\n\n---\n\n') + '\n';
     link.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(markdown);
     article.replaceChildren();
-    add(article, 'h2', 'Zmeny na webe Zircon', 'mail__title');
+    add(article, 'h2', 'Zmeny na webe Zircon', 'panel__title');
     for (const release of releases) appendRelease(article, release);
   }
   picker.button.addEventListener('input', select);

@@ -234,7 +234,7 @@ test.describe('admin', () => {
 
     // A click elsewhere closes an open list.
     await from.click();
-    await page.locator('.hours__title').click();
+    await page.locator('#hours-title').click();
     await expect(list).toBeHidden();
   });
 
@@ -257,6 +257,7 @@ test.describe('admin', () => {
     const error = page.locator('.day').nth(2).locator('.day__err');
     await expect(error).toHaveText('Čas „do“ musí byť neskôr ako „od“.');
     await expect(picker(page, 'Streda do')).toBeFocused();
+    await expect(picker(page, 'Streda do')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#status')).toHaveText('Opravte zvýraznené polia');
     expect(saved).toBeNull();
 

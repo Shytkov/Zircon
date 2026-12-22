@@ -49,7 +49,7 @@ for (const empty of [true, false]) {
     else {
       const picker = panel.getByRole('combobox', { name: 'Verzia' });
       const article = panel.getByRole('article');
-      const dates = article.locator('.mail__hint');
+      const dates = article.locator('.panel__hint');
       await expect(picker).toHaveText('v2.1');
       await expect(dates).toHaveText(['v2.1.0 · 20. 12. 2026']);
       await picker.click();
@@ -90,7 +90,7 @@ test('admin kit uses real controls without requesting private data', async ({ pa
   const picker = page.getByRole('combobox', { name: 'Verzia' });
   await picker.click();
   await expect(page.getByRole('option')).toHaveText(['v0.2', 'v0.1']);
-  await expect(page.locator('.history-note .mail__hint')).toHaveText([
+  await expect(page.locator('.history-note .panel__hint')).toHaveText([
     'v0.2.1 · 3. 1. 2026',
     'v0.2.0 · 2. 1. 2026',
   ]);

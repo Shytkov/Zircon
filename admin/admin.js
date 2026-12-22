@@ -1,6 +1,7 @@
 import { renderHistory } from './history.js';
 import { createHoursEditor } from './hours.js';
 import { createCombobox } from './combobox.js';
+import { setInvalid } from './invalid.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const KEY = 'zircon-admin-password';
@@ -88,12 +89,12 @@ const sections = {
     adminOnly: true, // the address is not public: read it with the password too
     render: (data) => {
       els.mailTo.value = data?.to || '';
-      els.mailTo.classList.remove('invalid');
+      setInvalid(els.mailTo, false);
     },
     collect: () => ({ to: els.mailTo.value.trim() }),
     validate: () => {
       const bad = Boolean(els.mailTo.value.trim()) && !els.mailTo.checkValidity();
-      els.mailTo.classList.toggle('invalid', bad);
+      setInvalid(els.mailTo, bad);
       return bad ? els.mailTo : null;
     },
   },
@@ -292,17 +293,17 @@ function collect() {
 
 function validate() {
   let first = null;
-  for (const input of els.categories.querySelectorAll('input')) input.classList.remove('invalid');
+  for (const input of els.categories.querySelectorAll('input')) setInvalid(input, false);
   for (const section of els.categories.querySelectorAll('.cat')) {
     const title = $('.cat__title', section);
     if (!title.value.trim()) {
-      title.classList.add('invalid');
+      setInvalid(title, true);
       first ??= title;
     }
     for (const row of section.querySelectorAll('.row:not(.row--head)')) {
       const [name, ...rest] = row.querySelectorAll('[data-field]');
       if (!name.value.trim() && rest.some((i) => i.value.trim())) {
-        name.classList.add('invalid');
+        setInvalid(name, true);
         first ??= name;
       }
     }
@@ -401,7 +402,7 @@ function validateReviews() {
     const filled = fields.some((f) => f.value.trim());
     for (const f of fields) {
       const bad = filled && !f.value.trim();
-      f.classList.toggle('invalid', bad);
+      setInvalid(f, bad);
       if (bad) first ??= f;
     }
   }
@@ -459,7 +460,7 @@ function updatePhrases() {
 
 function renderHero(data) {
   els.heroEyebrow.value = data?.eyebrow || '';
-  els.heroEyebrow.classList.remove('invalid');
+  setInvalid(els.heroEyebrow, false);
   updateCount(els.heroEyebrow);
   els.heroPhrases.replaceChildren();
   const phrases = data?.phrases?.length ? data.phrases : [''];
@@ -479,10 +480,10 @@ const collectHero = () => ({
 // The eyebrow is required, and so is at least one phrase (empty extra rows are dropped on save).
 function validateHero() {
   const eyebrowBad = !els.heroEyebrow.value.trim();
-  els.heroEyebrow.classList.toggle('invalid', eyebrowBad);
+  setInvalid(els.heroEyebrow, eyebrowBad);
   const inputs = phraseInputs();
   const noPhrase = !inputs.some((input) => input.value.trim());
-  inputs.forEach((input, i) => input.classList.toggle('invalid', noPhrase && i === 0));
+  inputs.forEach((input, i) => setInvalid(input, noPhrase && i === 0));
   if (eyebrowBad) return els.heroEyebrow;
   return noPhrase ? inputs[0] : null;
 }
@@ -522,7 +523,7 @@ const contactFields = () => [...els.contacts.querySelectorAll('[data-field]')];
 function renderContacts(data) {
   for (const input of contactFields()) {
     input.value = data?.[input.dataset.field] || '';
-    input.classList.remove('invalid');
+    setInvalid(input, false);
   }
   // What the server found behind the Google Maps link, so the owner sees it is the right place.
   $('#contacts-maps-place').textContent = data?.mapsCid
@@ -549,7 +550,7 @@ function validateContacts() {
   let first = null;
   for (const input of contactFields()) {
     const bad = !CONTACT_RULES[input.dataset.field](input.value.trim());
-    input.classList.toggle('invalid', bad);
+    setInvalid(input, bad);
     if (bad) first ??= input;
   }
   return first;
@@ -629,7 +630,7 @@ for (const [name, s] of Object.entries(sections)) {
   s.panel.addEventListener('input', (e) => {
     // The hours card sits inside the Kontakty panel: its changes are the hours' own.
     if (name === 'contacts' && els.hoursCard.contains(e.target)) return;
-    if (name !== 'hours') e.target.classList.remove('invalid');
+    if (name !== 'hours') setInvalid(e.target, false);
     markDirty(name);
   });
 }

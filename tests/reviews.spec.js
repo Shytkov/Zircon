@@ -298,13 +298,13 @@ test.describe('admin', () => {
     await card.getByLabel('Text recenzie').fill('Nová recenzia bez mena');
     await page.locator('#save').click();
 
-    await expect(card.getByLabel('Meno (podpis)')).toHaveClass(/invalid/);
+    await expect(card.getByLabel('Meno (podpis)')).toHaveAttribute('aria-invalid', 'true');
     await expect(card.getByLabel('Meno (podpis)')).toBeFocused();
     await expect(page.locator('#status')).toHaveText('Opravte zvýraznené polia');
     expect(saved).toBeNull();
 
     await card.getByLabel('Meno (podpis)').fill('Dana Nová');
-    await expect(card.getByLabel('Meno (podpis)')).not.toHaveClass(/invalid/);
+    await expect(card.getByLabel('Meno (podpis)')).not.toHaveAttribute('aria-invalid');
   });
 
   test('adds, removes and saves reviews', async ({ page }) => {

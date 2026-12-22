@@ -134,6 +134,8 @@ test.describe('form validation', () => {
 
     await expect(form(page).locator('.field__error')).toHaveCount(0);
     await expect(form(page).locator('[aria-invalid]')).toHaveCount(0);
+    // no reference to an error text that is gone
+    await expect(form(page).locator('[aria-describedby^="err-"]')).toHaveCount(0);
   });
 
   test('has no e-mail field', async ({ page }) => {

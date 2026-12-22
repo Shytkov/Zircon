@@ -1,5 +1,6 @@
 // Opening hours editor: one row per day with "od" / "do" time pickers and a "zatvorené" checkbox.
 import { createTimePicker, timeOptions } from './time-picker.js';
+import { setInvalid } from './invalid.js';
 
 const DAY_NAMES = ['Pondelok', 'Utorok', 'Streda', 'Štvrtok', 'Piatok', 'Sobota', 'Nedeľa'];
 // Same grid the server accepts (lib/hours.js): 6:00–22:00 in 15-minute steps.
@@ -68,7 +69,7 @@ export function createHoursEditor(container) {
   function showError(day, on) {
     day.error.hidden = !on;
     day.error.textContent = on ? ERROR_TEXT : '';
-    day.to.button.classList.toggle('invalid', on);
+    setInvalid(day.to.button, on);
     if (on) day.to.button.setAttribute('aria-describedby', day.error.id);
     else day.to.button.removeAttribute('aria-describedby');
   }

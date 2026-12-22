@@ -42,8 +42,9 @@ textarea:focus {
   outline-offset: -1px;
   border-color: transparent;
 }
-input.invalid,
-textarea.invalid {
+/* Fields with a mistake: the look follows aria-invalid (admin/invalid.js) */
+input[aria-invalid='true'],
+textarea[aria-invalid='true'] {
   border-color: var(--danger);
   background: #fff5f4;
 }
@@ -344,7 +345,8 @@ textarea.invalid {
   gap: 20px;
 }
 
-.cat {
+/* Card of settings: every white block of the editor. Blocks only add their inner layout. */
+.panel {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -352,8 +354,29 @@ textarea.invalid {
   background: #fff;
   border-radius: 10px;
   border-left: 6px solid var(--pink);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
 }
+.panel--tight {
+  gap: 4px;
+}
+.panel__title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+.panel__hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+/* A narrow field next to a wide one */
+.panel__row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+}
+
 .cat__head {
   display: flex;
   gap: 12px;
@@ -437,25 +460,7 @@ textarea.invalid {
   resize: vertical;
 }
 
-/* Opening hours (and the booking form card, same look) */
-.hours,
-.mail {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 20px;
-  background: #fff;
-  border-radius: 10px;
-  border-left: 6px solid var(--pink);
-  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
-}
-.hours__title,
-.mail__title {
-  margin: 0 0 8px;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--blue-dark);
-}
+/* Opening hours */
 .day {
   display: grid;
   grid-template-columns: 120px auto auto 1fr;
@@ -567,7 +572,7 @@ textarea.invalid {
 .tp__btn:disabled::after {
   opacity: 0.4;
 }
-.tp__btn.invalid {
+.tp__btn[aria-invalid='true'] {
   border-color: var(--danger);
   background: #fff5f4;
 }
@@ -643,20 +648,6 @@ textarea.invalid {
   }
 }
 
-.mail {
-  gap: 12px;
-}
-.mail__row {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 12px;
-}
-.mail__hint {
-  margin: 0;
-  font-size: 14px;
-  color: var(--muted);
-}
-
 /* Reviews */
 .content__hint {
   margin: 0;
@@ -669,16 +660,6 @@ textarea.invalid {
 }
 .reviews-list:empty {
   display: none;
-}
-.review {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px;
-  background: #fff;
-  border-radius: 10px;
-  border-left: 6px solid var(--pink);
-  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
 }
 .review__head {
   display: flex;
@@ -774,10 +755,10 @@ textarea.invalid {
 .history-note {
   overflow-wrap: anywhere;
 }
-.history-note .mail__title {
+.history-note .panel__title {
   margin: 0;
 }
-.history-note .mail__hint {
+.history-note .panel__hint {
   padding-bottom: 12px;
   border-bottom: 3px solid var(--pink);
 }

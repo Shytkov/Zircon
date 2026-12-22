@@ -165,14 +165,14 @@ test.describe('admin', () => {
   test('the eyebrow and one phrase are required', async ({ page }) => {
     await page.getByLabel('Text v ružovom štítku').fill('');
     await page.locator('#save').click();
-    await expect(page.getByLabel('Text v ružovom štítku')).toHaveClass(/invalid/);
+    await expect(page.getByLabel('Text v ružovom štítku')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByLabel('Text v ružovom štítku')).toBeFocused();
     await expect(page.locator('#status')).toHaveText('Opravte zvýraznené polia');
 
     await page.getByLabel('Text v ružovom štítku').fill('Štítok');
     for (const n of [1, 2, 3]) await phrase(page, n).fill('');
     await page.locator('#save').click();
-    await expect(phrase(page, 1)).toHaveClass(/invalid/);
+    await expect(phrase(page, 1)).toHaveAttribute('aria-invalid', 'true');
     await expect(phrase(page, 1)).toBeFocused();
     expect(saved).toBeNull();
   });

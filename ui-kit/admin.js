@@ -30,7 +30,7 @@ function update() {
     ' · Радиус кнопки ' +
     css.borderRadius +
     ' · Ширина карточки ' +
-    document.querySelector('.mail').offsetWidth +
+    document.querySelector('.panel').offsetWidth +
     ' px';
 }
 update();

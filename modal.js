@@ -64,6 +64,7 @@
     let note = host.querySelector('.field__error');
     if (!message) {
       el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
       host.classList.remove('is-invalid');
       note?.remove();
       return;

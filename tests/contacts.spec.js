@@ -226,8 +226,8 @@ test.describe('admin "Kontakty" tab', () => {
     await page.locator('#save').click();
     await expect(page.locator('#status')).toHaveText('Opravte zvýraznené polia');
     await expect(field(page, 'Telefón')).toBeFocused();
-    await expect(field(page, 'Telefón')).toHaveClass(/invalid/);
-    await expect(field(page, 'Facebook')).toHaveClass(/invalid/);
+    await expect(field(page, 'Telefón')).toHaveAttribute('aria-invalid', 'true');
+    await expect(field(page, 'Facebook')).toHaveAttribute('aria-invalid', 'true');
     expect(saved).toBeNull();
 
     await field(page, 'Telefón').fill('0912 000 111');
@@ -246,7 +246,7 @@ test.describe('admin "Kontakty" tab', () => {
 
     await maps.fill('maps.app.goo.gl/x');
     await page.locator('#save').click();
-    await expect(maps).toHaveClass(/invalid/);
+    await expect(maps).toHaveAttribute('aria-invalid', 'true');
     expect(saved).toBeNull();
 
     await maps.fill('https://maps.app.goo.gl/nove');

@@ -121,8 +121,8 @@
               Úvodný blok hlavnej stránky – nad fotkou lekára. Nadpisy sa striedajú každých 5,5 s v tomto
               poradí; ak je len jeden, nemení sa.
             </p>
-            <section class="mail" aria-labelledby="hero-eyebrow-title">
-              <h2 class="mail__title" id="hero-eyebrow-title">Podpis nad nadpisom</h2>
+            <section class="panel" aria-labelledby="hero-eyebrow-title">
+              <h2 class="panel__title" id="hero-eyebrow-title">Podpis nad nadpisom</h2>
               <label class="field"
                 >Text v ružovom štítku
                 <span class="count"
@@ -133,13 +133,13 @@
                 ></span>
               </label>
             </section>
-            <section class="mail" aria-labelledby="hero-phrases-title">
-              <h2 class="mail__title" id="hero-phrases-title">Nadpisy</h2>
+            <section class="panel" aria-labelledby="hero-phrases-title">
+              <h2 class="panel__title" id="hero-phrases-title">Nadpisy</h2>
               <div class="phrases" id="hero-phrases"></div>
               <button class="btn btn--dashed btn--small" id="add-phrase" type="button">
                 <i data-lucide="plus"></i>Pridať nadpis
               </button>
-              <p class="mail__hint">
+              <p class="panel__hint">
                 Najviac 5 nadpisov, každý do 45 znakov – na počítači zaberie 2, s dlhými slovami 3 riadky a
                 neprekryje fotku.
               </p>
@@ -163,8 +163,8 @@
               Kontakty a otváracie hodiny sa zobrazujú v hlavičke, v bloku „Kontakt“ na hlavnej stránke, v
               pätičke a vo formulári „Dohodnúť termín“ na všetkých stránkach.
             </p>
-            <section class="mail" aria-labelledby="contacts-phone-title">
-              <h2 class="mail__title" id="contacts-phone-title">Telefón a e-mail</h2>
+            <section class="panel" aria-labelledby="contacts-phone-title">
+              <h2 class="panel__title" id="contacts-phone-title">Telefón a e-mail</h2>
               <label class="field"
                 >Telefón
                 <input
@@ -176,7 +176,7 @@
                   aria-describedby="contacts-phone-hint"
                 />
               </label>
-              <p class="mail__hint" id="contacts-phone-hint">
+              <p class="panel__hint" id="contacts-phone-hint">
                 Rovnaké číslo sa používa aj pre WhatsApp vo formulári.
               </p>
               <label class="field"
@@ -190,12 +190,12 @@
                 />
               </label>
             </section>
-            <section class="mail" aria-labelledby="contacts-address-title">
-              <h2 class="mail__title" id="contacts-address-title">Adresa</h2>
+            <section class="panel" aria-labelledby="contacts-address-title">
+              <h2 class="panel__title" id="contacts-address-title">Adresa</h2>
               <label class="field"
                 >Ulica a číslo <input type="text" data-field="street" maxlength="120" autocomplete="off"
               /></label>
-              <div class="mail__row">
+              <div class="panel__row">
                 <label class="field"
                   >PSČ
                   <input type="text" data-field="zip" maxlength="6" inputmode="numeric" autocomplete="off"
@@ -204,17 +204,17 @@
                   >Obec <input type="text" data-field="city" maxlength="120" autocomplete="off"
                 /></label>
               </div>
-              <p class="mail__hint">
+              <p class="panel__hint">
                 Mapa a tlačidlo „Navigovať“ sa nastavia podľa odkazu na Mapy Google v sociálnych sieťach, bez
                 neho podľa adresy.
               </p>
             </section>
-            <section class="hours" id="hours-card" aria-labelledby="hours-title">
-              <h2 class="hours__title" id="hours-title">Otváracie hodiny</h2>
+            <section class="panel panel--tight" id="hours-card" aria-labelledby="hours-title">
+              <h2 class="panel__title" id="hours-title">Otváracie hodiny</h2>
               <div id="hours"></div>
             </section>
-            <section class="mail" aria-labelledby="contacts-social-title">
-              <h2 class="mail__title" id="contacts-social-title">Sociálne siete</h2>
+            <section class="panel" aria-labelledby="contacts-social-title">
+              <h2 class="panel__title" id="contacts-social-title">Sociálne siete</h2>
               <label class="field"
                 >Facebook
                 <input
@@ -246,15 +246,15 @@
                   aria-describedby="contacts-maps-hint contacts-maps-place"
                 />
               </label>
-              <p class="mail__hint" id="contacts-maps-place" aria-live="polite"></p>
-              <p class="mail__hint" id="contacts-maps-hint">
+              <p class="panel__hint" id="contacts-maps-place" aria-live="polite"></p>
+              <p class="panel__hint" id="contacts-maps-hint">
                 V Mapách Google otvorte kliniku, kliknite na „Zdieľať“ → „Kopírovať odkaz“ a vložte ho sem.
               </p>
             </section>
           </div>
           <div class="content" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" hidden>
-            <section class="mail" aria-labelledby="mail-title">
-              <h2 class="mail__title" id="mail-title">Formulár „Dohodnúť termín“</h2>
+            <section class="panel" aria-labelledby="mail-title">
+              <h2 class="panel__title" id="mail-title">Formulár „Dohodnúť termín“</h2>
               <label class="field"
                 >E-mail, na ktorý posielame správy z formulára
                 <input
@@ -266,7 +266,7 @@
                   aria-describedby="mail-hint"
                 />
               </label>
-              <p class="mail__hint" id="mail-hint">
+              <p class="panel__hint" id="mail-hint">
                 Adresa sa na webe nezobrazuje. Ak nie je vyplnená, formulár správy neodošle a návštevník uvidí
                 chybu s telefónnym číslom.
               </p>
@@ -317,7 +317,7 @@
     </template>
 
     <template id="tpl-category">
-      <section class="cat">
+      <section class="panel cat">
         <div class="cat__head">
           <input
             type="text"
@@ -383,7 +383,7 @@
     </template>
 
     <template id="tpl-review">
-      <section class="review">
+      <section class="panel review">
         <div class="review__head">
           <h2 class="review__num">Recenzia</h2>
           <div class="tools">

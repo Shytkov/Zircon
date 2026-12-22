@@ -20,16 +20,16 @@
       <a class="btn btn--ghost" href="/ui-kit/">UI Kit</a>
     </header>
     <main class="content">
-      <p class="mail__hint">
+      <p class="panel__hint">
         Образцы используют admin.css и компоненты админки. Данные демонстрационные, изменения не сохраняются.
       </p>
-      <section class="mail">
-        <h2 class="mail__title">Палитра и шрифт</h2>
+      <section class="panel">
+        <h2 class="panel__title">Палитра и шрифт</h2>
         <div id="palette"></div>
-        <p id="metrics" class="mail__hint"></p>
+        <p id="metrics" class="panel__hint"></p>
       </section>
-      <section class="mail">
-        <h2 class="mail__title">Действия и состояния</h2>
+      <section class="panel">
+        <h2 class="panel__title">Действия и состояния</h2>
         <div class="samples" lang="sk">
           <button class="btn btn--blue" id="sample-save" type="button">
             <i data-lucide="save"></i>Uložiť
@@ -39,16 +39,11 @@
         </div>
         <p class="status" id="sample-status" aria-live="polite"></p>
       </section>
-      <section class="mail">
-        <h2 class="mail__title">Поля и выбор времени</h2>
+      <section class="panel">
+        <h2 class="panel__title">Поля и выбор времени</h2>
         <label class="field">Обычное поле<input type="text" id="demo-input" value="Zircon" /></label>
         <label class="field"
-          >Ошибка<input
-            type="text"
-            class="invalid"
-            aria-invalid="true"
-            aria-describedby="hint"
-            value="zircon@"
+          >Ошибка<input type="text" aria-invalid="true" aria-describedby="hint" value="zircon@"
         /></label>
         <span id="hint" class="status err" lang="sk">Neplatná e-mailová adresa.</span>
         <details open>
@@ -56,9 +51,9 @@
           <div id="times" lang="sk"></div>
         </details>
       </section>
-      <section class="mail">
-        <h2 class="mail__title">История изменений</h2>
-        <p class="mail__hint">
+      <section class="panel">
+        <h2 class="panel__title">История изменений</h2>
+        <p class="panel__hint">
           Попробуйте выбрать другую версию стрелками, подтвердить выбор клавишей Enter и скачать пример.
         </p>
       </section>
