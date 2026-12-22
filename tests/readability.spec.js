@@ -109,3 +109,11 @@ test('home page fits a 320px phone', async ({ page }) => {
   const extra = await page.evaluate('document.documentElement.scrollWidth - innerWidth');
   expect(extra).toBe(0);
 });
+
+test('text in the admin components is dark enough, "unsaved changes" included', async ({ page }) => {
+  await page.goto('/ui-kit/admin.html');
+  await page.locator('#demo-input').fill('Zmena');
+  await expect(page.locator('#sample-status')).toHaveText('Neuložené zmeny');
+  const { problems } = await page.evaluate(scan);
+  expect(problems).toEqual([]);
+});
