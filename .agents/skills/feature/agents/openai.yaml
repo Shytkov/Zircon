@@ -1,0 +1,6 @@
+interface:
+  display_name: 'New Zircon feature'
+  short_description: 'Разработать новую функцию от вопросов до готового результата'
+  default_prompt: '$feature'
+policy:
+  allow_implicit_invocation: true
