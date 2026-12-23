@@ -5,6 +5,8 @@ import { createServer } from 'node:http';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadJson } from '../lib/json-store.js';
+import { fillEmail } from '../lib/public.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 process.chdir(root);
@@ -57,7 +59,11 @@ async function handleStatic(res, url) {
       res.writeHead(404).end('Not found');
       return;
     }
-    const data = await readFile(path);
+    let data = await readFile(path);
+    // Same as the build: the e-mail in the pages comes from the settings
+    if (extname(path) === '.html' && data.includes('{{email}}')) {
+      data = fillEmail(data.toString('utf8'), (await loadJson('contacts')).email);
+    }
     res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' }).end(data);
   } catch {
     res.writeHead(404).end('Not found');

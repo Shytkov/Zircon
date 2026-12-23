@@ -11,7 +11,7 @@ const NOT_PUBLIC = ['ui-kit', 'node_modules', 'test-results', 'playwright-report
 test('the build keeps every page and leaves private files out', () => {
   const out = mkdtempSync(join(tmpdir(), 'zircon-dist-'));
   try {
-    buildPublic(out);
+    buildPublic(out, { email: 'test@example.sk' });
     const pages = readdirSync('.', { withFileTypes: true }).filter(
       (d) => d.isDirectory() && !NOT_PUBLIC.includes(d.name) && existsSync(join(d.name, 'index.html')),
     );
@@ -28,13 +28,14 @@ test('the build keeps every page and leaves private files out', () => {
   }
 });
 
-test('every page falls back to the e-mail from the admin', () => {
+test('every page gets the e-mail from the admin, none has its own', () => {
   const out = mkdtempSync(join(tmpdir(), 'zircon-email-'));
   try {
     buildPublic(out, { email: 'test@example.sk' });
     let links = 0;
     for (const name of readdirSync(out, { recursive: true }).filter((n) => n.endsWith('.html'))) {
       const html = readFileSync(join(out, name), 'utf8');
+      expect(html, name).not.toContain('{{email}}');
       for (const [, href, text] of html.matchAll(/<a\b[^>]*href="mailto:([^"]*)"[^>]*>([^<]*)/g)) {
         expect([href, text], name).toEqual(['test@example.sk', 'test@example.sk']);
         links++;
@@ -42,6 +43,9 @@ test('every page falls back to the e-mail from the admin', () => {
       if (html.includes('class="footer__contact"')) expect(html, name).toContain('mailto:test@example.sk');
     }
     expect(links).toBeGreaterThan(0);
+    expect(readFileSync(join(out, 'index.html'), 'utf8')).toContain('"email":"test@example.sk"');
+    // Without the setting the build stops instead of publishing an empty or old address
+    expect(() => buildPublic(out, { email: undefined })).toThrow(/e-mail/);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
@@ -50,7 +54,7 @@ test('every page falls back to the e-mail from the admin', () => {
 test('SEO metadata, sitemap and robots use only the production domain', () => {
   const out = mkdtempSync(join(tmpdir(), 'zircon-seo-'));
   try {
-    buildPublic(out);
+    buildPublic(out, { email: 'test@example.sk' });
     const origin = 'https://www.zircon-clinic.sk';
     const paths = [
       '',
