@@ -60,7 +60,7 @@ test('new patients page: first-visit route and booking popup', async ({ page }) 
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
   await page.goto('/novi-pacienti/');
-  await expect(page).toHaveTitle('Noví pacienti – Zircon');
+  await expect(page).toHaveTitle('Noví pacienti: prvá návšteva u zubára – Zircon');
   await expect(page.locator('html')).toHaveAttribute('lang', 'sk');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Noví pacienti');
   const route = page.locator('#patient-visit');

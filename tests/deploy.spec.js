@@ -59,6 +59,7 @@ test('SEO metadata, sitemap and robots use only the production domain', () => {
     const paths = [
       '',
       'cennik/',
+      'novi-pacienti/',
       'sluzby/',
       ...readdirSync('sluzby', { withFileTypes: true })
         .filter((entry) => entry.isDirectory() && existsSync(join('sluzby', entry.name, 'index.html')))
@@ -67,19 +68,29 @@ test('SEO metadata, sitemap and robots use only the production domain', () => {
     const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
     const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
     expect(urls.sort()).toEqual(paths.map((path) => `${origin}/${path}`).sort());
+    const titles = new Set();
+    const descriptions = new Set();
+    expect(existsSync(join(out, 'assets', 'favicon.svg'))).toBe(true);
     for (const path of paths) {
       const html = readFileSync(join(out, path, 'index.html'), 'utf8');
       expect(html).toContain(`<link rel="canonical" href="${origin}/${path}" />`);
       expect(html).toContain(`<meta property="og:url" content="${origin}/${path}" />`);
-      expect(html).toContain('<meta property="og:title"');
-      expect(html).toContain('<meta property="og:description"');
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+      const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/)?.[1];
+      expect(title, path).toBeTruthy();
+      expect(description, path).toBeTruthy();
+      titles.add(title);
+      descriptions.add(description);
+      expect(html).toContain(`<meta property="og:title" content="${title}" />`);
+      expect(html).toContain(`<meta property="og:description" content="${description}" />`);
+      expect(html).toContain('<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />');
       expect(html).toContain(`<meta property="og:image" content="${origin}/assets/hero.jpg" />`);
     }
-    for (const path of ['admin', 'novi-pacienti']) {
-      const html = readFileSync(join(out, path, 'index.html'), 'utf8');
-      expect(html).toMatch(/<meta name="robots" content="[^"]*noindex/);
-      expect(html).not.toContain('rel="canonical"');
-    }
+    expect(titles.size).toBe(paths.length);
+    expect(descriptions.size).toBe(paths.length);
+    const admin = readFileSync(join(out, 'admin', 'index.html'), 'utf8');
+    expect(admin).toMatch(/<meta name="robots" content="[^"]*noindex/);
+    expect(admin).not.toContain('rel="canonical"');
     const home = readFileSync(join(out, 'index.html'), 'utf8');
     const schema = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
     expect(schema['@type']).toBe('Dentist');

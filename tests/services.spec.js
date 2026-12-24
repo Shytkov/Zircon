@@ -1,14 +1,22 @@
 import { test, expect } from '@playwright/test';
 
-// Service pages (placeholders for now), the "Sluzby" submenu and the links from the home page.
+// Service pages, the "Sluzby" submenu and the links from the home page.
 
 const services = [
-  ['/sluzby/panoramaticky-rontgen/', 'Panoramatický röntgen'],
-  ['/sluzby/dentalna-hygiena/', 'Dentálna hygiena'],
-  ['/sluzby/zubne-implantaty/', 'Zubné implantáty'],
-  ['/sluzby/zubna-chirurgia/', 'Zubná chirurgia'],
-  ['/sluzby/bielenie-zubov/', 'Bielenie zubov'],
-  ['/sluzby/korunky-a-mostiky/', 'Korunky a mostíky'],
+  [
+    '/sluzby/panoramaticky-rontgen/',
+    'Panoramatický röntgen',
+    'Panoramatický röntgen zubov, Moldava nad Bodvou – Zircon',
+  ],
+  ['/sluzby/dentalna-hygiena/', 'Dentálna hygiena', 'Dentálna hygiena v Moldave nad Bodvou – Zircon'],
+  ['/sluzby/zubne-implantaty/', 'Zubné implantáty', 'Zubné implantáty v Moldave nad Bodvou – Zircon'],
+  ['/sluzby/zubna-chirurgia/', 'Zubná chirurgia', 'Zubná chirurgia v Moldave nad Bodvou – Zircon'],
+  ['/sluzby/bielenie-zubov/', 'Bielenie zubov', 'Bielenie zubov v Moldave nad Bodvou – Zircon'],
+  [
+    '/sluzby/korunky-a-mostiky/',
+    'Korunky a mostíky',
+    'Zubné korunky a mostíky v Moldave nad Bodvou – Zircon',
+  ],
 ];
 
 function collectErrors(page, baseURL) {
@@ -28,11 +36,11 @@ function collectErrors(page, baseURL) {
 const toggle = (page) => page.locator('.nav__toggle');
 const menu = (page) => page.locator('#nav-sluzby');
 
-for (const [url, title] of services) {
+for (const [url, title, seoTitle] of services) {
   test(`service page ${url}`, async ({ page, baseURL }) => {
     const errors = collectErrors(page, baseURL);
     await page.goto(url);
-    await expect(page).toHaveTitle(new RegExp(`^${title} – Zircon`));
+    await expect(page).toHaveTitle(seoTitle);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('.service__image')).toBeVisible();
     expect(await page.locator('.service__image').evaluate((img) => img.naturalWidth > 0)).toBe(true);
@@ -62,6 +70,13 @@ for (const [url, counts] of filled) {
     await expect(page.locator('.service-facts__item')).toHaveCount(counts.facts);
     await expect(page.locator('.service-grid > .card')).toHaveCount(4);
     await expect(page.locator('.service-steps__item')).toHaveCount(counts.steps);
+    const related = page.locator('.service-part :is(.card__text, .service-note) a');
+    expect(await related.count()).toBeGreaterThan(0);
+    for (const link of await related.all()) {
+      const href = await link.getAttribute('href');
+      expect(services.map(([path]) => path)).toContain(href);
+      expect(href).not.toBe(url);
+    }
     await expect(page.locator('.price-table tbody tr')).toHaveCount(counts.prices);
     await expect(page.locator('.service-part [data-modal-open]')).toBeVisible();
     // Load the lazy photos and check that none is broken

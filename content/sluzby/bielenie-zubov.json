@@ -1,6 +1,8 @@
 {
   "slug": "bielenie-zubov",
   "title": "Bielenie zubov",
+  "seoTitle": "Bielenie zubov v Moldave nad Bodvou – Zircon",
+  "description": "Ambulantné bielenie zubov gélom a lampou s ochranou ďasien. Pozrite si, pre koho je vhodné, ako prebieha a koľko stojí.",
   "lead": "Bezpečný spôsob, ako rozžiariť váš úsmev",
   "hero": {
     "src": "/assets/illustrations/bielenie-hero-800.webp",
@@ -106,6 +108,6 @@
         "price": "50 €"
       }
     ],
-    "note": "Pred bielením odporúčame dentálnu hygienu, ak ste ju v poslednom čase neabsolvovali."
+    "note": "Pred bielením odporúčame <a href='/sluzby/dentalna-hygiena/'>dentálnu hygienu</a>, ak ste ju v poslednom čase neabsolvovali."
   }
 }

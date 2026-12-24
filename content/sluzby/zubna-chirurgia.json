@@ -1,6 +1,8 @@
 {
   "slug": "zubna-chirurgia",
   "title": "Zubná chirurgia",
+  "seoTitle": "Zubná chirurgia v Moldave nad Bodvou – Zircon",
+  "description": "Trhanie zubov, ošetrenie zuba múdrosti a zákroky na ďasnách v lokálnej anestézii priamo v ambulancii. Pozrite si priebeh a ceny.",
   "lead": "Šetrne a pokojne aj pri náročnejších zákrokoch",
   "hero": {
     "src": "/assets/illustrations/chirurgia-hero-800.webp",
@@ -53,7 +55,7 @@
       },
       {
         "title": "Príprava na implantát",
-        "text": "Doplnenie kosti po vytrhnutí zuba alebo sinuslift."
+        "text": "Doplnenie kosti po vytrhnutí zuba alebo sinuslift pred <a href='/sluzby/zubne-implantaty/'>implantáciou</a>."
       }
     ]
   },

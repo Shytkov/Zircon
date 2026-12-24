@@ -1,6 +1,8 @@
 {
   "slug": "dentalna-hygiena",
   "title": "Dentálna hygiena",
+  "seoTitle": "Dentálna hygiena v Moldave nad Bodvou – Zircon",
+  "description": "Odstránenie zubného kameňa ultrazvukom, pieskovanie a rady na domácu starostlivosť. Ošetrenie trvá 30 minút. Pozrite si priebeh a cenu.",
   "lead": "Zdravý úsmev sa začína pri dôkladnom čistení",
   "hero": {
     "src": "/assets/illustrations/hygiena-hero-800.webp",
@@ -53,7 +55,7 @@
       },
       {
         "title": "Pred ďalšou liečbou",
-        "text": "Čisté zuby sú základ pred bielením, plombou či implantátom."
+        "text": "Čisté zuby sú základ pred <a href='/sluzby/bielenie-zubov/'>bielením</a>, plombou či <a href='/sluzby/zubne-implantaty/'>implantátom</a>."
       }
     ]
   },

@@ -110,7 +110,7 @@ function audience(w) {
   </section>`;
 }
 
-const note = (text) => (text ? `<p class="service-note">${icon('info')}${text}</p>` : '');
+const note = (text) => (text ? `<p class="service-note">${icon('info')}<span>${text}</span></p>` : '');
 
 function steps(st) {
   return `<!-- How it goes -->
@@ -188,12 +188,14 @@ export function renderPage(layout, s, all) {
         `<li><a href="/sluzby/${o.slug}/"${o.slug === s.slug ? ' aria-current="page"' : ''}>${o.title}</a></li>`,
     )
     .join('\n');
-  const description = `${s.title} v zubnej klinike Zircon v Moldave nad Bodvou. ${s.lead}.`;
+  if (!s.seoTitle?.trim() || !s.description?.trim()) {
+    throw new Error('Missing SEO title or description: ' + s.slug);
+  }
   const generated = `<!-- Generated from content/sluzby/${s.slug}.json by npm run build:sluzby – do not edit by hand -->`;
   return layout
     .replace('<!doctype html>', `<!doctype html>\n${generated}`)
-    .replace('{{title}}', s.title)
-    .replace('{{description}}', attr(description))
+    .replace('{{seoTitle}}', () => attr(s.seoTitle).replace(/</g, '&lt;'))
+    .replace('{{description}}', () => attr(s.description))
     .replace('{{menu}}', menu)
     .replace('{{main}}', `<main>\n${parts.join('\n\n')}\n</main>`);
 }

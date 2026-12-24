@@ -1,6 +1,8 @@
 {
   "slug": "panoramaticky-rontgen",
   "title": "Panoramatický röntgen",
+  "seoTitle": "Panoramatický röntgen zubov, Moldava nad Bodvou – Zircon",
+  "description": "Panoramatická snímka (OPG) zachytí celý chrup, čeľustné kosti aj kĺby. Snímanie trvá pár sekúnd. Pozrite si priebeh a cenu.",
   "lead": "Hĺbkový pohľad na celý chrup vďaka technológiám novej generácie",
   "hero": {
     "src": "/assets/illustrations/xray-hero-800.jpg",
@@ -45,7 +47,7 @@
       },
       {
         "title": "Implantáty a chirurgia",
-        "text": "Množstvo kosti a priebeh nervov pred zákrokom."
+        "text": "Množstvo kosti a priebeh nervov pred <a href='/sluzby/zubna-chirurgia/'>zákrokom</a>."
       },
       {
         "title": "Bolesť bez zjavnej príčiny",

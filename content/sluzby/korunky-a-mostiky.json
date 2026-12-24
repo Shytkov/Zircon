@@ -1,6 +1,8 @@
 {
   "slug": "korunky-a-mostiky",
   "title": "Korunky a mostíky",
+  "seoTitle": "Zubné korunky a mostíky v Moldave nad Bodvou – Zircon",
+  "description": "Celokeramické, zirkónové a kovokeramické zubné korunky a mostíky na mieru. Pozrite si, ako liečba prebieha a koľko stojí.",
   "lead": "Pevná a prirodzená náhrada poškodeného alebo chýbajúceho zuba",
   "hero": {
     "src": "/assets/illustrations/korunky-hero-800.webp",
@@ -62,7 +64,7 @@
     "items": [
       {
         "title": "Vyšetrenie a plán",
-        "text": "Prezrieme zub, podľa potreby urobíme röntgen a vyberieme materiál aj cenu.",
+        "text": "Prezrieme zub, podľa potreby urobíme <a href='/sluzby/panoramaticky-rontgen/'>röntgen</a> a vyberieme materiál aj cenu.",
         "image": {
           "src": "/assets/illustrations/korunky-krok-plan-800.webp",
           "alt": "Model chrupu s vyznačeným zubom a röntgenovou snímkou"
