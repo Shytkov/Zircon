@@ -44,8 +44,88 @@ test('blocks below the first screen wait, then reveal once when scrolled to', as
   await expect(benefits).not.toHaveClass(/is-reveal-wait/);
 });
 
+test('service facts appear in reading order while the introduction stays still', async ({ page }) => {
+  await page.goto('/sluzby/bielenie-zubov/#o-osetreni');
+  const section = page.locator('#o-osetreni');
+  const cards = section.locator('.service-facts__item');
+  const heading = section.getByRole('heading', { level: 2 });
+  await expect(section).toHaveClass(/is-revealed/);
+  const position = await heading.boundingBox();
+  expect(await animationNames(heading)).toEqual([]);
+  expect(
+    await cards.evaluateAll((items) =>
+      items.map((item) => {
+        const css = item.ownerDocument.defaultView.getComputedStyle(item);
+        return [css.animationName, css.animationDelay, css.animationIterationCount];
+      }),
+    ),
+  ).toEqual([
+    ['motion-rise', '0.45s', '1'],
+    ['motion-rise', '0.6s', '1'],
+    ['motion-rise', '0.75s', '1'],
+    ['motion-rise', '0.9s', '1'],
+  ]);
+  await expect(cards.last()).toHaveCSS('opacity', '1');
+  expect(await heading.boundingBox()).toEqual(position);
+});
+
+test('service background moves once from the right and stays centered after a delay', async ({ page }) => {
+  await page.goto('/sluzby/dentalna-hygiena/');
+  const section = page.locator('#indikacie');
+  const firstCard = section.locator('.card').first();
+  await section.scrollIntoViewIfNeeded();
+  await expect(section).toHaveClass(/is-revealed/);
+  const position = await firstCard.boundingBox();
+  const background = await section.evaluate((el) => {
+    const style = el.ownerDocument.defaultView.getComputedStyle(el, '::before');
+    return [
+      style.animationName,
+      style.animationDelay,
+      style.animationIterationCount,
+      style.animationFillMode,
+    ];
+  });
+  expect(background).toEqual(['motion-background-arrival', '1s', '1', 'both']);
+
+  await expect
+    .poll(
+      () =>
+        section.evaluate((el) => {
+          const animation = el
+            .getAnimations({ subtree: true })
+            .find((item) => item.animationName === 'motion-background-arrival');
+          return animation?.playState;
+        }),
+      { timeout: 6000 },
+    )
+    .toBe('finished');
+  expect(await firstCard.boundingBox()).toEqual(position);
+  expect(
+    await section.evaluate((el) => {
+      const style = el.ownerDocument.defaultView.getComputedStyle(el, '::before');
+      return [new el.ownerDocument.defaultView.DOMMatrixReadOnly(style.transform).m41, style.opacity];
+    }),
+  ).toEqual([0, '1']);
+});
+
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
+
+  test('service keeps its cards visible and background static', async ({ page }) => {
+    await page.goto('/sluzby/zubne-vyplne/#indikacie');
+    const section = page.locator('#indikacie');
+    await expect(section.locator('.card').first()).toBeVisible();
+    await expect(section).not.toHaveClass(/is-revealed/);
+    const facts = page.locator('#o-osetreni');
+    await expect(facts).not.toHaveClass(/is-reveal-wait|is-revealed/);
+    await expect(facts.locator('.service-facts__item').first()).toHaveCSS('opacity', '1');
+    expect(await animationNames(facts.locator('.service-facts__item').first())).toEqual([]);
+    expect(
+      await section.evaluate(
+        (el) => el.ownerDocument.defaultView.getComputedStyle(el, '::before').animationName,
+      ),
+    ).toBe('none');
+  });
 
   test('nothing animates or waits hidden', async ({ page }) => {
     await page.goto('/');

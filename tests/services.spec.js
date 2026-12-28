@@ -17,6 +17,7 @@ const services = [
     'Korunky a mostíky',
     'Zubné korunky a mostíky v Moldave nad Bodvou – Zircon',
   ],
+  ['/sluzby/zubne-vyplne/', 'Zubné výplne', 'Zubné výplne v Moldave nad Bodvou – Zircon'],
 ];
 
 function collectErrors(page, baseURL) {
@@ -48,6 +49,8 @@ for (const [url, title, seoTitle] of services) {
     await expect(menu(page).locator('[aria-current="page"]')).toHaveText(title);
     await expect(toggle(page)).toHaveClass(/nav__toggle--current/);
     await expect(page.locator('.service__back')).toHaveAttribute('href', '/sluzby/');
+    await expect(page.locator('#o-osetreni')).toHaveAttribute('data-reveal', 'facts');
+    await expect(page.locator('#indikacie')).toHaveAttribute('data-reveal', 'background');
     await page.waitForLoadState('networkidle');
     expect(errors).toEqual([]);
   });
@@ -91,6 +94,49 @@ for (const [url, counts] of filled) {
       expect(alt).not.toBe('');
   });
 }
+
+test('fillings page opens booking and links to the filtered prices', async ({ page }) => {
+  await page.goto('/sluzby/zubne-vyplne/');
+  await expect(page.locator('.service-part')).toHaveCount(4);
+  await expect(page.locator('.service-steps__item')).toHaveCount(4);
+  const prices = page.locator('[data-service-price-items] .price-table');
+  await expect(prices.locator('tbody tr')).toHaveCount(6);
+  await expect(prices.getByRole('columnheader', { name: 'Poistenec' })).toBeVisible();
+  await expect(prices.getByRole('columnheader', { name: 'Priama platba' })).toBeVisible();
+  await expect(prices.getByText('Dočasná výplň')).toHaveCount(0);
+  await expect(prices.getByText('mliečny zub', { exact: false })).toHaveCount(0);
+  const stepImages = page.locator('.service-steps__image');
+  await expect(stepImages).toHaveCount(4);
+  for (const image of await stepImages.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBe(800);
+    await expect(image).toHaveAttribute('alt', /\S/);
+  }
+
+  await page.locator('.service .service__actions [data-modal-open]').click();
+  await expect(page.locator('#booking-modal')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#booking-modal')).toBeHidden();
+
+  const priceLink = page.getByRole('link', { name: 'Ceny výplní' });
+  await expect(page.locator('.service__actions a').filter({ hasText: /^Cenník$/ })).toHaveAttribute(
+    'href',
+    await priceLink.getAttribute('href'),
+  );
+  await priceLink.click();
+  await expect(page).toHaveURL((url) => url.pathname === '/cennik/' && url.searchParams.get('q') === 'výplň');
+  await expect(page.getByRole('searchbox')).toHaveValue('výplň');
+});
+
+test('fillings page keeps the price list link available if prices fail to load', async ({ page }) => {
+  await page.route('**/api/prices', (route) => route.abort());
+  await page.goto('/sluzby/zubne-vyplne/');
+
+  await expect(page.locator('[data-service-price-items] [role="status"]')).toContainText(
+    'Ceny sa nepodarilo načítať.',
+  );
+  await expect(page.getByRole('link', { name: 'Ceny výplní' })).toBeVisible();
+});
 
 test('header illustration has the same frame on every service page', async ({ page }) => {
   const sizes = [];
@@ -200,9 +246,10 @@ for (const path of ['/sluzby/', '/']) {
 test('home service cards link to their pages', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('#sluzby .services__grid a.card--service');
-  await expect(cards).toHaveCount(services.length);
-  for (const [i, [url]] of services.entries()) await expect(cards.nth(i)).toHaveAttribute('href', url);
-  await cards.nth(4).click();
+  const featured = services.filter(([url]) => url !== '/sluzby/zubne-vyplne/');
+  await expect(cards).toHaveCount(featured.length);
+  for (const [i, [url]] of featured.entries()) await expect(cards.nth(i)).toHaveAttribute('href', url);
+  await cards.getByRole('heading', { name: 'Bielenie zubov' }).click();
   await expect(page).toHaveURL(/\/sluzby\/bielenie-zubov\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bielenie zubov');
 });
@@ -217,8 +264,8 @@ test.describe('Sluzby submenu', () => {
       await expect(menu(page)).toBeVisible();
       await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
       await expect(menu(page).getByRole('link')).toHaveCount(services.length + 1);
-      await menu(page).getByRole('link', { name: 'Korunky a mostíky' }).click();
-      await expect(page).toHaveURL(/\/sluzby\/korunky-a-mostiky\/$/);
+      await menu(page).getByRole('link', { name: 'Zubné výplne' }).click();
+      await expect(page).toHaveURL(/\/sluzby\/zubne-vyplne\/$/);
     });
   }
 
@@ -250,7 +297,7 @@ test.describe('Sluzby submenu', () => {
   test('closes when keyboard focus leaves it', async ({ page }) => {
     await page.goto('/');
     await toggle(page).click();
-    // Toggle + 7 links, then focus moves on to "Cennik"
+    // Toggle + service links + overview link, then focus moves on to "Cennik"
     for (let i = 0; i < services.length + 2; i++) await page.keyboard.press('Tab');
     await expect(page.locator('.nav > a[href="/cennik/"]')).toBeFocused();
     await expect(menu(page)).toBeHidden();

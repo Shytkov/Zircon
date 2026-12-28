@@ -19,6 +19,7 @@ export const SERVICES = [
   'zubna-chirurgia',
   'bielenie-zubov',
   'korunky-a-mostiky',
+  'zubne-vyplne',
 ];
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -55,10 +56,10 @@ function hero(s) {
           <p class="service__lead">${s.lead}</p>
           <div class="service__actions">
             <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
-            <a href="/cennik/" class="btn btn--blue">Cenník</a>
+            <a href="${attr(s.price?.href ?? '/cennik/')}" class="btn btn--blue">Cenník</a>
           </div>
         </div>
-        ${image('service__image', s.hero)}
+        ${image(s.hero.inset ? 'service__image service__image--inset' : 'service__image', s.hero)}
       </div>
     </div>
   </section>`;
@@ -67,7 +68,7 @@ function hero(s) {
 function about(a) {
   const four = a.facts.length === 4 ? ' service-facts--four' : '';
   return `<!-- What it is -->
-  <section class="section service-part">
+  <section class="section service-part" id="o-osetreni" data-reveal="facts">
     <div class="container section__content">
       <div class="block-head service-part__text">
         <p class="eyebrow">${icon(a.eyebrow.icon)}${a.eyebrow.text}</p>
@@ -90,7 +91,7 @@ function about(a) {
 
 function audience(w) {
   return `<!-- When it is needed -->
-  <section class="section section--gray service-part">
+  <section class="section section--gray service-part" id="indikacie" data-reveal="background">
     <div class="container section__content">
       <div class="block-head">
         <p class="eyebrow">${icon('stethoscope')}${w.eyebrow}</p>
@@ -137,11 +138,12 @@ function steps(st) {
 }
 
 function price(p) {
-  const two = p.rows.some((r) => r.price2);
+  const priceRows = p.rows ?? [];
+  const two = priceRows.some((r) => r.price2);
   const head = two
     ? '<th class="price-table__price">Poistenec</th><th class="price-table__price">Priama platba</th>'
     : '<th class="price-table__price">Cena</th>';
-  const rows = p.rows
+  const rows = priceRows
     .map(
       (r) => `<tr>
         <td class="price-table__name">${r.name}</td>
@@ -157,7 +159,9 @@ function price(p) {
         <p class="eyebrow">${icon('badge-euro')}Cena</p>
         <h2 class="block-title">Koľko to stojí</h2>
       </div>
-      <div class="price-table__wrap">
+      ${
+        rows
+          ? `<div class="price-table__wrap">
         <table class="price-table${two ? ' price-table--two' : ''}">
           <thead>
             <tr>
@@ -169,10 +173,12 @@ function price(p) {
             ${rows}
           </tbody>
         </table>
-      </div>${note(p.note)}
+      </div>`
+          : ''
+      }${p.itemNames ? `<div data-service-price-items="${attr(JSON.stringify(p.itemNames))}"><p class="service-note" role="status">Aktuálne ceny nájdete v cenníku.</p></div>` : ''}${note(p.note)}
       <div class="service__actions">
         <a href="/#kontakt" class="btn btn--pink" data-modal-open>Dohodnúť termín</a>
-        <a href="/cennik/" class="btn btn--blue">Celý cenník</a>
+        <a href="${attr(p.href ?? '/cennik/')}" class="btn btn--blue">${p.linkLabel ?? 'Celý cenník'}</a>
       </div>
     </div>
   </section>`;
@@ -197,6 +203,10 @@ export function renderPage(layout, s, all) {
     .replace('{{seoTitle}}', () => attr(s.seoTitle).replace(/</g, '&lt;'))
     .replace('{{description}}', () => attr(s.description))
     .replace('{{menu}}', menu)
+    .replace(
+      /^ *{{priceScript}}\n/m,
+      s.price?.itemNames ? '    <script src="/pricing.js" defer></script>\n' : '',
+    )
     .replace('{{main}}', `<main>\n${parts.join('\n\n')}\n</main>`);
 }
 

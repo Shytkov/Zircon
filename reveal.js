@@ -1,7 +1,5 @@
-// Scroll reveal on the home page: blocks marked data-reveal stay hidden (.is-reveal-wait)
-// until about a sixth of them is on screen, then play their animation once (.is-revealed).
-// Without IntersectionObserver or with reduced motion nothing is hidden. Styles: styles.css,
-// "Home page motion".
+// Scroll reveals play once. Service effects start at 20% section visibility.
+// The home sections keep their existing reveal behavior.
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -10,16 +8,17 @@
     function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
+        if (entry.target.dataset.reveal && entry.intersectionRatio < 0.2) return;
         entry.target.classList.remove('is-reveal-wait');
         entry.target.classList.add('is-revealed');
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.15 },
+    { threshold: [0.15, 0.2] },
   );
 
   document.querySelectorAll('[data-reveal]').forEach(function (block) {
-    block.classList.add('is-reveal-wait');
+    if (block.dataset.reveal !== 'background') block.classList.add('is-reveal-wait');
     observer.observe(block);
   });
 })();

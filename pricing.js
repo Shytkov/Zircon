@@ -1,10 +1,36 @@
-// Renders the price list on /cennik/ from /api/prices (edited in /admin).
+// Renders the full price list and selected service prices from /api/prices.
 (function () {
   var list = document.getElementById('pricing-list');
   var nav = document.getElementById('pricing-nav');
   var info = document.getElementById('pricing-note');
   var dateEl = document.getElementById('pricing-date');
-  if (!list) return;
+  if (!list) {
+    var service = document.querySelector('[data-service-price-items]');
+    if (service) {
+      var status = service.querySelector('[role="status"]');
+      status.textContent = 'Načítavame ceny…';
+      var names = JSON.parse(service.dataset.servicePriceItems).map(normalize);
+      loadPrices()
+        .then(function (data) {
+          var items = (data.categories || []).flatMap(function (category) {
+            return category.items || [];
+          });
+          var selected = names
+            .map(function (name) {
+              return items.find(function (item) {
+                return normalize(item.name) === name;
+              });
+            })
+            .filter(Boolean);
+          if (selected.length) service.replaceChildren(table({ items: selected }));
+          else status.textContent = 'Ceny výplní momentálne nie sú v cenníku uvedené.';
+        })
+        .catch(function () {
+          status.textContent = 'Ceny sa nepodarilo načítať. Otvorte cenník alebo nás kontaktujte.';
+        });
+    }
+    return;
+  }
   var search = document.querySelector('.price-search');
   var query = document.getElementById('price-query');
   var count = document.getElementById('price-query-count');
@@ -170,11 +196,14 @@
     }
   }
 
-  fetch('/api/prices')
-    .then(function (r) {
+  function loadPrices() {
+    return fetch('/api/prices').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
-    })
+    });
+  }
+
+  loadPrices()
     .then(render)
     .catch(function () {
       // The clinic's phone as the page shows it (from /admin via contacts.js), fallback written here.

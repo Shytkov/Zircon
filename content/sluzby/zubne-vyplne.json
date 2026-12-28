@@ -1,0 +1,109 @@
+{
+  "slug": "zubne-vyplne",
+  "title": "Zubné výplne",
+  "seoTitle": "Zubné výplne v Moldave nad Bodvou – Zircon",
+  "description": "Zubné výplne (plomby) na trvalých zuboch. Zistite, kedy sa výplň používa, ako prebieha ošetrenie a kde nájdete ceny.",
+  "lead": "Plomba obnoví tvar trvalého zuba poškodeného kazom alebo odlomením.",
+  "hero": {
+    "src": "/assets/illustrations/vyplne-osetrenie-hero-800.webp",
+    "srcset": "/assets/illustrations/vyplne-osetrenie-hero-800.webp 800w, /assets/illustrations/vyplne-osetrenie-hero-1200.webp 1200w",
+    "alt": "Zubný lekár ukazuje zhotovenie výplne na modeli trvalých zubov",
+    "width": 1200,
+    "height": 883,
+    "inset": true
+  },
+  "about": {
+    "eyebrow": {
+      "icon": "info",
+      "text": "O ošetrení"
+    },
+    "title": "Čo je zubná výplň",
+    "text": "Zubná výplň, bežne nazývaná plomba, nahrádza chýbajúcu časť zuba. Pri ošetrení kazu zubný lekár odstráni poškodenú časť a výplň vytvaruje tak, aby zub opäť správne dosadal pri zahryznutí.",
+    "facts": [
+      {
+        "icon": "palette",
+        "text": "<strong>Odtieň zuba</strong> kompozitná výplň sa dá zladiť s prirodzenou farbou zuba"
+      },
+      {
+        "icon": "layers",
+        "text": "<strong>Rozsah výplne</strong> výplň môže nahradiť jednu alebo viac plôch zuba"
+      },
+      {
+        "icon": "scan-line",
+        "text": "<strong>Predné aj zadné zuby</strong> vhodnosť výplne posúdi zubný lekár pri vyšetrení"
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Kedy sa používa",
+    "title": "Kedy môže pomôcť výplň",
+    "cards": [
+      {
+        "title": "Zubný kaz",
+        "text": "Keď kaz poškodil časť trvalého zuba a vznikol v ňom otvor."
+      },
+      {
+        "title": "Odlomený okraj",
+        "text": "Pri menšom odlomení sa dá výplňou doplniť chýbajúca časť zuba."
+      },
+      {
+        "title": "Poškodená plomba",
+        "text": "Prasknutú alebo uvoľnenú výplň zubný lekár posúdi a podľa nálezu navrhne opravu či výmenu."
+      },
+      {
+        "title": "Vypadnutá plomba",
+        "text": "Po kontrole zuba zubný lekár zistí, či sa dá miesto opäť uzavrieť výplňou."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Ako prebieha ošetrenie",
+    "items": [
+      {
+        "title": "Vyšetrenie",
+        "text": "Zubný lekár posúdi poškodenie a vysvetlí vhodný postup.",
+        "image": {
+          "src": "/assets/illustrations/vyplne-krok-vysetrenie-800.webp",
+          "alt": "Zubné zrkadielko nad stoličkou s kazom na modeli chrupu"
+        }
+      },
+      {
+        "title": "Príprava zuba",
+        "text": "Podľa potreby sa zub znecitliví. Lekár odstráni kaz a pripraví miesto na výplň.",
+        "image": {
+          "src": "/assets/illustrations/vyplne-krok-priprava-800.webp",
+          "alt": "Zubný nástroj pri pripravenej dutine v stoličke"
+        }
+      },
+      {
+        "title": "Zhotovenie výplne",
+        "text": "Výplňový materiál doplní chýbajúcu časť zuba a obnoví jeho tvar.",
+        "image": {
+          "src": "/assets/illustrations/vyplne-krok-zhotovenie-800.webp",
+          "alt": "Nástroj tvaruje výplň na žuvacej ploche stoličky"
+        }
+      },
+      {
+        "title": "Kontrola zhryzu",
+        "text": "Lekár skontroluje, ako zuby dosadajú pri zahryznutí, a výplň podľa potreby upraví.",
+        "image": {
+          "src": "/assets/illustrations/vyplne-krok-zhryz-800.webp",
+          "alt": "Modrý artikulačný papier medzi hornou a dolnou stoličkou"
+        }
+      }
+    ]
+  },
+  "price": {
+    "note": "V cenníku nájdete výplne podľa počtu ošetrených plôch a toho, či ide o predný alebo zadný zub.",
+    "href": "/cennik/?q=v%C3%BDpl%C5%88",
+    "linkLabel": "Ceny výplní",
+    "itemNames": [
+      "Jednoplôšková výplň (distálny zub)",
+      "Dvojplôšková výplň (distálny zub)",
+      "Trojplôšková výplň (distálny zub)",
+      "Jednoplôšková výplň (front)",
+      "Dvojplôšková výplň (front)",
+      "Trojplôšková výplň (front)"
+    ]
+  }
+}

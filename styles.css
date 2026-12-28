@@ -1225,6 +1225,10 @@ a.card--service:hover .card__more svg {
   object-fit: contain;
 }
 
+.service__image--inset {
+  padding-inline: 1.76rem;
+}
+
 /* Content blocks under the service hero */
 .service-part__text {
   max-width: 70rem;
@@ -1241,7 +1245,7 @@ a.card--service:hover .card__more svg {
 .card--accent.service-facts__item {
   min-height: 0;
   flex-direction: row;
-  align-items: center;
+  align-items: flex-start;
   gap: 1.5rem;
   font-size: var(--fs-body);
   font-weight: 400;
@@ -1830,8 +1834,89 @@ a.card--service:hover .card__more svg {
   animation-delay: 0.85s;
 }
 
-/* Scroll reveal (reveal.js): blocks marked data-reveal wait hidden (.is-reveal-wait)
-   until a quarter of them is on screen, then play once (.is-revealed). */
+/* Service facts appear in reading order. */
+[data-reveal='facts'] {
+  scroll-margin-top: 8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='facts'].is-reveal-wait .service-facts__item {
+    opacity: 0;
+  }
+
+  [data-reveal='facts'].is-revealed .service-facts__item {
+    --rise: 1.6rem;
+
+    animation: motion-rise 0.65s var(--ease-out-soft) 0.45s both;
+  }
+
+  [data-reveal='facts'].is-revealed .service-facts__item:nth-child(2) {
+    animation-delay: 0.6s;
+  }
+
+  [data-reveal='facts'].is-revealed .service-facts__item:nth-child(3) {
+    animation-delay: 0.75s;
+  }
+
+  [data-reveal='facts'].is-revealed .service-facts__item:nth-child(4) {
+    animation-delay: 0.9s;
+  }
+}
+
+/* Service background motion */
+[data-reveal='background'] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: 8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='background']::before {
+    position: absolute;
+    z-index: -1;
+    inset: 14% -24% -25%;
+    mask-image: linear-gradient(transparent, #000 26%);
+    background:
+      radial-gradient(
+        ellipse 30% 72% at 44% 48%,
+        color-mix(in sRGB, var(--blue) 37%, transparent),
+        color-mix(in sRGB, var(--blue) 18%, transparent) 46%,
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 29% 72% at 56% 61%,
+        color-mix(in sRGB, var(--pink-accent) 64%, transparent),
+        color-mix(in sRGB, var(--pink-accent) 32%, transparent) 46%,
+        transparent 100%
+      );
+    opacity: 0;
+    pointer-events: none;
+    content: '';
+  }
+
+  [data-reveal='background'].is-revealed::before {
+    animation: motion-background-arrival 3s var(--ease-out-soft) 1s both;
+  }
+}
+
+@keyframes motion-background-arrival {
+  0% {
+    opacity: 0;
+    transform: translateX(46%);
+  }
+
+  42% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Home scroll reveal uses the same observer. */
 .benefits.is-reveal-wait .benefits__image,
 .benefits.is-reveal-wait .benefits__list > li,
 .about.is-reveal-wait .about__row > .feedback {
@@ -1938,6 +2023,9 @@ a.card--service:hover .card__more svg {
     width: 80%;
     align-self: center;
     margin-block: 1.5rem;
+  }
+  .service__image--inset {
+    padding-inline: 4%;
   }
   .service-grid,
   .service-steps {
