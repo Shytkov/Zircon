@@ -2907,9 +2907,37 @@ a.card--service:hover .card__more svg {
 }
 
 .patient-route {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding-block: 3rem 6rem;
   scroll-margin-top: 7rem;
   background: linear-gradient(180deg, #fff, var(--blue-50) 34%, #fff);
+}
+
+/* Light under the content that follows the mouse (cursor-glow.js) */
+.patient-route__glow {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 60rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(226, 130, 166, 0.2),
+    rgba(170, 150, 220, 0.14) 35%,
+    rgba(96, 165, 250, 0.12) 62%,
+    rgba(96, 165, 250, 0)
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-out-soft);
+}
+
+.patient-route__glow.is-on {
+  opacity: 1;
 }
 
 .patient-route__stops {

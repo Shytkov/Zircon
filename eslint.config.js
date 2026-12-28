@@ -16,6 +16,7 @@ export default [
       'contacts.js',
       'reveal.js',
       'hero-title.js',
+      'cursor-glow.js',
       'ui-kit/ui-kit.js',
     ],
     languageOptions: {
