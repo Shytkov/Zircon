@@ -910,11 +910,12 @@ a.card--service:hover .card__more svg {
   flex: 0 1 32rem;
   min-width: 0;
 }
+/* Same columns, gap and centering as .insurers__inner right below it */
 .benefits__reviews {
   display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  align-items: start;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  align-items: center;
+  gap: 5rem;
   margin-top: 1.5rem;
   padding-top: 3rem;
   border-top: 1px solid var(--blue-100);
