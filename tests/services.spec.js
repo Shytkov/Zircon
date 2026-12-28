@@ -186,6 +186,13 @@ test('homepage services button leads to the overview', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Naše služby');
 });
 
+test('hero services button leads to the overview', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Zobraziť naše služby', exact: true }).click();
+  await expect(page).toHaveURL(/\/sluzby\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Naše služby');
+});
+
 test('services overview lists every service', async ({ page, baseURL }) => {
   const errors = collectErrors(page, baseURL);
   await page.goto('/sluzby/');
