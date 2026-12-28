@@ -446,6 +446,30 @@ ul {
   scroll-margin-top: 12rem;
 }
 
+.reviews__google {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 0.5em;
+  min-height: 24px;
+  color: var(--muted);
+  font-size: var(--fs-body);
+}
+
+.reviews__google span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.reviews__google:hover {
+  color: var(--blue);
+}
+
+.reviews__google svg {
+  width: 1em;
+  height: 1em;
+}
+
 /* The longest slide sets the card height so switching reviews does not move the layout. */
 .reviews__card {
   position: relative;

@@ -58,6 +58,10 @@ test.describe('pages', () => {
         'https://www.google.com/maps?cid=123456789',
       );
     }
+    const reviewsGoogle = page.locator('#recenzie').getByRole('link', { name: 'Pozrieť na Google' });
+    await expect(reviewsGoogle).toHaveAttribute('href', 'https://www.google.com/maps?cid=123456789');
+    await expect(reviewsGoogle).toHaveAttribute('target', '_blank');
+
     // Empty Facebook hides its icon, Instagram points at the new link
     await expect(contact.getByRole('link', { name: 'Facebook' })).toBeHidden();
     await expect(contact.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
