@@ -443,13 +443,12 @@ ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
-  scroll-margin-top: 12rem;
 }
 
 .reviews__google {
   display: inline-flex;
   align-items: center;
-  justify-self: center;
+  align-self: flex-start;
   gap: 0.5em;
   min-height: 24px;
   color: var(--muted);
@@ -913,6 +912,7 @@ a.card--service:hover .card__more svg {
 /* Same columns, gap and centering as .insurers__inner right below it */
 .benefits__reviews {
   display: grid;
+  scroll-margin-top: 12rem;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
   align-items: center;
   gap: 5rem;

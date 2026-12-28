@@ -69,44 +69,51 @@ test('service facts appear in reading order while the introduction stays still',
   expect(await heading.boundingBox()).toEqual(position);
 });
 
-test('service background moves once from the right and stays centered after a delay', async ({ page }) => {
-  await page.goto('/sluzby/dentalna-hygiena/');
-  const section = page.locator('#indikacie');
-  const firstCard = section.locator('.card').first();
-  await section.scrollIntoViewIfNeeded();
-  await expect(section).toHaveClass(/is-revealed/);
-  const position = await firstCard.boundingBox();
-  const background = await section.evaluate((el) => {
-    const style = el.ownerDocument.defaultView.getComputedStyle(el, '::before');
-    return [
-      style.animationName,
-      style.animationDelay,
-      style.animationIterationCount,
-      style.animationFillMode,
-    ];
-  });
-  expect(background).toEqual(['motion-background-arrival', '1s', '1', 'both']);
-
-  await expect
-    .poll(
-      () =>
-        section.evaluate((el) => {
-          const animation = el
-            .getAnimations({ subtree: true })
-            .find((item) => item.animationName === 'motion-background-arrival');
-          return animation?.playState;
-        }),
-      { timeout: 6000 },
-    )
-    .toBe('finished');
-  expect(await firstCard.boundingBox()).toEqual(position);
-  expect(
-    await section.evaluate((el) => {
+for (const [path, selector] of [
+  ['/', '#sluzby'],
+  ['/sluzby/dentalna-hygiena/', '#indikacie'],
+]) {
+  test(`background in ${selector} moves once from the right and stays centered after a delay`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const section = page.locator(selector);
+    const firstCard = section.locator('.card').first();
+    await section.scrollIntoViewIfNeeded();
+    await expect(section).toHaveClass(/is-revealed/);
+    const position = await firstCard.boundingBox();
+    const background = await section.evaluate((el) => {
       const style = el.ownerDocument.defaultView.getComputedStyle(el, '::before');
-      return [new el.ownerDocument.defaultView.DOMMatrixReadOnly(style.transform).m41, style.opacity];
-    }),
-  ).toEqual([0, '1']);
-});
+      return [
+        style.animationName,
+        style.animationDelay,
+        style.animationIterationCount,
+        style.animationFillMode,
+      ];
+    });
+    expect(background).toEqual(['motion-background-arrival', '1s', '1', 'both']);
+
+    await expect
+      .poll(
+        () =>
+          section.evaluate((el) => {
+            const animation = el
+              .getAnimations({ subtree: true })
+              .find((item) => item.animationName === 'motion-background-arrival');
+            return animation?.playState;
+          }),
+        { timeout: 6000 },
+      )
+      .toBe('finished');
+    expect(await firstCard.boundingBox()).toEqual(position);
+    expect(
+      await section.evaluate((el) => {
+        const style = el.ownerDocument.defaultView.getComputedStyle(el, '::before');
+        return [new el.ownerDocument.defaultView.DOMMatrixReadOnly(style.transform).m41, style.opacity];
+      }),
+    ).toEqual([0, '1']);
+  });
+}
 
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
@@ -131,6 +138,13 @@ test.describe('with reduced motion', () => {
     await page.goto('/');
     expect(await animationNames(page.locator('.hero__title'))).toEqual([]);
     expect(await animationNames(page.locator('.appointment .termin'))).toEqual([]);
+    const services = page.locator('#sluzby');
+    await services.scrollIntoViewIfNeeded();
+    await expect(services).not.toHaveClass(/is-reveal-wait|is-revealed/);
+    const backgroundAnimation = await services.evaluate(
+      (el) => el.ownerDocument.defaultView.getComputedStyle(el, '::before').animationName,
+    );
+    expect(backgroundAnimation).toBe('none');
     await expect(page.locator('.benefits')).not.toHaveClass(/is-reveal-wait/);
     await expect(page.locator('#o-nas')).not.toHaveClass(/is-reveal-wait/);
     await expect(page.locator('.benefits__list > li').first()).toHaveCSS('opacity', '1');

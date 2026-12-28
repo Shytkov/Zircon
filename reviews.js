@@ -4,7 +4,7 @@
 // the pointer or focus is inside the block, a review is opened or the visitor prefers reduced motion.
 // Long texts are cut to a few lines; "Čítať ďalej" opens the rest, as on Google.
 (function () {
-  var root = document.getElementById('recenzie');
+  var root = document.querySelector('#recenzie .reviews');
   if (!root) return;
   var track = root.querySelector('.reviews__track');
   var nav = root.querySelector('.reviews__nav');

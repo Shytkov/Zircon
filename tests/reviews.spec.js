@@ -16,7 +16,7 @@ const mockReviews = (page, reviews = REVIEWS) =>
   );
 
 test.describe('home page carousel', () => {
-  const carousel = (page) => page.locator('#recenzie');
+  const carousel = (page) => page.locator('#recenzie .reviews');
   const active = (page) => carousel(page).locator('.reviews__slide.is-active');
 
   test('shows the reviews from the admin, one at a time', async ({ page }) => {

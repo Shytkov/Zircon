@@ -93,7 +93,7 @@
       </section>
 
       <!-- Services -->
-      <section class="section section--gray services" id="sluzby">
+      <section class="section section--gray services" id="sluzby" data-reveal="background">
         <div class="container section__content">
           <h2 class="section-title">Naše služby</h2>
           <div class="services__grid">
@@ -238,20 +238,24 @@
               </li>
             </ul>
           </div>
-          <section class="benefits__reviews" aria-labelledby="reviews-title">
+          <section class="benefits__reviews" id="recenzie" aria-labelledby="reviews-title">
             <div class="block-head">
               <p class="eyebrow" id="reviews-title">
                 <i data-lucide="message-circle" aria-hidden="true"></i>Recenzie pacientov
               </p>
               <h3 class="block-title">Ďakujeme za&nbsp;dôveru</h3>
+              <a
+                class="reviews__google"
+                href="https://www.google.com/maps?cid=5264130212068405727"
+                data-maps
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Pozrieť na Google</span>
+                <i data-lucide="external-link" aria-hidden="true"></i>
+              </a>
             </div>
-            <div
-              class="reviews"
-              id="recenzie"
-              role="group"
-              aria-roledescription="karusel"
-              aria-label="Recenzie pacientov"
-            >
+            <div class="reviews" role="group" aria-roledescription="karusel" aria-label="Recenzie pacientov">
               <div class="reviews__card">
                 <div class="reviews__track" aria-live="polite">
                   <div class="reviews__slide is-active">
@@ -269,16 +273,6 @@
               <div class="reviews__nav" hidden>
                 <div class="reviews__dots"></div>
               </div>
-              <a
-                class="reviews__google"
-                href="https://www.google.com/maps?cid=5264130212068405727"
-                data-maps
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Pozrieť na Google</span>
-                <i data-lucide="external-link" aria-hidden="true"></i>
-              </a>
             </div>
           </section>
         </div>

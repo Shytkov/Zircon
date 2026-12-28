@@ -58,7 +58,9 @@ test.describe('pages', () => {
         'https://www.google.com/maps?cid=123456789',
       );
     }
-    const reviewsGoogle = page.locator('#recenzie').getByRole('link', { name: 'Pozrieť na Google' });
+    const reviewsGoogle = page
+      .locator('#recenzie .block-head')
+      .getByRole('link', { name: 'Pozrieť na Google' });
     await expect(reviewsGoogle).toHaveAttribute('href', 'https://www.google.com/maps?cid=123456789');
     await expect(reviewsGoogle).toHaveAttribute('target', '_blank');
 
@@ -116,6 +118,10 @@ test.describe('pages', () => {
       'https://www.google.com/maps/search/?api=1&query=Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
     );
     await expect(contact.getByRole('link', { name: 'Google Mapy' })).toBeHidden();
+    await expect(page.getByRole('link', { name: 'Pozrieť na Google' })).toHaveAttribute(
+      'href',
+      'https://www.google.com/maps/search/?api=1&query=Hlavn%C3%A1+1,+040+01+Ko%C5%A1ice',
+    );
   });
 
   test('contacts saved before the Google Maps link keep the map from the HTML', async ({ page }) => {
