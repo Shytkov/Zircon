@@ -54,7 +54,7 @@ description: Develop new functionality for the Zircon site or admin, from questi
 Обнови в той же ветке только то, что действительно изменилось:
 
 - `CLAUDE.md`: новые файлы, функции `api/`, переменные Vercel, команды;
-- `UI-SPEC.md` или `ADMIN-UI-SPEC.md` и `ui-kit/`: новый общий компонент, вариант или правило.
+- `UI-SPEC.md` (общее), нужная часть `ui-spec/` или `ADMIN-UI-SPEC.md` и `ui-kit/`: новый общий компонент, вариант или правило.
 
 Заметку в `releases/` не пиши, её создаёт сценарий публикации.
 
