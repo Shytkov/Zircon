@@ -1,4 +1,5 @@
 import { createHoursEditor } from '/admin/hours.js';
+import { createVacationEditor } from '/admin/vacation.js';
 import { renderHistory } from '/admin/history.js';
 
 const styles = getComputedStyle(document.documentElement);
@@ -53,6 +54,10 @@ const times = document.querySelector('#times');
 const hours = createHoursEditor(times);
 hours.render({ days: Array(5).fill({ from: '8:00', to: '16:00' }) });
 times.oninput = dirty;
+createVacationEditor(document.querySelector('#vacation-card')).render({
+  start: '2026-12-28',
+  end: '2027-01-05',
+});
 renderHistory(document.querySelector('#demo-history'), [
   '# v0.2.1 — 3. 1. 2026\n\n## Ukážka\n\n- **Oprava.** Doplnená ukážková poznámka.\n',
   '# v0.2.0 — 2. 1. 2026\n\n## Ukážka\n\n- **Novšia verzia.** Vyberte inú verziu zo zoznamu.\n',

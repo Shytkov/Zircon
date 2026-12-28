@@ -51,6 +51,42 @@
           <div id="times" lang="sk"></div>
         </details>
       </section>
+
+      <section class="panel" id="vacation-card" lang="sk" aria-labelledby="vacation-title">
+        <h2 class="panel__title" id="vacation-title">Dovolenka</h2>
+        <p class="panel__hint" id="vacation-hint">
+          Oznam sa na webe zobrazí od prvého do posledného dňa dovolenky vrátane. Ak dovolenku neplánujete,
+          nechajte obe polia prázdne.
+        </p>
+        <div class="panel__row panel__row--dates">
+          <div>
+            <label class="field"
+              >Začiatok dovolenky
+              <input
+                type="date"
+                id="vacation-start"
+                min="0001-01-01"
+                max="9999-12-31"
+                aria-describedby="vacation-hint vacation-start-error"
+                disabled
+              /> </label
+            ><span class="panel__hint status err" id="vacation-start-error" role="status" hidden></span>
+          </div>
+          <div>
+            <label class="field"
+              >Koniec dovolenky
+              <input
+                type="date"
+                id="vacation-end"
+                min="0001-01-01"
+                max="9999-12-31"
+                aria-describedby="vacation-hint vacation-end-error"
+                disabled
+              /> </label
+            ><span class="panel__hint status err" id="vacation-end-error" role="status" hidden></span>
+          </div>
+        </div>
+      </section>
       <section class="panel">
         <h2 class="panel__title">История изменений</h2>
         <p class="panel__hint">

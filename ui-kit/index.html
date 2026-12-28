@@ -32,6 +32,10 @@
     </header>
 
     <main class="container kit__main">
+      <section class="kit__section">
+        <h2 class="kit__h2">Плашка отпуска</h2>
+        <div id="vacation-sample" lang="sk"></div>
+      </section>
       <!-- 1. Fonts -->
       <section class="kit__section">
         <h2 class="kit__h2"><span>01</span> Шрифты</h2>
@@ -408,5 +412,13 @@
     </script>
     <script src="/ui-kit/ui-kit.js"></script>
     <script src="/reveal.js" defer></script>
+    <script type="module">
+      import { createVacationNotice } from '/vacation.js';
+
+      document
+        .querySelector('#vacation-sample')
+        .append(createVacationNotice({ start: '2026-12-28', end: '2027-01-05' }));
+      window.lucide?.createIcons();
+    </script>
   </body>
 </html>

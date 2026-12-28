@@ -1,3 +1,5 @@
+import { activeVacation, vacationTitle } from './vacation.js';
+
 // Fills the opening hours in the "Kontakt" block on the home page from /api/hours (edited in /admin).
 // The hours written in index.html stay as the fallback while loading or if the request fails.
 // Today's row is highlighted and the badge above says whether the clinic works today
@@ -41,7 +43,13 @@
     });
   }
 
-  function markToday(days) {
+  function markToday(days, vacation) {
+    if (vacation) {
+      badge.textContent = vacationTitle;
+      badge.classList.add('is-closed');
+      badge.hidden = false;
+      return;
+    }
     var now = clinicNow();
     if (now.day < 0) return;
     var dts = grid.querySelectorAll('dt');
@@ -80,20 +88,18 @@
     });
     grid.replaceChildren.apply(grid, nodes);
     grid.dataset.loaded = '';
-    markToday(data.days);
     return true;
   }
 
-  fetch('/api/hours')
+  var hours = fetch('/api/hours')
     .then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    })
-    .then(function (data) {
-      if (!render(data)) markToday(fromHtml());
+      return r.ok ? r.json() : null;
     })
     .catch(function () {
       // Keep the hours from the HTML.
-      markToday(fromHtml());
+      return null;
     });
+  Promise.all([hours, activeVacation]).then(function ([data, vacation]) {
+    markToday(render(data) ? data.days : fromHtml(), vacation);
+  });
 })();

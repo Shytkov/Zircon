@@ -8,6 +8,7 @@
 - `reveal.js` запускает анимации при прокрутке на главной и на страницах услуг. В «O ošetrení» по очереди появляются карточки, в блоке показаний движется фон.
 - `cursor-glow.js` — мягкая подсветка, которая следует за мышкой по фону маршрута на `/novi-pacienti/`.
 - SEO услуг: `seoTitle` и `description` в JSON задают метаданные страницы. Публичные страницы для поиска подключают `assets/favicon.svg`. При сборке `lib/seo.mjs` добавляет canonical и Open Graph, создаёт sitemap и robots.txt.
+- Отпуск задаётся в «Kontakty» одним периодом (`api/vacation.js`, `lib/vacation.js`). `vacation.js` показывает плашку на публичных страницах по дате в Europe/Bratislava, а `hours.js` меняет статус в «Kontakt».
 - `api/*.js` — функции Vercel (тексты первого экрана, цены, часы работы, вход в админку); `lib/json-store.js` — хранилище JSON-документов (Vercel Blob, локально `data/<имя>.local.json`); `lib/hero.js`, `lib/prices.js`, `lib/hours.js` — проверка текстов первого экрана, цен и часов работы.
 - `modal.js` — попап «Dohodnúť termín» (вкладки, проверка формы, маска телефона, отправка).
 - Отправка формы: `api/booking.js` → письмо через Resend (`lib/mailer.js`, проверка — `lib/booking.js`). Адрес получателя задаётся в админке на вкладке «Formulár» (`api/mail-settings.js`, читать и менять можно только с паролем). Переменные Vercel: `RESEND_API_KEY` и `MAIL_FROM` (отправитель с домена, подтверждённого в Resend). Локально без ключа письмо не уходит, а печатается в консоль dev-сервера.

@@ -1,5 +1,6 @@
 import { renderHistory } from './history.js';
 import { createHoursEditor } from './hours.js';
+import { createVacationEditor } from './vacation.js';
 import { createCombobox } from './combobox.js';
 import { setInvalid } from './invalid.js';
 
@@ -23,6 +24,7 @@ const els = {
   reviews: $('#reviews'),
   contacts: $('#panel-contacts'),
   hoursCard: $('#hours-card'),
+  vacationCard: $('#vacation-card'),
   heroEyebrow: $('#hero-eyebrow'),
   heroPhrases: $('#hero-phrases'),
   addPhrase: $('#add-phrase'),
@@ -35,8 +37,9 @@ const tplPhrase = $('#tpl-phrase');
 let password = sessionStorage.getItem(KEY) || '';
 
 // Sections, each with its own data, save state and status line. The bar shows the active tab;
-// a tab may hold several sections (Kontakty = contacts + opening hours), saved together.
+// a tab may hold several sections (Kontakty = contacts, opening hours and vacation), saved together.
 const hoursEditor = createHoursEditor($('#hours'));
+const vacationEditor = createVacationEditor(els.vacationCard);
 const sections = {
   releases: {
     panel: $('#panel-releases'),
@@ -73,6 +76,12 @@ const sections = {
     render: (data) => hoursEditor.render(data),
     collect: () => hoursEditor.collect(),
     validate: () => hoursEditor.validate(),
+  },
+  vacation: {
+    url: '/api/vacation',
+    tab: 'contacts',
+    panel: els.vacationCard,
+    ...vacationEditor,
   },
   contacts: {
     url: '/api/contacts',
@@ -194,8 +203,8 @@ function updateBar() {
         ).textContent;
 }
 
-function setStatus(name, text, cls = '') {
-  sections[name].status = { text, cls, at: Date.now() };
+function setStatus(name, text, cls = '', at = Date.now()) {
+  sections[name].status = { text, cls, at };
   if (sections[name].tab === active) updateBar();
 }
 
@@ -574,7 +583,8 @@ async function load(name) {
     );
     s.render(data);
     s.dirty = false;
-    setStatus(name, data.updatedAt ? savedText(data.updatedAt) : '');
+    const savedAt = Date.parse(data.updatedAt) || 0;
+    setStatus(name, savedAt ? savedText(data.updatedAt) : '', '', savedAt);
   } catch (err) {
     setStatus(name, `Chyba: ${err.message}`, 'err');
   }
@@ -597,6 +607,7 @@ async function save() {
 async function saveSection(name) {
   const s = sections[name];
   s.saving = true;
+  s.setDisabled?.(true);
   setStatus(name, 'Ukladám…');
   try {
     const saved = await api(s.url, { method: 'PUT', body: JSON.stringify(s.collect()) });
@@ -613,6 +624,7 @@ async function saveSection(name) {
     setStatus(name, `Chyba: ${err.message}`, 'err');
   } finally {
     s.saving = false;
+    s.setDisabled?.(false);
     if (s.tab === active) updateBar();
   }
 }
@@ -628,9 +640,10 @@ document.addEventListener('keydown', (e) => {
 for (const [name, s] of Object.entries(sections)) {
   if (name === 'releases') continue;
   s.panel.addEventListener('input', (e) => {
-    // The hours card sits inside the Kontakty panel: its changes are the hours' own.
-    if (name === 'contacts' && els.hoursCard.contains(e.target)) return;
-    if (name !== 'hours') setInvalid(e.target, false);
+    // Nested cards manage their own changes and validation.
+    if (name === 'contacts' && (els.hoursCard.contains(e.target) || els.vacationCard.contains(e.target)))
+      return;
+    if (name !== 'hours' && name !== 'vacation') setInvalid(e.target, false);
     markDirty(name);
   });
 }

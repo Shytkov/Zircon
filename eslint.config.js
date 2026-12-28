@@ -11,7 +11,6 @@ export default [
       'nav.js',
       'cookie-consent.js',
       'pricing.js',
-      'hours.js',
       'reviews.js',
       'contacts.js',
       'reveal.js',
@@ -25,8 +24,8 @@ export default [
     },
   },
   {
-    // Admin page scripts: ES modules (<script type="module">)
-    files: ['admin/**/*.js', 'ui-kit/admin.js'],
+    // Browser scripts loaded as ES modules
+    files: ['admin/**/*.js', 'ui-kit/admin.js', 'hours.js', 'vacation.js'],
     languageOptions: {
       sourceType: 'module',
       globals: { ...globals.browser, lucide: 'readonly' },

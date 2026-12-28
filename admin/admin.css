@@ -377,6 +377,23 @@ textarea[aria-invalid='true'] {
   gap: 12px;
 }
 
+.panel__row--dates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 480px;
+}
+.panel__row--dates .status {
+  display: block;
+  margin-top: 6px;
+}
+.panel__row--dates input {
+  min-width: 0;
+}
+@media (width <= 480px) {
+  .panel__row--dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .cat__head {
   display: flex;
   gap: 12px;

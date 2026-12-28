@@ -289,6 +289,39 @@ ul {
   backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 rgba(16, 40, 80, 0.08);
 }
+.vacation-notice {
+  background: var(--pink-50);
+  color: var(--ink);
+  font-size: var(--fs-body);
+}
+
+.vacation-notice__body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 1.25rem;
+  padding-block: 1.1rem;
+  text-align: center;
+}
+
+.vacation-notice__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.vacation-notice__title svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--pink-line);
+}
+
+@media (width <= 520px) {
+  .vacation-notice__body {
+    flex-direction: column;
+  }
+}
+
 .header__bar {
   min-height: 7.5rem;
   display: flex;
