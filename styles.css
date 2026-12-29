@@ -25,7 +25,7 @@
   --ink: #13233f;
   --text: rgba(19, 35, 63, 0.78);
   --muted: rgba(19, 35, 63, 0.68);
-  --card-text: var(--ink);
+  --card-text: var(--blue);
   /* Corners: menu items · fields and notes · icon tiles · cards · panels and popups · pills */
   --radius-xs: 0.625rem;
   --radius-sm: 1rem;
