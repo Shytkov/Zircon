@@ -419,7 +419,6 @@ textarea[aria-invalid='true'] {
 .row--head {
   font-size: 13px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--muted);
 }
 .row--head span {
