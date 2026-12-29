@@ -74,7 +74,7 @@
   font-size: 32px;
   font-weight: 500;
   line-height: 1.17;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 
 .kit__h2 span {
@@ -115,7 +115,7 @@
   font-size: 72px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 
 .kit__font-big--sign {
@@ -188,7 +188,7 @@
   color: #1e1e1e;
   font-weight: 500;
   line-height: 1.17;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
