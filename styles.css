@@ -234,12 +234,8 @@ ul {
   font-size: 4.25rem;
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.03em;
   color: var(--blue-title);
   padding: 0.5625rem 0;
-}
-.section-title--normal-spacing {
-  letter-spacing: normal;
 }
 
 /* Block head: eyebrow, title and lead of a block inside a section, 1.5rem apart.
@@ -267,7 +263,6 @@ ul {
   font-size: var(--fs-h1);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.03em;
   color: var(--blue-title);
 }
 .block-lead {
@@ -758,7 +753,6 @@ ul {
 .card__title {
   font-size: var(--fs-h3);
   font-weight: 700;
-  letter-spacing: -0.03em;
   line-height: 1.1;
   color: var(--card-text);
 }
